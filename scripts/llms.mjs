@@ -67,7 +67,7 @@ export function buildLlms({ nav, paths }) {
     "",
     `Then add parts, blocks or kits by name, such as \`${add("in-5")}\` or \`npx shadcn@latest add @synthkit/key @synthkit/dial\`. The base theme and shared code (\`@synthkit/synthkit\`) come with the first one.`,
     "",
-    "Import the base theme in your global CSS after Tailwind, then one stylesheet per part. Each is named for its part (`styles/synthkit/dial.css`), and the path runs from your CSS file to the `styles` folder the command made:",
+    "A block or kit brings one stylesheet that holds everything it needs: import `../styles/synthkit/kits/<name>.css` after Tailwind. For parts on their own, import the base theme in your global CSS after Tailwind, then one stylesheet per part. Each is named for its part (`styles/synthkit/dial.css`), and the path runs from your CSS file to the `styles` folder the command made:",
     "",
     "```css",
     '@import "tailwindcss";',
@@ -126,7 +126,9 @@ export function buildLlms({ nav, paths }) {
       const name = /export function (\w+)/.exec(src)?.[1]
       const parts = item.registryDependencies.map((d) => d.replace("@synthkit/", "")).filter((d) => d !== "synthkit")
       full.push(`### ${p.title}`, "", item.description, "", `Docs: ${url(p.id)}`, "", "```", add(p.id), "```", "")
-      full.push(`Installs ${item.files.map((f) => `\`${f.target}\``).join(" and ")}, with ${parts.map((d) => `\`@synthkit/${d}\``).join(", ")}. Use it with \`import { ${name} } from "@/${file.target.replace(/\.tsx?$/, "")}"\`. Stylesheets: ${cssOf(p.id).map((c) => `\`${c}\``).join(", ")}.`, "")
+      const sheet = item.files.find((f) => f.target?.endsWith(".css"))?.target
+      full.push(`Installs ${item.files.filter((f) => f !== undefined && !f.target?.endsWith(".css")).map((f) => `\`${f.target}\``).join(" and ")}, with ${parts.map((d) => `\`@synthkit/${d}\``).join(", ")}. Use it with \`import { ${name} } from "@/${file.target.replace(/\.tsx?$/, "")}"\`.`, "")
+      if (sheet) full.push(`Import its one stylesheet after Tailwind. It brings the base theme and every part's stylesheet:`, "", "```css", '@import "tailwindcss";', `@import "../${sheet}";`, "```", "")
     }
   }
 

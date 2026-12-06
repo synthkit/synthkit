@@ -1,0 +1,11 @@
+/* IN-2 Groovebox: the base theme and the stylesheets of every part it uses. Import this after Tailwind. */
+@import "../../synthkit.css";
+@import "../key.css";
+@import "../pad.css";
+@import "../dial.css";
+@import "../display.css";
+@import "../grille.css";
+@import "../lamp.css";
+@import "../print.css";
+@import "../case.css";
+@import "../stage.css";

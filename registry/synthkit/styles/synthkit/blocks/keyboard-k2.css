@@ -1,0 +1,6 @@
+/* Keyboard: the base theme and the stylesheets of every part it uses. Import this after Tailwind. */
+@import "../../synthkit.css";
+@import "../key.css";
+@import "../dial.css";
+@import "../display.css";
+@import "../case.css";

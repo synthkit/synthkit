@@ -1,0 +1,6 @@
+/* Step grid: the base theme and the stylesheets of every part it uses. Import this after Tailwind. */
+@import "../../synthkit.css";
+@import "../key.css";
+@import "../lamp.css";
+@import "../case.css";
+@import "../print.css";

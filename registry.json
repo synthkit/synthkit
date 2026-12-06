@@ -732,6 +732,11 @@
           "path": "registry/synthkit/blocks/keyboard-k2.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/keyboard-k2.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/blocks/keyboard-k2.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/blocks/keyboard-k2.css"
         }
       ]
     },
@@ -751,6 +756,11 @@
           "path": "registry/synthkit/blocks/keypad.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/keypad.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/blocks/keypad.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/blocks/keypad.css"
         }
       ]
     },
@@ -771,6 +781,11 @@
           "path": "registry/synthkit/blocks/pad-bank.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/pad-bank.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/blocks/pad-bank.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/blocks/pad-bank.css"
         }
       ]
     },
@@ -793,6 +808,11 @@
           "path": "registry/synthkit/blocks/step-grid.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/step-grid.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/blocks/step-grid.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/blocks/step-grid.css"
         }
       ]
     },
@@ -819,6 +839,11 @@
           "path": "registry/synthkit/kits/synth.tsx",
           "type": "registry:component",
           "target": "components/synthkit/kits/synth.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/kits/synth.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/kits/synth.css"
         }
       ]
     },
@@ -851,6 +876,11 @@
           "path": "registry/synthkit/kits/groove.ts",
           "type": "registry:component",
           "target": "components/synthkit/kits/groove.ts"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/kits/recorder.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/kits/recorder.css"
         }
       ]
     },
@@ -879,6 +909,11 @@
           "path": "registry/synthkit/kits/groovebox.tsx",
           "type": "registry:component",
           "target": "components/synthkit/kits/groovebox.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/kits/groovebox.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/kits/groovebox.css"
         }
       ]
     },
@@ -905,6 +940,11 @@
           "path": "registry/synthkit/kits/rubber-synth.tsx",
           "type": "registry:component",
           "target": "components/synthkit/kits/rubber-synth.tsx"
+        },
+        {
+          "path": "registry/synthkit/styles/synthkit/kits/rubber-synth.css",
+          "type": "registry:file",
+          "target": "styles/synthkit/kits/rubber-synth.css"
         }
       ]
     }

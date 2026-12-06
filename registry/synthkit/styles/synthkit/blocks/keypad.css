@@ -1,0 +1,4 @@
+/* Keypad: the base theme and the stylesheets of every part it uses. Import this after Tailwind. */
+@import "../../synthkit.css";
+@import "../key.css";
+@import "../case.css";

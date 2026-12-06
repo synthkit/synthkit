@@ -97,7 +97,7 @@ scenes.forEach((c, i) => {
 
 /* no unprefixed colour or finish variables: in a page, --ink and friends may be the page's own and win silently */
 const OLD = /var\(--(core-l|core|up|dn|lc|cast|cove|rim|lt|ink|cf|cfi|hi|lo|fhi|flo|wall|spec|ss|sh|tb|tf|gt|gk|blend|shift)\b/
-for (const f of [...readdirSync(new URL("../registry/synthkit/ui/", import.meta.url))].map((n) => `ui/${n}`).concat(["lib/synthkit.tsx", "styles/synthkit.css"], readdirSync(new URL("../registry/synthkit/styles/synthkit/", import.meta.url)).map((n) => `styles/synthkit/${n}`))) {
+for (const f of [...readdirSync(new URL("../registry/synthkit/ui/", import.meta.url))].map((n) => `ui/${n}`).concat(["lib/synthkit.tsx", "styles/synthkit.css"], readdirSync(new URL("../registry/synthkit/styles/synthkit/", import.meta.url)).filter((n) => n.endsWith(".css")).map((n) => `styles/synthkit/${n}`))) {
   const text = readFileSync(new URL(`../registry/synthkit/${f}`, import.meta.url), "utf8")
   text.split("\n").forEach((line, i) => { const m = line.match(OLD); if (m) errors.push(`${f}:${i + 1} uses ${m[0]}); colour variables are --sk-*.`) })
   /* every variable is a token or derived value (--sk-*) or a part's private working (--_*): a bare --r or --p could be the page's own */

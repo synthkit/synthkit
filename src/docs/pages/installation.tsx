@@ -29,7 +29,7 @@ export function Installation() {
       <H2 id="parts" step={4}>Add parts</H2>
       <Install name={["key", "dial", "display"]} />
       <P>This command adds a Key, a Dial and a Display. Name the parts you want in the same way. Parts install to <code>components/synthkit/</code>. shadcn's own Button, Checkbox, Switch and Input stay in <code>components/ui/</code>, so the two never clash.</P>
-      <P><a href={href("glossary", "block")}>Blocks</a> and <a href={href("glossary", "kit")}>kits</a> install the same way, whole. <code>@synthkit/in-5</code> adds the IN-5 Rubber synth and every part it uses, to change as you like.</P>
+      <P><a href={href("glossary", "block")}>Blocks</a> and <a href={href("glossary", "kit")}>kits</a> install the same way, whole. <code>@synthkit/in-5</code> adds the IN-5 Rubber synth and every part it uses, to change as you like. Each comes with one stylesheet to import after Tailwind, which brings the base theme and its parts' stylesheets.</P>
       <P>Each part has its own stylesheet in <code>styles/synthkit/</code>, so your CSS holds only the parts you use. Import one line for each part, after the base theme.</P>
       <Code lang="css" file="globals.css">{`@import "tailwindcss";
 @import "../styles/synthkit.css";

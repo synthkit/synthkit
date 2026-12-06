@@ -1,0 +1,11 @@
+/* IN-1 Recorder: the base theme and the stylesheets of every part it uses. Import this after Tailwind. */
+@import "../../synthkit.css";
+@import "../key.css";
+@import "../fader.css";
+@import "../dial.css";
+@import "../switch.css";
+@import "../display.css";
+@import "../print.css";
+@import "../grille.css";
+@import "../case.css";
+@import "../stage.css";

@@ -5,7 +5,7 @@ import { SynthKit, MATERIALS, FINISHES, COLORS, resolveSurface, type Material, t
 import { SCENES, type Scene } from "@/components/synthkit/stage"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "@site/components/ui/code-block"
 import { useHighlightedCode } from "@site/hooks/use-highlighted-code"
-import { ITEMS, stylesheets } from "@docs/registry"
+import { ITEMS } from "@docs/registry"
 
 /* Building blocks for doc pages. Quiet chrome so the parts carry the page. */
 
@@ -491,6 +491,7 @@ export function TakeIt({ name, source, changes, also }: { /** The registry item:
   /* where it installs, what it exports, and the stylesheets its parts need: read from registry.json and the file */
   const item = ITEMS[name]
   const target = item.files[0].target ?? item.files[0].path
+  const sheet = item.files.find((f) => f.target?.endsWith(".css"))?.target
   const dir = target.slice(0, target.lastIndexOf("/") + 1), file = target.slice(dir.length)
   const exported = /export function (\w+)/.exec(code)?.[1]
   const from = `@/${target.replace(/\.tsx?$/, "")}`
@@ -505,9 +506,9 @@ export function TakeIt({ name, source, changes, also }: { /** The registry item:
           </React.Fragment>
         ))}
       </dl>
-      <P>To build on it in your project, add it with this command. It copies <code>{file}</code> to <code>{dir}</code>{also ? <>, with <code>{also.file}</code> beside it,</> : ""} and adds the parts and sounds it uses. Then import their stylesheets after the base theme.</P>
+      <P>To build on it in your project, add it with this command. It copies <code>{file}</code> to <code>{dir}</code>{also ? <>, with <code>{also.file}</code> beside it,</> : ""} and adds the parts and sounds it uses. Then import its stylesheet after Tailwind. That one line brings the base theme and every part's stylesheet.</P>
       <Install name={name} />
-      <Code lang="css" file="globals.css">{["@import \"tailwindcss\";", "@import \"../styles/synthkit.css\";", ...stylesheets(name).map((f) => `@import "../${f}";`)].join("\n")}</Code>
+      {sheet && <Code lang="css" file="globals.css">{`@import "tailwindcss";\n@import "../${sheet}";`}</Code>}
       {exported && <Code file="app.tsx">{`import { ${exported} } from "${from}"\n\nexport default function App() {\n  return <${exported} />\n}`}</Code>}
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
         className="my-2 rounded-lg border border-[var(--line)] px-3 py-1.5 text-[14px] text-[var(--ink)] hover:bg-[var(--card)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
