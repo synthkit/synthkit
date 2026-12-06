@@ -6,7 +6,7 @@ import { ComponentPage } from "@docs/part-page"
 import { Toggle } from "@/components/synthkit/key"
 import { Selector } from "@/components/synthkit/selector"
 import { Glyph } from "@/lib/glyphs"
-import { useGroove } from "@docs/audio/groove"
+import { useGroove } from "@/components/synthkit/kits/groove"
 import { BarChoice, H2, H3, P, Preview, Props } from "@docs/page"
 
 /** The four sizes every face's scene is shown at, one of each shape: short, long, wide and tall. */

@@ -103,38 +103,3 @@ export function Groovebox({ scene = "concrete", sun, material, finish, color, sh
   )
   return scene === null ? face : <Stage scene={scene} sun={sun}>{face}</Stage>
 }
-
-/** The layout as written in code. */
-export const GROOVEBOX_CODE = `const drums = useDrums({ tune, decay, level })
-const now = useSteps({ playing, tempo, onStep: (i, time) => playStep(i, time) })
-
-<Stage scene="concrete">
-  <SynthKit material="night">
-    <Case aria-label="IN-2 · Groovebox" material="night" cols={17.25} rows={5.75}>
-      <Pocket at="1,1" span="1x1">
-        <Toggle tone="ok" legend={<Glyph name="play" />} aria-label="Play" pressed={playing} onPressedChange={setPlaying} />
-      </Pocket>
-      <Display at="2.25,1" span="3.75x1" flush face="vfd" label="IN-2 · Tempo" value={String(tempo)}
-        status={[{ label: "Play", tone: "ok", on: playing }]} />
-      <Encoder at="6.25,1" flush knob="cylinder" cap="signal" labelAt="bottom" label="Tempo" min={60} max={180} value={tempo} onValueChange={setTempo} />
-      <Dial at="7.25,1" flush knob="cylinder" labelAt="bottom" label="Tune" value={tune} onValueChange={setTune} />
-      {/* Decay at 8.25, Swing at 9.25: one knob over each step of beat 2 */}
-      <Grille at="10.5,1" span="6.5x1" flush pattern="louvres" />
-      <Dial at="17.25,1" flush knob="skirt" knobSize="large" labelAt="bottom" label="Master" value={level} onValueChange={setLevel} />
-
-      {[0, 1, 2, 3].map((g) => <Print key={g} at={\`\${2.25 + g * 4},2.25\`} span="4x0.25" text={\`Beat \${g + 1}\`} line="top" ticks />)}
-      {STEPS.map((i) => <Lamp key={i} at={\`\${2.5 + i},2.5\`} span="0.5x0.25" tone="attention" on={now === i} />)}
-
-      <Pocket at="1,2.75" span="1x4">
-        <Pad legend="Kick" shortcut="z" onPressedChange={(down, v) => down && drums.play("kick", v)} />
-        {/* Snare, Hat, Clap */}
-      </Pocket>
-      <Pocket at="2.25,2.75" span="16x4">
-        {TRACKS.flatMap((t) => STEPS.map((i) => (
-          <Toggle key={t.drum + i} profile="rubber" indicator="window" aria-label={\`\${t.name} step \${i + 1}\`}
-            color={(i >> 2) % 2 ? "carbon" : undefined} pressed={steps[t.drum][i]} onPressedChange={(on) => setStep(t.drum, i, on)} />
-        )))}
-      </Pocket>
-    </Case>
-  </SynthKit>
-</Stage>`

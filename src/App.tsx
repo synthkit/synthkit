@@ -3,7 +3,7 @@ import { SynthKit } from "@/lib/synthkit"
 import { Moon, Sun } from "lucide-react"
 import { ALL, PAGES, FULL, MOVED, PATHS, href, labelOf, pageAt, navigate } from "./docs/nav"
 import { Search } from "./docs/search"
-import { Sections, Sidebar, Footer, NotFound } from "./docs/shell"
+import { Sections, Sidebar, Footer, NotFound, GitHubMark } from "./docs/shell"
 
 /* feedback pins, on the preview site only: a plain build leaves the whole module out */
 const Feedback = __SK_FEEDBACK__ ? React.lazy(() => import("./docs/feedback").then((m) => ({ default: m.Feedback }))) : null
@@ -119,6 +119,10 @@ export function App() {
           <div className="ml-auto flex items-center gap-2 text-[13px]">
             {Feedback && page && <React.Suspense fallback={null}><Feedback page={page.id} /></React.Suspense>}
             <ThemeToggle />
+            <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub"
+              className="grid size-[30px] place-items-center rounded-lg border border-[var(--line)] bg-[var(--card)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
+              <GitHubMark size={15} />
+            </a>
           </div>
         </div>
       </header>

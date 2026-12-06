@@ -19,11 +19,14 @@ import { Print } from "@/components/synthkit/print"
 import { Grille } from "@/components/synthkit/grille"
 import { Case, Pocket } from "@/components/synthkit/case"
 import { Stage, type Scene } from "@/components/synthkit/stage"
-import { useGroove, TRACKS, TEMPO } from "@docs/audio/groove"
+import { useGroove, TRACKS, TEMPO } from "./groove"
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`
 /** A transport legend: the action's glyph alone; the key's aria-label names it. */
 const legend = (glyph: GlyphName) => <span className="in1-legend"><Glyph name={glyph} /></span>
+/* the transport glyphs, a little smaller than a lone icon. React puts this in the head once, however many Recorders. */
+const CSS = `.in1-legend{display:flex;align-items:center;justify-content:center;line-height:1}
+.in1-legend svg{width:calc(var(--_U) * .24);height:calc(var(--_U) * .24)}`
 
 /** `scene` sets the Stage, or `scene={null}` for none. `finish` and `color` set the case in place of brushed Fog; its parts
     take theirs from the nearest <SynthKit>, else the case's, so the docs wrap it in Studio. `grid` draws the cells. `shortcuts` gives Record R and Play Space. */
@@ -87,39 +90,6 @@ export function Recorder({ scene = "walnut", sun, material, finish, color, grid 
       </Pocket>
     </Case>
   )
-  return scene === null ? recorder : <Stage scene={scene} sun={sun}>{recorder}</Stage>
+  const out = scene === null ? recorder : <Stage scene={scene} sun={sun}>{recorder}</Stage>
+  return <><style href="sk-in1" precedence="default">{CSS}</style>{out}</>
 }
-
-/** The case as written in code, on its own. */
-const RECORDER_LOOP_CODE = `const mix = levels.map((level, i) => (mon && on[i] ? Math.min(100, (level * vol) / 80) : 0))
-const { bar, beat } = useGroove({ playing: play, tempo, levels: mix, loop, onEnd: stop })`
-const RECORDER_FACE_CODE = `<SynthKit material="studio">
-  <Case aria-label="IN-1 · Recorder" finish="brushed" color="fog" cols={8.25} rows={4.5}>
-    <Display at="1,1" span="5x1" face="lcd" flush label={\`Bar \${bar}.\${beat} · \${tempo} BPM\`} value={time}
-      status={[{ label: "Rec", icon: "record", tone: "alert", on: rec }, { label: "Play", icon: "play", tone: "ok", on: play }, { label: "Loop", icon: "loop", tone: "attention", on: loop }]} />
-    <Print at="6.25,1" span="3x1" size="name" text="IN-1" subtitle="Recorder" />
-
-    {levels.map((level, i) => (
-      <Fader key={i} at={\`\${1 + i},2.25\`} span="1x2" flush label={\`T\${i + 1}\`} value={level} onValueChange={(v) => setLevel(i, v)} />
-    ))}
-    <Dial at="5.25,2.25" span="2x2" flush knob="cylinder" cap="ochre" label="Tempo" min={60} max={200} value={tempo} onValueChange={setTempo} />
-    <Switch at="7.25,2.25" flush label="Mon" checked={mon} onCheckedChange={setMon} />
-    <Dial at="8.25,2.25" flush knob="cylinder" label="Vol" value={vol} onValueChange={setVol} />
-    <Grille at="7.25,3.25" span="2x1" flush pattern="holes" />
-
-    <Pocket at="1,4.5" span="4x1">
-      {[1, 2, 3, 4].map((n) => <Toggle key={n} legend={String(n)} tone="mode" aria-label={\`Track \${n}\`} pressed={on[n - 1]} onPressedChange={(v) => setTrack(n, v)} />)}
-    </Pocket>
-    <Pocket at="5.25,4.5" span="4x1">
-      <Toggle legend={<Glyph name="record" />} aria-label="Record" tone="alert" shortcut="R" pressed={rec} onPressedChange={setRec} />
-      <Toggle legend={<Glyph name="play" />} aria-label="Play" tone="ok" shortcut="Space" pressed={play} onPressedChange={setPlay} />
-      <Key legend={<Glyph name="stop" />} aria-label="Stop" onClick={stop} />
-      <Toggle legend={<Glyph name="loop" />} aria-label="Loop" tone="attention" pressed={loop} onPressedChange={setLoop} />
-    </Pocket>
-  </Case>
-</SynthKit>`
-
-export const RECORDER_CASE_CODE = `${RECORDER_LOOP_CODE}\n\n${RECORDER_FACE_CODE}`
-
-/** The layout as written in code, on its walnut Stage. */
-export const RECORDER_CODE = `${RECORDER_LOOP_CODE}\n\n<Stage scene="walnut">\n${RECORDER_FACE_CODE.replace(/^/gm, "  ")}\n</Stage>`

@@ -1,7 +1,8 @@
 import * as React from "react"
 import { PageHead, H2, P, Preview } from "@docs/page"
 import { SynthKit } from "@/lib/synthkit"
-import { Recorder, RECORDER_CASE_CODE } from "@docs/kits/recorder"
+import { Recorder } from "@/components/synthkit/kits/recorder"
+import { RECORDER_CASE_CODE } from "@docs/kits/code"
 import { NAV, href } from "@docs/nav"
 
 /* The guides, in reading order. */

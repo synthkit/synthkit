@@ -1,7 +1,7 @@
 import REGISTRY from "../../registry.json"
 
 /* Facts of the registry items, read from registry.json so the docs never restate them: which stylesheets a part needs,
-   and which items a kit's code imports. */
+   and which items a kit or block brings with it. */
 export type Item = { name: string; title: string; files: { path: string; type: string; target?: string }[]; dependencies?: string[]; registryDependencies?: string[] }
 export const ITEMS: Record<string, Item> = Object.fromEntries((REGISTRY.items as Item[]).map((i) => [i.name, i]))
 const BASE = "synthkit"
@@ -15,10 +15,3 @@ export function stylesheets(name: string, seen = new Set<string>()): string[] {
   const own = i.files.filter((f) => f.target?.endsWith(".css")).map((f) => f.target!)
   return [...own, ...depsOf(i).flatMap((d) => stylesheets(d, seen))]
 }
-/** The registry items a source file imports: its parts from components/synthkit/, and sounds from lib/sounds. */
-export function itemsIn(source: string): string[] {
-  const names = [...source.matchAll(/from\s*"@\/(?:components\/synthkit\/([\w-]+)|lib\/(sounds))"/g)].map((m) => m[1] ?? m[2])
-  return [...new Set(names)].filter((n) => ITEMS[n])
-}
-/** The stylesheets for several items, each once, in the order the items give them. */
-export const stylesheetsFor = (names: string[]) => { const seen = new Set<string>(); return names.flatMap((n) => stylesheets(n, seen)) }

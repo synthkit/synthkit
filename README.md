@@ -2,7 +2,7 @@
 
 Hardware-grade synth controls for the web. Keys, knobs, faders, pads and screens that look, move and sound like real gear, for people building synths, drum machines, samplers and other music machines in the browser.
 
-SynthKit is a [shadcn](https://ui.shadcn.com) registry for React, built on Radix and Tailwind 4. The docs, with every part and four finished instruments, are at [synthkit.dev](https://synthkit.dev).
+SynthKit is a [shadcn](https://ui.shadcn.com) registry for React, built on Radix and Tailwind 4. The docs are at [synthkit.dev](https://synthkit.dev).
 
 ## Use it
 

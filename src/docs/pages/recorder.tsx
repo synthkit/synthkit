@@ -1,8 +1,9 @@
 import * as React from "react"
-import SOURCE from "@docs/kits/recorder.tsx?raw"
-import GROOVE from "@docs/audio/groove.ts?raw"
+import SOURCE from "@/components/synthkit/kits/recorder.tsx?raw"
+import GROOVE from "@/components/synthkit/kits/groove.ts?raw"
 import { PageHead, H2, P, Preview, BarToggle, TakeIt } from "@docs/page"
-import { Recorder, RECORDER_CODE } from "@docs/kits/recorder"
+import { Recorder } from "@/components/synthkit/kits/recorder"
+import { RECORDER_CODE } from "@docs/kits/code"
 import { href } from "@docs/nav"
 import { BuiltFrom, Related } from "@docs/related"
 
@@ -18,7 +19,7 @@ export function RecorderPage() {
       <H2 id="how-its-built">How it's built</H2>
       <P>One case, 8.25 cells by 4.5, sits on a walnut <a href={href("glossary", "stage")}>stage</a>, the surface under it. The case is brushed Fog, a pale grey. Only the keys sit in the dark <a href={href("glossary", "bed")}>bed</a>, in two <a href={href("glossary", "pocket")}>pockets</a> cut to fit them. The screen is cut into the case. It is a segment LCD, a screen of fixed segments that light or stay dark. The faders, the knobs and the switch are <a href={href("glossary", "flush")}>flush</a>, set straight on the case. A quarter cell of case separates three groups. The screen and the name run along the top. The four track faders sit over their track keys. Tempo, Mon, Vol and the speaker sit over the transport keys. Tempo's Ochre cap is the one <a href={href("glossary", "landmark-colour")}>landmark colour</a>.</P>
       <P>The loop is <code>groove.ts</code>, a list of notes played through the synth voice and drums from <a href={href("basics")}>Audio basics</a>. It gives each note its start time a little ahead, so the beat keeps time.</P>
-      <TakeIt source={SOURCE} also={{ file: "groove.ts", source: GROOVE }} changes={[
+      <TakeIt name="in-1" source={SOURCE} also={{ file: "groove.ts", source: GROOVE }} changes={[
         ["Change the Tempo knob", <>Set <code>knob="fluted"</code> on the Tempo Dial. The knob takes the fluted style, with a dot for its pointer.</>],
         ["Change the case", <>Set <code>material="night"</code> on the Case. The case turns dark. The <code>&lt;SynthKit&gt;</code> round it keeps the parts Studio.</>],
         ["Show the levels", <>Set <code>scene="levels"</code> on the Display. The screen shows level meters in place of the time.</>],

@@ -29,6 +29,7 @@ export function Installation() {
       <H2 id="parts" step={4}>Add parts</H2>
       <Install name={["key", "dial", "display"]} />
       <P>This command adds a Key, a Dial and a Display. Name the parts you want in the same way. Parts install to <code>components/synthkit/</code>. shadcn's own Button, Checkbox, Switch and Input stay in <code>components/ui/</code>, so the two never clash.</P>
+      <P><a href={href("glossary", "block")}>Blocks</a> and <a href={href("glossary", "kit")}>kits</a> install the same way, whole. <code>@synthkit/in-5</code> adds the IN-5 Rubber synth and every part it uses, to change as you like.</P>
       <P>Each part has its own stylesheet in <code>styles/synthkit/</code>, so your CSS holds only the parts you use. Import one line for each part, after the base theme.</P>
       <Code lang="css" file="globals.css">{`@import "tailwindcss";
 @import "../styles/synthkit.css";
@@ -50,6 +51,8 @@ export function Tempo() {
       <Code>{`<SynthKit material="night" density="compact" silent={false}>
   <App />
 </SynthKit>`}</Code>
+      <H2 id="ai">For AI tools</H2>
+      <P>Building with an AI tool? Point it at <a href="/llms.txt">synthkit.dev/llms.txt</a>. It lists every page, with what each one covers. <a href="/llms-full.txt">llms-full.txt</a> adds every part's props and every block and kit, so the tool can build without the site.</P>
       <H2 id="next">Next</H2>
       <P><a href={href("quick-start")}>Quick start</a> puts a Dial in your app and then in a case.</P>
     </>

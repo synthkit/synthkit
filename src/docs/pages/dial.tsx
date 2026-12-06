@@ -6,7 +6,7 @@ import USAGE from "@docs/usage/dial.tsx?raw"
 import { ComponentPage } from "@docs/part-page"
 import { Toggle } from "@/components/synthkit/key"
 import { Glyph } from "@/lib/glyphs"
-import { useGroove } from "@docs/audio/groove"
+import { useGroove } from "@/components/synthkit/kits/groove"
 
 /* The lead demo plays: Play runs the docs' loop with only its drums and bass up, and the dials shape the bass as it
    runs. Cutoff and Res are its filter, Glide the slide between its notes, Tempo the speed of the loop. */

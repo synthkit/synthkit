@@ -713,6 +713,200 @@
           "target": "styles/synthkit/disc-player.css"
         }
       ]
+    },
+    {
+      "name": "keyboard",
+      "type": "registry:block",
+      "title": "Keyboard",
+      "description": "The Keyboard is a 75% typing keyboard, the size with no number pad. It holds 80 keys and a volume knob, and a screen below shows what you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/dial",
+        "@synthkit/display",
+        "@synthkit/case"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/keyboard-k2.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/keyboard-k2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "keypad",
+      "type": "registry:block",
+      "title": "Keypad",
+      "description": "The Keypad is a numeric keypad of 17 keys on a case 4 cells by 5. Use it to type numbers into an instrument, such as a tempo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/case"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/keypad.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/keypad.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pad-bank",
+      "type": "registry:block",
+      "title": "Pad bank",
+      "description": "The Pad bank is 15 dish keys on a dark Night case, 4 cells square. Use it to play, stop and record, to play four sounds, and to cue or mute a track.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/case",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/pad-bank.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/pad-bank.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-grid",
+      "type": "registry:block",
+      "title": "Step grid",
+      "description": "The Step grid is a drum sequencer's steps for four drums at once: a row of 16 rubber keys for each, one key for each sixteenth of a bar. Use it to set a beat and play it round, with the whole pattern in view.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/lamp",
+        "@synthkit/case",
+        "@synthkit/print",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/step-grid.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/step-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-4",
+      "type": "registry:block",
+      "title": "IN-4 Synth",
+      "description": "The IN-4 Synth is a small synth you can play on the page. It has a speaker, a screen, three knobs, a glide fader and 13 keys.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/dial",
+        "@synthkit/fader",
+        "@synthkit/display",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/grille",
+        "@synthkit/keybed",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/synth.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/synth.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-1",
+      "type": "registry:block",
+      "title": "IN-1 Recorder",
+      "description": "The IN-1 Recorder is a four-track recorder with a loop on its tracks. Press Play, then mix the tracks with its faders.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/fader",
+        "@synthkit/dial",
+        "@synthkit/switch",
+        "@synthkit/display",
+        "@synthkit/print",
+        "@synthkit/grille",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/recorder.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/recorder.tsx"
+        },
+        {
+          "path": "registry/synthkit/kits/groove.ts",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/groove.ts"
+        }
+      ]
+    },
+    {
+      "name": "in-2",
+      "type": "registry:block",
+      "title": "IN-2 Groovebox",
+      "description": "The IN-2 Groovebox is a drum machine. Four drums each have a row of 16 steps, and a pad to play the drum by hand.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/pad",
+        "@synthkit/dial",
+        "@synthkit/encoder",
+        "@synthkit/display",
+        "@synthkit/grille",
+        "@synthkit/lamp",
+        "@synthkit/print",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/groovebox.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/groovebox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-5",
+      "type": "registry:block",
+      "title": "IN-5 Rubber synth",
+      "description": "The IN-5 Rubber synth is a pocket lead synth with a drum beat to play over. One key plays a whole chord, one note after another.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/dial",
+        "@synthkit/stick",
+        "@synthkit/grille",
+        "@synthkit/switch",
+        "@synthkit/keybed",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/rubber-synth.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/rubber-synth.tsx"
+        }
+      ]
     }
   ]
 }

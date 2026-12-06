@@ -6,7 +6,7 @@ import { Toggle } from "@/components/synthkit/key"
 import { Glyph } from "@/lib/glyphs"
 import USAGE from "@docs/usage/gauge.tsx?raw"
 import { ComponentPage } from "@docs/part-page"
-import { useGroove, hitsAt } from "@docs/audio/groove"
+import { useGroove, hitsAt } from "@/components/synthkit/kits/groove"
 
 /** Follows a level: jumps up to each hit and falls back over about a third of a second, as a VU meter reads. */
 function useFollow(hit: number, step: number) {

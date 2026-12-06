@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite"
 import path from "node:path"
 import fs from "node:fs"
 import { extract, propsTables } from "./scripts/props.mjs"
+import { buildLlms } from "./scripts/llms.mjs"
 
 /* virtual:docs-index: the search index, extracted from the page sources at build time so the sources themselves
    don't ship. Page titles and groups come from the nav at runtime; this adds ledes, section headings, option titles
@@ -121,12 +122,42 @@ function routes() {
     },
   }
 }
+/* /llms.txt and /llms-full.txt: SynthKit for AI tools, built from the sidebar, the ledes, the prop comments and
+   registry.json (scripts/llms.mjs). Written by the build, and served by the dev server at the same paths. */
+function llms() {
+  const load = async (server: { ssrLoadModule(id: string): Promise<Record<string, unknown>> }) => {
+    const { NAV, PATHS } = (await server.ssrLoadModule("/src/docs/nav.tsx")) as { NAV: Parameters<typeof buildLlms>[0]["nav"]; PATHS: Record<string, string> }
+    return buildLlms({ nav: NAV, paths: PATHS })
+  }
+  const FILES = { "/llms.txt": "index", "/llms-full.txt": "full" } as const
+  return {
+    name: "llms",
+    configureServer(server: { ssrLoadModule(id: string): Promise<Record<string, unknown>>; middlewares: { use(fn: (req: { url?: string }, res: { setHeader(k: string, v: string): void; end(s: string): void }, next: () => void) => void): void } }) {
+      server.middlewares.use(async (req, res, next) => {
+        const which = FILES[(req.url ?? "").split("?")[0] as keyof typeof FILES]
+        if (!which) return next()
+        res.setHeader("Content-Type", "text/plain; charset=utf-8")
+        res.end((await load(server))[which])
+      })
+    },
+    async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }) {
+      const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
+      try {
+        const out = await load(server)
+        this.emitFile({ type: "asset", fileName: "llms.txt", source: out.index })
+        this.emitFile({ type: "asset", fileName: "llms-full.txt", source: out.full })
+      } finally { await server.close() }
+    },
+  }
+}
 export default defineConfig({
   base: "/",
   define: { __SK_FEEDBACK__: JSON.stringify(FEEDBACK) },
-  plugins: [exampleCode(), react(), tailwindcss(), docsIndex(), propsTables(), preview(), routes()],
+  plugins: [exampleCode(), react(), tailwindcss(), docsIndex(), propsTables(), preview(), routes(), llms()],
   resolve: { alias: [
     { find: /^@\/lib\/(.*)$/, replacement: path.resolve(__dirname, "registry/synthkit/lib/$1") },
+    /* kits and blocks install to components/synthkit/kits/ and /blocks/, beside the parts */
+    { find: /^@\/components\/synthkit\/(kits|blocks)\/(.*)$/, replacement: path.resolve(__dirname, "registry/synthkit/$1/$2") },
     { find: /^@\/components\/synthkit\/(.*)$/, replacement: path.resolve(__dirname, "registry/synthkit/ui/$1") },
     { find: /^@docs\/(.*)$/, replacement: path.resolve(__dirname, "src/docs/$1") },
     /* the docs site's own shadcn components (components.json): code-block and what it needs */

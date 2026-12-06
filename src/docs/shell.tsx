@@ -7,6 +7,7 @@ import { Full } from "@docs/full"
 /* The site's frame: the header's sections, the shared sidebar, the footer and the 404. The pages themselves are in
    pages/; App.tsx routes between them. */
 
+const GITHUB = "https://github.com/synthkit/synthkit"
 const EMAIL = "hello@synthkit.dev"
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]"
 /* The sidebar's rows draw their focus ring inside the row: a group's rows sit in a box that clips what spills out of
@@ -183,8 +184,8 @@ export function Sidebar({ id, onNavigate, follow = true }: { id: string; onNavig
 const COLUMNS: [string, [string, string][]][] = [
   ["Library", [["Parts", href("components")], ["Blocks", href("keyboard")], ["Kits", href("in-4")], ["Audio", href("basics")], ["Editor", href("editor")], ["Showcase", href("showcase")]]],
   ["Docs", [["Get started", href("introduction")], ["Guides", href("building")], ["Reference", href("tokens")], ["Glossary", href("glossary")]]],
-  ["For agents", [["Registry", href("installation", "registry")]]],
-  ["SynthKit", [[EMAIL, `mailto:${EMAIL}`]]],
+  ["For agents", [["Registry", href("installation", "registry")], ["llms.txt", "/llms.txt"], ["llms-full.txt", "/llms-full.txt"]]],
+  ["SynthKit", [["GitHub", GITHUB], [EMAIL, `mailto:${EMAIL}`]]],
 ]
 export function Footer() {
   return (

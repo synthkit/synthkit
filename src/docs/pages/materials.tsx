@@ -14,7 +14,7 @@ import { SlideSwitch } from "@/components/synthkit/slide-switch"
 import { Switch } from "@/components/synthkit/switch"
 import { Fader } from "@/components/synthkit/fader"
 import { PageHead, Demo, H2, H3, P, Preview, Props, MAT_KEYS } from "@docs/page"
-import { Synth } from "@docs/kits/synth"
+import { Synth } from "@/components/synthkit/kits/synth"
 import { PART } from "@docs/part-page"
 import { href } from "@docs/nav"
 

@@ -155,38 +155,3 @@ export function RubberSynth({ scene = "paper", sun, material, finish, color, bed
   )
   return scene === null ? face : <Stage scene={scene} sun={sun}>{face}</Stage>
 }
-
-/** The layout as written in code. */
-export const RUBBER_SYNTH_CODE = `const synth = useSynth({ wave, voices: chord && !arp ? 4 : 1, cutoff, resonance: res, envelope: env, decay: 35, glide, bend: 50 + stick.x * 50, mod: Math.abs(stick.y) * 100 })
-const drums = useDrums({ level: 60 })
-useSteps({ playing: power && (beat || arpRunning), tempo: bpm, onStep: (i, time, len) => { playBeat(i, time); playArp(time, len) } })
-
-<Stage scene="paper">
-  <SynthKit finish="matte" color="signal" style={{ "--sk-radius": "12px" }}>
-    <Case aria-label="IN-5 · Rubber synth" finish="matte" color="signal" mat cols={17.5} rows={4.25}>
-      <Grille at="1,1" span="2x2" shape="round" pattern="rings" flush />
-      <Stick at="1,3.25" span="2x2" flush label="Pitch" value={stick} onValueChange={setStick} disabled={!power} />
-      <Grille at="16.5,1" span="2x2" shape="round" pattern="rings" flush />
-      <Dial at="16.5,3.25" span="2x2" flush knob="fluted" cap="carbon" labelAt="bottom" label="Cutoff" value={cutoff} onValueChange={setCutoff} disabled={!power} />
-
-      <Pocket at="3.25,1.125" span="3x0.75">
-        {["Tri", "Sqr", "Saw"].map((w) => <Key key={w} span="1x0.75" profile="rubber" color="carbon" tone="active" legend={w} aria-label={\`Wave \${w}\`} lit={wave === w} onClick={() => setWave(w)} disabled={!power} />)}
-      </Pocket>
-      <Dial at="6.25,1" flush knob="fluted" labelAt="bottom" label="Res" value={res} onValueChange={setRes} disabled={!power} />
-      <Dial at="7.25,1" flush knob="fluted" labelAt="bottom" label="Env" value={env} onValueChange={setEnv} disabled={!power} />
-      <Dial at="8.25,1" flush knob="fluted" labelAt="bottom" label="Glide" value={glide} onValueChange={setGlide} disabled={!power} />
-      <Dial at="9.25,1" flush knob="fluted" labelAt="bottom" label="Tempo" value={tempo} onValueChange={setTempo} disabled={!power} />
-      <Dial at="10.25,1" flush knob="fluted" labelAt="bottom" label="Octave" min={2} max={5} step={1} value={octave} onValueChange={setOctave} disabled={!power} />
-      <Pocket at="11.25,1.125" span="4x0.75">
-        <Toggle span="1x0.75" profile="rubber" color="carbon" tone="active" legend="Chord" pressed={chord} onPressedChange={setChord} disabled={!power} />
-        <Toggle span="1x0.75" profile="rubber" color="carbon" tone="active" legend="Hold" pressed={hold} onPressedChange={setHold} disabled={!power} />
-        <Toggle span="1x0.75" profile="rubber" color="carbon" tone="active" legend="Arp" pressed={arp} onPressedChange={setArp} disabled={!power} />
-        <Toggle span="1x0.75" profile="rubber" color="carbon" tone="active" legend="Beat" pressed={beat} onPressedChange={setBeat} disabled={!power} />
-      </Pocket>
-      <Switch at="15.25,1" flush cap="cream" label="Power" labelAt="bottom" checked={power} onCheckedChange={setPower} />
-
-      <Keybed at="3.25,2.25" keys={13} from={\`C\${octave}\`} profile="rubber" indicator="bar" shortcuts held={sounding} disabled={!power}
-        onNoteChange={(note, down, midi) => play(midi, down)} />
-    </Case>
-  </SynthKit>
-</Stage>`

@@ -5,7 +5,7 @@ import USAGE from "@docs/usage/fader.tsx?raw"
 import { ComponentPage } from "@docs/part-page"
 import { Toggle } from "@/components/synthkit/key"
 import { Glyph } from "@/lib/glyphs"
-import { useGroove } from "@docs/audio/groove"
+import { useGroove } from "@/components/synthkit/kits/groove"
 
 /* The lead demo plays: the long key runs the docs' loop, and each fader is the level of one of its four tracks. */
 const NAMES = ["Drums", "Bass", "Keys", "Lead"]

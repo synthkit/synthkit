@@ -11,6 +11,12 @@
       "@/lib/*": [
         "./registry/synthkit/lib/*"
       ],
+      "@/components/synthkit/kits/*": [
+        "./registry/synthkit/kits/*"
+      ],
+      "@/components/synthkit/blocks/*": [
+        "./registry/synthkit/blocks/*"
+      ],
       "@/components/synthkit/*": [
         "./registry/synthkit/ui/*"
       ],

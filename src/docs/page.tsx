@@ -5,7 +5,7 @@ import { SynthKit, MATERIALS, FINISHES, COLORS, resolveSurface, type Material, t
 import { SCENES, type Scene } from "@/components/synthkit/stage"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "@site/components/ui/code-block"
 import { useHighlightedCode } from "@site/hooks/use-highlighted-code"
-import { itemsIn, stylesheetsFor } from "@docs/registry"
+import { ITEMS, stylesheets } from "@docs/registry"
 
 /* Building blocks for doc pages. Quiet chrome so the parts carry the page. */
 
@@ -483,17 +483,17 @@ function Panel({ className, open, setOpen, cur, own, tokens0, choose, d, setD, s
 
 /** The last section of a kit or block page: a few changes worth trying, and its whole source, folded until asked for.
     `source` is the kit or block file itself (imported with ?raw), so it is the code that is running above. */
-export function TakeIt({ source, changes, also }: { source: string; changes: [what: string, how: React.ReactNode][]; /** A second file the kit needs, such as the loop it plays. */ also?: { file: string; source: string } }) {
+export function TakeIt({ name, source, changes, also }: { /** The registry item: the kit or block installs whole by this name. */ name: string; source: string; changes: [what: string, how: React.ReactNode][]; /** A second file the kit needs, such as the loop it plays. */ also?: { file: string; source: string } }) {
   const [open, setOpen] = React.useState(false)
   const [openAlso, setOpenAlso] = React.useState(false)
   const id = React.useId()
-  /* the kit or block file ends with the short layout sample shown under the demo: leave that out */
-  /* the second file sits beside the kit in your project, so the kit imports it from "./" */
-  const stem = also?.file.replace(/\.\w+$/, "")
-  const kit = source.split(/\n\/\*\* The layout as written in code/)[0].trimEnd()
-  const code = stem ? kit.replace(new RegExp(`from "@docs/[^"]*/${stem}"`, "g"), `from "./${stem}"`) : kit
-  /* what to install is read from the code's own imports, and each part's stylesheets from registry.json */
-  const items = itemsIn(code + (also ? "\n" + also.source : ""))
+  const code = source.trimEnd()
+  /* where it installs, what it exports, and the stylesheets its parts need: read from registry.json and the file */
+  const item = ITEMS[name]
+  const target = item.files[0].target ?? item.files[0].path
+  const dir = target.slice(0, target.lastIndexOf("/") + 1), file = target.slice(dir.length)
+  const exported = /export function (\w+)/.exec(code)?.[1]
+  const from = `@/${target.replace(/\.tsx?$/, "")}`
   return (
     <>
       <H2 id="change-it">Change it</H2>
@@ -505,9 +505,10 @@ export function TakeIt({ source, changes, also }: { source: string; changes: [wh
           </React.Fragment>
         ))}
       </dl>
-      <P>To build it in your project, add its parts and sounds. Then import their stylesheets after the base theme.</P>
-      <Install name={items} />
-      <Code lang="css" file="globals.css">{["@import \"tailwindcss\";", "@import \"../styles/synthkit.css\";", ...stylesheetsFor(items).map((f) => `@import "../${f}";`)].join("\n")}</Code>
+      <P>To build on it in your project, add it with this command. It copies <code>{file}</code> to <code>{dir}</code>{also ? <>, with <code>{also.file}</code> beside it,</> : ""} and adds the parts and sounds it uses. Then import their stylesheets after the base theme.</P>
+      <Install name={name} />
+      <Code lang="css" file="globals.css">{["@import \"tailwindcss\";", "@import \"../styles/synthkit.css\";", ...stylesheets(name).map((f) => `@import "../${f}";`)].join("\n")}</Code>
+      {exported && <Code file="app.tsx">{`import { ${exported} } from "${from}"\n\nexport default function App() {\n  return <${exported} />\n}`}</Code>}
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
         className="my-2 rounded-lg border border-[var(--line)] px-3 py-1.5 text-[14px] text-[var(--ink)] hover:bg-[var(--card)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
         {open ? "Close the code" : `Open the code · ${code.split("\n").length} lines`}

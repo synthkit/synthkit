@@ -81,6 +81,12 @@ const K2Keys = React.memo(function K2Keys({ keys, caps, setCaps, onType, profile
   )
 })
 
+/* The legends say what each key types, so the shortcut glyph would repeat them; the screen's caret blinks. React
+   puts this in the head once. */
+const CSS = `.kbd .sk-sc{display:none}
+.kbd-caret{animation:kbd-blink 1s steps(1) infinite;will-change:opacity;color:var(--sk-active);margin-left:.05em}
+@keyframes kbd-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kbd-caret{animation:none}}`
 export function Keyboard2({ profile = "sculpt", legendAt }: Cap = {}) {
   const [text, setText] = React.useState("")
   const [caps, setCaps] = React.useState(false)
@@ -97,6 +103,7 @@ export function Keyboard2({ profile = "sculpt", legendAt }: Cap = {}) {
   const onType = React.useCallback((k: K) => typeRef.current(k), [])
   return (
     <div className="flex flex-col items-center gap-3" style={{ ["--sk-u" as any]: "50px" }}>
+      <style href="sk-k2" precedence="default">{CSS}</style>
       <Case cols={16.25} rows={6.25} aria-label="IN-K2 keyboard" className="kbd">
         {POCKETS.map(([x, y, w, h], i) => (
           <Pocket key={i} at={`${x},${y}`} span={`${w}x${h}`}>

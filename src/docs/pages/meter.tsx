@@ -6,7 +6,7 @@ import USAGE from "@docs/usage/meter.tsx?raw"
 import { ComponentPage } from "@docs/part-page"
 import { Toggle } from "@/components/synthkit/key"
 import { Glyph } from "@/lib/glyphs"
-import { useGroove } from "@docs/audio/groove"
+import { useGroove } from "@/components/synthkit/kits/groove"
 
 /* The lead demo plays: the key runs the docs' loop, and the meters show how far through it is: the four bars, the bar
    it is in and the beat. */

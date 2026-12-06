@@ -7,7 +7,8 @@
     "build": "vite build",
     "registry:build": "shadcn build",
     "check:palette": "node scripts/check-palette.mjs",
-    "check:props": "node scripts/props.mjs --check"
+    "check:props": "node scripts/props.mjs --check",
+    "check:registry": "node scripts/registry-items.mjs --check"
   },
   "keywords": [],
   "author": "Cory Williams",

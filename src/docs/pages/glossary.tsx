@@ -9,6 +9,7 @@ export const termSlug = (t: string) => t.toLowerCase().replace(/\s+/g, "-")
 
 const TERMS: [string, string, string?][] = [
   ["Bed", "The area of a case where keys sit: a dark recess below the case's face, or with mat, a rubber plate. A case has one full bed, or pockets.", "building"],
+  ["Block", "A ready-made group of parts to drop into an instrument, such as the Keypad. Install it whole, then change it.", "keypad"],
   ["Cap", "The part of a control you hold, such as a knob, or the cap of a fader or slide switch. Set its colour with cap."],
   ["Case", "The body of an instrument. It holds parts on its grid.", "case"],
   ["Cell", "The unit SynthKit measures in. One cell is one key wide, 72px at default density. Sizes write it as u, such as 2u.", "building"],
@@ -23,7 +24,7 @@ const TERMS: [string, string, string?][] = [
   ["Fixture", "Hardware fixed to a case that does nothing, such as a grille or a screw.", "building"],
   ["Flush", "Set straight on the surface under it, with no body or well of its own.", "building"],
   ["Indicator", "The small light on a part. It lights when the part is on.", "state"],
-  ["Kit", "A finished instrument made of parts and blocks, such as the IN-4 Synth. Take its code to build on it.", "in-4"],
+  ["Kit", "A finished instrument made of parts and blocks, such as the IN-4 Synth. Install it whole to build on it.", "in-4"],
   ["Landmark colour", "A colour that helps you find a part. It is Ochre, Tangerine, Signal, Brick, Fern, Sky or Cobalt.", "materials"],
   ["Latching", "On until you press it again, like a Toggle."],
   ["Legend", "The text or icon printed on a key's cap."],

@@ -1,7 +1,7 @@
 import * as React from "react"
 import { SynthKit, type Density } from "@/lib/synthkit"
 import { PageHead, H2, P, Code, Preview, Props } from "@docs/page"
-import { Recorder } from "@docs/kits/recorder"
+import { Recorder } from "@/components/synthkit/kits/recorder"
 import { Case } from "@/components/synthkit/case"
 import { Display } from "@/components/synthkit/display"
 import { Gauge } from "@/components/synthkit/gauge"

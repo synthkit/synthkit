@@ -104,12 +104,6 @@ code,pre{font-family:var(--docs-mono)}
 .lab .lab-pressed .sk-body,.lab .lab-pressed .sk-thumb{--_p:1 !important}
 .lab .lab-focus .sk-well{outline:2px solid var(--sk-active);outline-offset:2px}
 
-/* Keyboard example: legends only (the shortcut glyph would repeat them), and a blinking caret */
-.kbd .sk-sc{display:none}
-.kbd-caret{animation:kbd-blink 1s steps(1) infinite;will-change:opacity;color:var(--sk-active);margin-left:.05em}
-@keyframes kbd-blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.kbd-caret{animation:none}}
-
 /* ---------- Materials and colour page ----------
    Backdrops shade along the sun, like the parts on them. Swatches are real surfaces: the body gradient, sheen and
    grain of a part, drawn flat. */
@@ -205,11 +199,6 @@ code,pre{font-family:var(--docs-mono)}
   box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 rgba(255,255,255,var(--sk-rim)),0 1px 2px rgba(0,0,0,.15)}
 .doc-panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--sk-tb);opacity:var(--sk-gt);mix-blend-mode:var(--sk-blend);pointer-events:none}
 
-/* IN-4 (docs kit): a transport key's number with its action drawn small under it */
-.in4-legend{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1}
-.in4-legend svg{width:calc(var(--_U) * .16);height:calc(var(--_U) * .16)}
-.in1-legend{display:flex;align-items:center;justify-content:center;line-height:1}
-.in1-legend svg{width:calc(var(--_U) * .24);height:calc(var(--_U) * .24)}
 
 /* A link in running text is underlined, so it reads as a link: a soft line in the text's own colour that firms on hover.
    Links with a class of their own (the sidebar, buttons, cards) style themselves. */

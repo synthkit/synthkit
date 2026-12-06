@@ -1,6 +1,7 @@
-import SOURCE from "@docs/kits/rubber-synth.tsx?raw"
+import SOURCE from "@/components/synthkit/kits/rubber-synth.tsx?raw"
 import { PageHead, H2, P, Preview, TakeIt } from "@docs/page"
-import { RubberSynth, RUBBER_SYNTH_CODE, RADIUS } from "@docs/kits/rubber-synth"
+import { RubberSynth, RADIUS } from "@/components/synthkit/kits/rubber-synth"
+import { RUBBER_SYNTH_CODE } from "@docs/kits/code"
 import { href } from "@docs/nav"
 import { BuiltFrom, Related } from "@docs/related"
 
@@ -23,7 +24,7 @@ export function RubberSynthPage() {
       <P>The Wave keys are momentary keys, and the lit one is the wave in use. Chord, Hold, Arp and Beat are <a href={href("toggle")}>Toggles</a>, side by side because they set how the keys play. The keys sit in <a href={href("glossary", "pocket")}>pockets</a> three quarters of a cell tall. Each pocket's <code>at</code> ends in .125, an eighth of a cell, so its keys centre on the knobs' row.</P>
       <P>Octave is a Dial from 2 to 5 with <code>step={1}</code>, so it clicks from octave to octave and its pointer shows where you are. Power is a flush <a href={href("switch")}>Switch</a> at the end of the row. Its Cream cap is the one accent, so it is easy to find. Off, every part is <code>disabled</code>, so its print and lights go quiet.</P>
       <P>The drums and the arpeggiator share one step clock, <code>useSteps</code> from lib/sounds. It gives each step its start time on the audio clock, so the two stay in time.</P>
-      <TakeIt source={SOURCE} changes={[
+      <TakeIt name="in-5" source={SOURCE} changes={[
         ["Make it dark", <>Set <code>material="night"</code> on the <code>&lt;SynthKit&gt;</code> and the Case. The case and keybed turn graphite on the Carbon mat.</>],
         ["Make it one moulding", <>Set <code>bedColor="signal"</code> on the Case. The mat turns Signal, a little darker than the case, so keys, mat and case read as one moulding.</>],
         ["Make the bars pips", <>Set <code>indicator="pip"</code> on the Keybed. A small light on each key shows the note that sounds, in place of the bar.</>],

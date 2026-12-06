@@ -6,7 +6,7 @@ import USAGE from "@docs/usage/lamp.tsx?raw"
 import { ComponentPage } from "@docs/part-page"
 import { Toggle } from "@/components/synthkit/key"
 import { Glyph } from "@/lib/glyphs"
-import { useGroove } from "@docs/audio/groove"
+import { useGroove } from "@/components/synthkit/kits/groove"
 
 /* The lead demo plays: the key runs the docs' loop and the lamps follow it. Play lights while it runs, Beat flashes on
    each beat, the long ladder steps through the bar and the tall one climbs with the four bars. */

@@ -1,7 +1,7 @@
 import * as React from "react"
-import SOURCE from "@docs/blocks/keyboard-k2.tsx?raw"
+import SOURCE from "@/components/synthkit/blocks/keyboard-k2.tsx?raw"
 import { PageHead, H2, P, Preview, BarChoice, TakeIt } from "@docs/page"
-import { Keyboard2 } from "@docs/blocks/keyboard-k2"
+import { Keyboard2 } from "@/components/synthkit/blocks/keyboard-k2"
 import { href } from "@docs/nav"
 import { BuiltFrom, Related } from "@docs/related"
 
@@ -43,7 +43,7 @@ export function KeyboardPage() {
       <P>Type on your own keyboard. The matching keys press here, and the screen shows the text. Back deletes a letter, and Esc or Del clears the screen. Click Caps and it <a href={href("glossary", "latching")}>latches</a>, staying down until you click it again. The letters then type in capitals. Turn the knob to set the volume from 0 to 100. The screen shows the new value. Pick a Key profile in the bar to change the shape of the caps. Pick a Legend place to move the <a href={href("glossary", "legend")}>legends</a>, the letters printed on the caps.</P>
       <H2 id="how-its-built">How it's built</H2>
       <P>Key widths are in <a href={href("glossary", "cell")}>cells</a>, the unit of the grid, written u. A 1.25u key spans 1.25 cells, and the space bar spans 6.25. Each row adds up to 15 cells. A navigation column one cell wide sits beside the rows. The keys sit in <a href={href("glossary", "pocket")}>pockets</a>, islands of the <a href={href("glossary", "bed")}>bed</a>, the dark recess cut into the case. Each group of keys has its own pocket. A strip of case a quarter cell deep runs under the function row. The letter, number and space keys are Office. The function row and the modifiers are Field. Return and the knob are Brick, the one <a href={href("glossary", "landmark-colour")}>landmark colour</a>, which helps you find your way. The knob is a <a href={href("glossary", "flush")}>flush</a> Dial, set straight on the case. To put the Keyboard on a bigger case, leave it a space 16.25 cells wide and 6.25 deep.</P>
-      <TakeIt source={SOURCE} changes={[
+      <TakeIt name="keyboard" source={SOURCE} changes={[
         ["Change the caps", <>Pass <code>profile="dish"</code> to <code>Keyboard2</code> in place of sculpt. Each cap gets a hollow for the fingertip.</>],
         ["Move the landmark colour", <>Set <code>MARK</code> to <code>"cobalt"</code>. Return and the knob both turn Cobalt.</>],
         ["Change the letter keys", <>Set <code>ALPHA</code> to <code>"studio"</code>. The letter, number and space keys turn chalk white.</>],

@@ -31,6 +31,9 @@ const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A�
 const nameOf = (midi: number) => `${NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`
 /** A transport legend: the key's number, with its action drawn small under it. */
 const legend = (n: string, glyph: GlyphName) => <span className="in4-legend"><span>{n}</span><Glyph name={glyph} /></span>
+/* the transport legends' layout, the number over its small glyph. React puts this in the head once. */
+const CSS = `.in4-legend{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1}
+.in4-legend svg{width:calc(var(--_U) * .16);height:calc(var(--_U) * .16)}`
 
 /** `scene` sets the Stage, or `scene={null}` for none. `material`, or `finish` and `color`, set the case in place of Studio; its
     parts take theirs from the nearest <SynthKit>. `shortcuts` plays the keys from A to K. */
@@ -111,31 +114,6 @@ export function Synth({ scene = "paper", sun, material, finish, color, shortcuts
           }} />
       </Case>
   )
-  return scene === null ? face : <Stage scene={scene} sun={sun}>{face}</Stage>
+  const out = scene === null ? face : <Stage scene={scene} sun={sun}>{face}</Stage>
+  return <><style href="sk-in4" precedence="default">{CSS}</style>{out}</>
 }
-
-/** The layout as written in code. */
-export const SYNTH_CODE = `const synth = useSynth({ cutoff, resonance: res, level, glide })
-
-<Stage scene="paper">
-  <Case aria-label="IN-4 · Synth" material="studio" cols={8} rows={6.75}>
-    <Grille at="1,1" span="2x2.25" flush pattern="holes" />
-    <Display at="3,1" span="4x1" flush label="IN-4 · Oct 3" value={note}
-      status={[{ label: "Rec", tone: "alert", on: rec }, { label: "Play", tone: "ok", on: playing }, { label: "Loop", tone: "attention", on: loop }]} />
-    <Pocket at="3,2.25" span="4x1">
-      <Key legend={<>1<Glyph name="play" /></>} aria-label="Play" onClick={play} />  {/* 2 Stop, 3 Record, 4 Loop */}
-    </Pocket>
-    <Dial at="7,1" span="2x2" flush knob="cylinder" cap="ochre" label="Cutoff" value={cutoff} onValueChange={setCutoff} />
-
-    <Dial at="1,3.5" flush knob="cylinder" cap="pewter" label="Level" value={level} onValueChange={setLevel} />
-    <Dial at="2,3.5" flush knob="cylinder" label="Res" value={res} onValueChange={setRes} />
-    <Fader at="3,3.5" span="4x1" orientation="horizontal" flush label="Glide" value={glide} onValueChange={setGlide} />
-    <Pocket at="7,3.5" span="2x1">
-      <Key legend="−" aria-label="Octave down" onClick={octaveDown} />
-      <Key legend="+" aria-label="Octave up" onClick={octaveUp} />
-    </Pocket>
-
-    <Keybed at="1,4.75" keys={8} from="C3" profile="pill" shortcuts held={playingNote}
-      onNoteChange={(note, down, midi) => (down ? synth.noteOn(midi) : synth.noteOff(midi))} />
-  </Case>
-</Stage>`
