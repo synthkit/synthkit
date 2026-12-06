@@ -1,0 +1,44 @@
+{
+  "name": "synthkit",
+  "version": "0.2.0",
+  "description": "Hardware-grade synth controls for the web: a shadcn registry for React.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "registry:build": "shadcn build",
+    "check:palette": "node scripts/check-palette.mjs",
+    "check:props": "node scripts/props.mjs --check"
+  },
+  "keywords": [],
+  "author": "Cory Williams",
+  "license": "MIT",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.77.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.0",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.1",
+    "shadcn": "^4.23.0",
+    "tailwindcss": "^4.3.5",
+    "tone": "^15.1.22",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "type": "module",
+  "homepage": "https://synthkit.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/synthkit/synthkit.git"
+  },
+  "private": true
+}

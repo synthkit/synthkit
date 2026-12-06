@@ -1,0 +1,39 @@
+/* SynthKit: Dial. Import after synthkit.css. */
+/* ---------- Dial: a knob on a body, around a printed scale ---------- */
+.sk-dial{--_u:var(--_W);--_t:var(--sk-travel)}
+.sk-dial .sk-body{cursor:grab;touch-action:none}
+.sk-dial[data-active] .sk-body{cursor:grabbing}
+
+.sk-dial[data-cap=metal]{--_cl:var(--sk-steel);--_ch:color-mix(in oklab,var(--sk-silver),#fff 70%);--_mc:var(--sk-carbon)}
+.sk-dial:has(.sk-lab) .sk-c{top:calc(50% - var(--_U) * .1);scale:calc(1 - .16 / var(--_kc))}
+.sk-dial .sk-lab{position:absolute;bottom:calc(var(--_U) * .07);left:calc(var(--_U) * .08);max-width:calc(100% - var(--_U) * .16);overflow:hidden;text-overflow:ellipsis}
+.sk-dial .sk-val{position:absolute;top:calc(var(--_U) * .07);right:calc(var(--_U) * .08);opacity:0;transition:opacity .2s}
+/* the value shows while you turn: by hand (active), or for a second after a key or the wheel (showing) */
+.sk-dial:is([data-active],[data-showing]) .sk-val{opacity:1;transition:opacity .05s}
+/* The scale's circle shares the knob's centre. With a label the knob moves up and shrinks; the circle does the same by
+   its width, not by scale, so the marks keep their size. It sits just outside the ring and clear of the label.
+   The circle and every mark land on whole pixels, and a mark is a whole even number of pixels across, so all the
+   marks are drawn the same size. */
+.sk-scale{left:round(50%,1px);top:round(50%,1px);width:round(86%,2px);aspect-ratio:1}
+.sk-dial:has(.sk-lab) .sk-scale{scale:none;top:round(calc(50% - var(--_U) * .1),1px);width:round(calc(82% * (1 - .16 / var(--_kc))),2px)}
+.sk-tick{position:absolute;left:round(calc(50% + var(--_tx) * 100%),1px);top:round(calc(50% + var(--_ty) * 100%),1px);width:max(2px,round(calc(var(--_U) * .028),2px));aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:color-mix(in oklab,var(--sk-ink),var(--sk-core) 70%)}
+.sk-dial:is([data-active],[data-showing]) .sk-tick[data-on]{background:var(--sk-active)}
+/* knob size: how much of the body the knob fills. The ring and its cast shadow follow it; a large knob covers the scale */
+.sk-dial[data-knob-size=small] .sk-kn{width:34%}
+.sk-dial[data-knob-size=small] .sk-kn[data-knob=fin]{width:28%}
+.sk-dial[data-knob-size=small] .sk-ring{width:52%}
+.sk-dial[data-knob-size=small] .sk-cast{width:36%}
+.sk-dial[data-knob-size=large] .sk-kn{width:80%}
+.sk-dial[data-knob-size=large] .sk-kn[data-knob=fin]{width:72%}
+.sk-dial[data-knob-size=large] .sk-ring{width:90%}
+.sk-dial[data-knob-size=large] .sk-cast{width:82%}
+.sk-dial[data-knob-size=large] .sk-scale{display:none}
+/* label placement: centred under the knob, or centred over it (the knob then moves down to clear it) */
+.sk-dial[data-label-at=bottom] .sk-lab,.sk-dial[data-label-at=top] .sk-lab{left:50%;translate:-50% 0;max-width:calc(100% - var(--_U) * .16);overflow:hidden;text-overflow:ellipsis}
+.sk-dial[data-label-at=top] .sk-lab{bottom:auto;top:calc(var(--_U) * .07)}
+.sk-dial[data-label-at=top]:has(.sk-lab) .sk-c{top:calc(50% + var(--_U) * .1)}
+.sk-dial[data-label-at=top]:has(.sk-lab) .sk-scale{top:round(calc(50% + var(--_U) * .1),1px)}
+.sk-dial[data-label-at=top] .sk-val{top:auto;bottom:calc(var(--_U) * .07)}
+/* a flush knob's label is printed on the case, so a long one runs past the cell instead of being cut: centred over or
+   under the knob, or on from the corner. On a body it is printed on the tile and stops at its edge. */
+.sk-dial[data-flush] .sk-lab{max-width:none;overflow:visible}

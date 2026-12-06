@@ -1,0 +1,48 @@
+/* SynthKit: Stick. Import after synthkit.css. */
+/* A thumbstick seen from straight above: a round dark well cut into the body, and over it a wide cap on a pole. The cap
+   is a rounded lip covered in a fine diamond knurl, round a smooth shallow dish. At rest a ring of well shows round it;
+   pushed, it rides out over the well's edge, showing its wall toward the centre, and its cast shadow moves only half as
+   far, so the head reads as tilting on its pole. Every shade follows the sun. */
+.sk-stick .sk-body{cursor:default}
+/* the well: the round opening the pole stands in */
+.sk-stick-gate{position:absolute;left:50%;top:12%;width:60%;aspect-ratio:1;translate:-50% 0;border-radius:50%;outline:none;cursor:grab;touch-action:none;
+  background:radial-gradient(circle at calc(50% + var(--_lx) * 14%) calc(50% + var(--_ly) * 14%),var(--sk-slot) 30%,color-mix(in oklab,var(--sk-bed),#fff 6%) 72%);
+  box-shadow:inset calc(var(--_sx) * 1.5px) calc(var(--_sy) * 1.5px) 3px rgba(0,0,0,.8),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent)}
+.sk-stick-gate:active{cursor:grabbing}
+/* with a label the well, and the cap in it, scale by 1 - .16 / cols, as a labelled Dial's knob does: 84% at 1x1, 92% at
+   2x2. So the cap pushed fully down still clears the label at 1x1, at every density. */
+.sk-stick:has(.sk-lab) .sk-stick-gate{width:calc(60% * (1 - .16 / var(--_kc)))}
+/* the cast shadow: its own layer under the cap, moving half as far as the cap, so it lags toward the centre */
+.sk-stick-gate::after{content:"";position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  translate:calc(-50% + var(--_x) * 11% + var(--_sx) * 4px * var(--_dp)) calc(-50% - var(--_y) * 11% + var(--_sy) * 6px * var(--_dp));
+  background:rgba(0,0,0,calc(var(--sk-cast) + .25));filter:blur(4px)}
+/* the cap: travels 22% of its own width either way, which carries it over the well's edge */
+.sk-stick-cap{position:absolute;z-index:1;left:50%;top:50%;width:84%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  translate:calc(-50% + var(--_x) * 22%) calc(-50% - var(--_y) * 22%);
+  --_c:var(--_cap,color-mix(in oklab,var(--sk-graphite),var(--sk-carbon) 40%));--_kp:max(3px,calc(var(--_U) * .04));
+  background:
+    /* the knurl: two fine cross-hatches, each groove a dark line with a lit edge */
+    repeating-linear-gradient(45deg,rgba(0,0,0,.42) 0 1px,transparent 1px var(--_kp)),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.42) 0 1px,transparent 1px var(--_kp)),
+    repeating-linear-gradient(45deg,transparent 0 1px,rgba(255,255,255,.07) 1px 2px,transparent 2px var(--_kp)),
+    repeating-linear-gradient(-45deg,transparent 0 1px,rgba(255,255,255,.07) 1px 2px,transparent 2px var(--_kp)),
+    /* the rounded lip: its crown lit on the sun's side, falling into shade at both edges */
+    radial-gradient(circle closest-side at calc(50% + var(--_lx) * 6%) calc(50% + var(--_ly) * 6%),rgba(0,0,0,.6) 56%,transparent 66%,rgba(255,255,255,.16) 76%,transparent 86%,rgba(0,0,0,.65) 100%),
+    linear-gradient(var(--sk-sun),rgba(255,255,255,.14),transparent 45%,rgba(0,0,0,.3)),
+    linear-gradient(var(--sk-sun),color-mix(in oklab,var(--_c),#fff 22%),var(--_c) 55%,color-mix(in oklab,var(--_c),#000 30%));
+  box-shadow:
+    inset calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 90%),transparent),
+    inset 0 0 0 1px color-mix(in oklab,var(--_c),#000 50%),
+    /* off-centre, its wall shows toward the centre */
+    calc(var(--_x) * -1 * var(--_U) * .025) calc(var(--_y) * var(--_U) * .025) 0 color-mix(in oklab,var(--_c),#000 45%),
+    0 0 0 1px rgba(0,0,0,.35)}
+/* the dish: smooth, a little lighter than the lip, its wall shaded on the sun's side and its far rim lit */
+.sk-stick-cap::after{content:"";position:absolute;inset:22%;border-radius:50%;
+  background:radial-gradient(circle at calc(50% + var(--_lx) * 25%) calc(50% + var(--_ly) * 25%),color-mix(in oklab,var(--_c),#000 18%),color-mix(in oklab,var(--_c),#fff 12%) 80%);
+  box-shadow:inset calc(var(--_lx) * 2px) calc(var(--_ly) * 2px) 3px rgba(0,0,0,.5),calc(var(--_sx) * .75px) calc(var(--_sy) * .75px) 0 color-mix(in oklab,var(--_c),#fff 18%)}
+/* the label prints on a Dial's bottom-label line, .07U up, so it shares a row's line at any size */
+.sk-stick .sk-lab{position:absolute;bottom:calc(var(--_U) * .07);left:50%;translate:-50% 0;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+/* focus rings the well; the body's own ring would draw a second one round the body */
+.sk-stick .sk-well::after{display:none}
+.sk-stick-gate:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.sk-stick[data-disabled] .sk-stick-gate{opacity:.5;cursor:default}

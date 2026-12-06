@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "../registry/synthkit/styles/synthkit.css";
+@import "../registry/synthkit/styles/synthkit/key.css";
+@import "../registry/synthkit/styles/synthkit/button.css";
+@import "../registry/synthkit/styles/synthkit/segmented.css";
+@import "../registry/synthkit/styles/synthkit/fader.css";
+@import "../registry/synthkit/styles/synthkit/dial.css";
+@import "../registry/synthkit/styles/synthkit/slide-switch.css";
+@import "../registry/synthkit/styles/synthkit/switch.css";
+@import "../registry/synthkit/styles/synthkit/selector.css";
+@import "../registry/synthkit/styles/synthkit/display.css";
+@import "../registry/synthkit/styles/synthkit/grille.css";
+@import "../registry/synthkit/styles/synthkit/screw.css";
+@import "../registry/synthkit/styles/synthkit/print.css";
+@import "../registry/synthkit/styles/synthkit/case.css";
+@import "../registry/synthkit/styles/synthkit/stage.css";
+@import "../registry/synthkit/styles/synthkit/roller.css";
+@import "../registry/synthkit/styles/synthkit/meter.css";
+@import "../registry/synthkit/styles/synthkit/lamp.css";
+@import "../registry/synthkit/styles/synthkit/pad.css";
+@import "../registry/synthkit/styles/synthkit/wheel.css";
+@import "../registry/synthkit/styles/synthkit/ribbon.css";
+@import "../registry/synthkit/styles/synthkit/stick.css";
+@import "../registry/synthkit/styles/synthkit/jack.css";
+@import "../registry/synthkit/styles/synthkit/slide-rule.css";
+@import "../registry/synthkit/styles/synthkit/gauge.css";
+@import "../registry/synthkit/styles/synthkit/keybed.css";
+@import "../registry/synthkit/styles/synthkit/record-player.css";
+@import "../registry/synthkit/styles/synthkit/disc-player.css";
+
+/* Tailwind 4 gives buttons the arrow cursor. Everything on the site you can press, pick or drag shows the pointer, as
+   the parts already do. In the base layer, so a class can still change it. */
+@layer base {
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="radio"], [role="checkbox"],
+  [role="switch"], [role="option"], summary, select, label:has(> input[type="range"]), input[type="range"] { cursor: pointer; }
+  /* Ligatures off for all monospace text on the site, code included: Azeret Mono, the parts' face, draws x between
+     digits as a times sign (2x2 as 2×2), wrong for sizes a reader copies, and code is read character by character. */
+  code, kbd, pre, samp, .font-mono { font-variant-ligatures: none; }
+}
+/* The docs site's own mono is IBM Plex Mono: code, tables of props and the site's small labels. It is narrower than
+   Azeret Mono (.60em a figure against .65), its x-height is close to Archivo's, and its braces stay braces at inline
+   size. The parts keep --sk-font-mono (Azeret Mono) for their scales, values and shortcuts. */
+@theme { --font-sans: Archivo, ui-sans-serif, system-ui, sans-serif; --font-mono: var(--docs-mono); }
+:root{ --docs-mono:"IBM Plex Mono",ui-monospace,monospace; --bg:#e7e4df; --ink:#1a1a1a; --ink2:#66645f; --body:#4a4944; --line:rgba(0,0,0,.1); --card:#efede9; --type:#8a4b2e;
+  --code-bg:#f4f2ee; --code-ink:#26251f; --code-mute:#6f6c65; --code-line:rgba(0,0,0,.08); --code-chip:rgba(0,0,0,.06); --code-chip-hi:rgba(0,0,0,.1); --stage-lo:#dcd8d1; --stage-hi:#f4f2ee; --canvas:#e8e5e0 }
+/* --ink2 is for small labels (4.7:1, AA); --body is for reading text (7.1:1). The dark theme changes the page around the
+   parts, never the parts: they keep their own materials. Its greys hold the same contrast (labels 5.6:1, text 8.4:1). */
+[data-theme=dark]{ --bg:#18181a; --ink:#ecebe7; --ink2:#8f8d87; --body:#b4b2ab; --line:rgba(255,255,255,.1); --card:#212123; --type:#e3a27f;
+  --code-bg:#0e0e0f; --code-ink:#e9e7e2; --code-mute:#8a877f; --code-line:rgba(255,255,255,.07); --code-chip:rgba(255,255,255,.1); --code-chip-hi:rgba(255,255,255,.15); --stage-lo:#141415; --stage-hi:#2a2a2c; --canvas:#1f1f20 }
+html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 var(--sk-font);overflow-x:clip}
+code,pre{font-family:var(--docs-mono)}
+/* Code in running text: a prop, value or path inside a sentence. Mono runs wider than Archivo, so at the text's own
+   size it reads larger than the words round it: it is set at .9em on a flat chip that marks where it starts and ends. Page type, not a part, so the chip is flat (no sunlight). A chip never breaks across lines; anything
+   too long for one belongs in a code block. Code with its own class keeps its own. */
+:where(main, [role=dialog]) code:not([class]):not(pre code):not(.docs-code code):not([class*="mx-"] code):not(td > code):not(th > code){
+  font-size:.9em;padding:.1em .2em;border-radius:.3em;background:var(--code-chip);white-space:nowrap}
+/* In a table, code is the column's content, not a word in a sentence: plain mono at the cell's size and weight 400,
+   like the props tables. */
+:where(main, [role=dialog]) :is(td, th) > code:not([class]){font-weight:400}
+
+/* Tables (Props and Table in src/docs/page.tsx) under 34rem wide, as on a phone: each row stacks instead of scrolling
+   sideways. The first cell names the row; each cell after it carries its column's name as a small label; the last
+   cell, the description, runs the full width below. Set by the table's own width, not the window's. The roles in the
+   markup keep it a table to a screen reader once the cells are blocks. */
+.docs-table{container-type:inline-size}
+@container (max-width:34rem){
+  .docs-table thead{display:none}
+  .docs-table :is(table,tbody,tr,td){display:block}
+  .docs-table tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .docs-table tr:last-child{border-bottom:0}
+  .docs-table td{padding:0;border:0;min-width:0;max-width:none;white-space:normal}
+  .docs-table td + td{margin-top:4px}
+  .docs-table td:last-child:not(:first-child){margin-top:8px}
+  .docs-table td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);display:inline-block;
+    min-width:5.5rem;margin-right:8px;font:500 10.5px/1 var(--docs-mono);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink2);vertical-align:1px}
+  .docs-table td:last-child:not(:first-child)[data-label]::before{display:block;margin:0 0 4px}
+}
+
+/* ---------- shadcn, for the docs site's own components (components/ui) ----------
+   shadcn's tokens are the site's tokens under shadcn's names, so its components sit in the page like the rest of the
+   chrome. `dark:` follows the site's theme switch, not the OS. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:root,[data-theme=dark]{ --background:var(--bg); --foreground:var(--ink); --muted:var(--card); --muted-foreground:var(--ink2);
+  --border:var(--line); --input:var(--line); --ring:var(--sk-active); --destructive:var(--sk-alert); --radius:.625rem }
+@theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --color-muted:var(--muted);
+  --color-muted-foreground:var(--muted-foreground); --color-border:var(--border); --color-input:var(--input);
+  --color-ring:var(--ring); --color-destructive:var(--destructive);
+  --radius-md:calc(var(--radius) - 2px); --radius-lg:var(--radius) }
+
+/* Code samples (Code in src/docs/page.tsx). The block follows the site theme, and inside it shadcn's tokens are the code
+   surface's. Ligatures are off: the code font would otherwise join 2x2 into one glyph, and code is read character by
+   character. Code is 14px, 13px in a small block. */
+.docs-code{ --foreground:var(--code-ink); --muted:var(--code-chip); --muted-foreground:var(--code-mute); --background:var(--code-bg);
+  --input:var(--code-line); background:var(--code-bg); color:var(--code-ink) }
+.docs-code pre,.docs-code code{font-family:var(--docs-code-font,var(--docs-mono));font-size:var(--docs-code-size,14px);
+  line-height:1.7;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0}
+.docs-code[data-size=sm]{--docs-code-size:13px}
+
+/* Lab: forced states for side-by-side review */
+.lab .lab-pressed .sk-body,.lab .lab-pressed .sk-thumb{--_p:1 !important}
+.lab .lab-focus .sk-well{outline:2px solid var(--sk-active);outline-offset:2px}
+
+/* Keyboard example: legends only (the shortcut glyph would repeat them), and a blinking caret */
+.kbd .sk-sc{display:none}
+.kbd-caret{animation:kbd-blink 1s steps(1) infinite;will-change:opacity;color:var(--sk-active);margin-left:.05em}
+@keyframes kbd-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kbd-caret{animation:none}}
+
+/* ---------- Materials and colour page ----------
+   Backdrops shade along the sun, like the parts on them. Swatches are real surfaces: the body gradient, sheen and
+   grain of a part, drawn flat. */
+.mx-sw{display:block;padding:0;position:relative;border-radius:calc(var(--_r, 8px));overflow:hidden;isolation:isolate;
+  background:linear-gradient(var(--sk-sun),var(--sk-lo),var(--sk-core) 55%,var(--sk-hi));
+  box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 rgba(255,255,255,calc(var(--sk-rim) * .7)),inset 0 0 0 1px rgba(0,0,0,.14)}
+.mx-sw::before{content:"";position:absolute;inset:0;background:var(--sk-tb);opacity:calc(var(--sk-gt) * var(--sk-gk));mix-blend-mode:var(--sk-blend);pointer-events:none}
+.mx-sw::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at calc(50% + var(--_lx) * 40%) calc(50% + var(--_ly) * 40%),rgba(255,255,255,var(--sk-spec)) 0,transparent var(--sk-ss))}
+.mx-sw-face{position:relative;z-index:1;display:block;height:100%}
+
+.mx{--sk-canvas:var(--canvas);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.mx-stage{display:grid;place-items:center;padding:40px 20px;min-height:380px;overflow-x:auto;
+  background:linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi));border-bottom:1px solid var(--line)}
+.mx-panel{padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.mx-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.mx-name{font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-.025em}
+.mx-sub{margin-top:4px;font-size:14.5px;color:var(--body)}
+.mx-code{font-size:12.5px;padding:6px 10px;border-radius:8px;background:var(--code-bg);color:var(--code-ink);white-space:nowrap}
+.mx-pick{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:6px 16px}
+.mx-pick-head{display:flex;flex-direction:column;gap:3px;font:500 10.5px/1 var(--sk-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.mx-pick-val{font:500 13px/1.2 var(--sk-font);letter-spacing:0;text-transform:none;color:var(--ink)}
+.mx-pick-row{display:flex;flex-wrap:wrap;gap:6px}
+.mx-opt{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;font-size:13px;color:var(--body);transition:background .12s,color .12s}
+.mx-opt:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.mx-opt-mat{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1px solid var(--line)}
+.mx-opt-mat .mx-sw{width:22px;height:22px;--_r:6px}
+.mx-opt-fin{padding:6px 11px;border:1px solid var(--line)}
+.mx-opt[aria-checked=true]{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
+.mx-opt:not([aria-checked=true]):hover{background:color-mix(in oklab,var(--ink),transparent 94%)}
+.mx-opt-col{padding:3px;border-radius:50%}
+.mx-opt-col .mx-sw{width:26px;height:26px;border-radius:50%}
+.mx-opt-col[aria-checked=true]{box-shadow:0 0 0 2px var(--ink)}
+
+.mx-fins{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mx-fin,.mx-mat,.mx-mark{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.mx-fin p,.mx-mat p,.mx-mark p{margin:4px 0 8px;font-size:14px;line-height:1.45;color:var(--body)}
+.mx-fin code,.mx-mat code{font-size:12px;color:var(--type)}
+.mx-fin-sw{--sk-canvas:var(--canvas);display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0 10px;margin:-14px -14px 12px;border-radius:15px 15px 0 0;border-bottom:1px solid var(--line);
+  background:linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi))}
+.mx-fin-cols{display:flex;gap:0;font:500 10px/1 var(--sk-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.mx-fin-cols span{width:94px;text-align:center}
+.mx-fin-name,.mx-mark-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.mx-fin-name span,.mx-mark-name span{font:500 10.5px/1 var(--sk-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+
+.mx-ramp{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+.mx-ramp-all{grid-template-columns:repeat(10,1fr)}
+.mx-ramp-all .mx-ramp-sw{height:72px}
+.mx-ramp-sw{height:120px;--_r:10px}
+.mx-ramp-l{position:absolute;left:8px;bottom:8px;font:500 11px/1 var(--sk-font-mono);color:var(--sk-ink);opacity:.75}
+.mx-glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 8px;margin-top:12px}
+.mx-glyph{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mx-glyph .sk{grid-column:auto !important;grid-row:auto !important}
+.mx-glyph code{font:500 11px/1 var(--sk-font-mono);color:var(--ink2)}
+.mx-ramp-name{margin-top:8px;font-size:13.5px;font-weight:600}
+.mx-ramp-hex{font:500 10.5px/1.4 var(--sk-font-mono);color:var(--ink2)}
+.mx-caption{margin:10px 0 0;font-size:13px;color:var(--ink2)}
+.mx-marks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.mx-mark-sw{height:110px;--_r:10px;margin-bottom:12px}
+
+.mx-mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mx-mat-parts{display:grid;place-items:center;height:104px;margin:-14px -14px 12px;border-radius:15px 15px 0 0;border-bottom:1px solid var(--line);
+  background:linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi))}
+.mx-mat-name{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.mx-mat-spec{font:500 10.5px/1.6 var(--sk-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+
+.mx-steps{margin:12px 0;padding-left:22px;max-width:66ch;font-size:17px;line-height:1.6;color:var(--body);list-style:decimal}
+.mx-steps li{margin:4px 0}
+
+.mx-board{--sk-canvas:var(--canvas);border:1px solid var(--line);border-radius:22px;padding:18px 20px;overflow-x:auto;
+  background:linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi))}
+.mx-board-row{display:grid;grid-template-columns:96px repeat(19,calc(var(--sk-u) + var(--sk-seam)));align-items:center;width:max-content;margin:0 auto}
+.mx-board-row .sk{grid-column:auto !important;grid-row:auto !important}
+.mx-board-name{font-size:13px;font-weight:500;color:var(--body)}
+.mx-board-head{margin-bottom:6px}
+.mx-board-col{writing-mode:vertical-rl;rotate:180deg;justify-self:center;font:500 10px/1 var(--sk-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);height:64px}
+
+@media (max-width:640px){
+  .mx-pick{grid-template-columns:1fr}
+    .mx-ramp{grid-template-columns:repeat(3,1fr)}
+    .mx-ramp-all{grid-template-columns:repeat(4,1fr)}
+  .mx-marks{grid-template-columns:repeat(2,1fr)}
+}
+
+/* the demo settings panel: material swatches and choice groups */
+.ex-group{display:inline-flex;align-items:center;gap:6px}
+.ex-sw{all:unset;box-sizing:border-box;width:20px;height:20px;border-radius:50%;cursor:pointer;padding:0;
+  background:linear-gradient(135deg,color-mix(in oklab,var(--sk-core),#fff 30%),var(--sk-core) 55%,color-mix(in oklab,var(--sk-core),#000 22%));box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.ex-sw[aria-checked=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 2px var(--card,#efede9),0 0 0 3.5px var(--sk-active)}
+.ex-sw:focus-visible{outline:2px solid var(--sk-active);outline-offset:3px}
+/* a patch of panel face in a material, for docs examples that show parts set into a panel */
+.doc-panel{position:relative;isolation:isolate;padding:calc(var(--_U) * .2);border-radius:calc(var(--sk-radius) * 2);background:linear-gradient(var(--sk-sun),var(--sk-lo),var(--sk-core) 55%,var(--sk-hi));
+  box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 rgba(255,255,255,var(--sk-rim)),0 1px 2px rgba(0,0,0,.15)}
+.doc-panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--sk-tb);opacity:var(--sk-gt);mix-blend-mode:var(--sk-blend);pointer-events:none}
+
+/* IN-4 (docs kit): a transport key's number with its action drawn small under it */
+.in4-legend{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1}
+.in4-legend svg{width:calc(var(--_U) * .16);height:calc(var(--_U) * .16)}
+.in1-legend{display:flex;align-items:center;justify-content:center;line-height:1}
+.in1-legend svg{width:calc(var(--_U) * .24);height:calc(var(--_U) * .24)}
+
+/* A link in running text is underlined, so it reads as a link: a soft line in the text's own colour that firms on hover.
+   Links with a class of their own (the sidebar, buttons, cards) style themselves. */
+article :where(p, li, td, dd, figcaption) a:not([class]){color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:3px;text-decoration-color:color-mix(in oklab,currentColor 35%,transparent);transition:text-decoration-color .1s cubic-bezier(.22,1,.36,1)}
+article :where(p, li, td, dd, figcaption) a:not([class]):hover{text-decoration-color:currentColor}
+@media (prefers-reduced-motion:reduce){article :where(p, li, td, dd, figcaption) a:not([class]){transition:none}}

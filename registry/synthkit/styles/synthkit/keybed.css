@@ -1,0 +1,98 @@
+/* SynthKit: Keybed (with key.css and case.css). Import after synthkit.css. */
+/* ---------- Keybed: musical keys in their own bed ----------
+   The keybed takes one cell per natural across (each --_kwd wide, --_kp apart) and rows down. Its bed reaches half a seam past them, like a Pocket, so the rim round the keys
+   equals the seam between them. round: Keys on the grid, the sharps a half cell over in the top row. piano: long
+   flat-topped naturals with short Carbon sharps over their top half, lit by the sun like any body. */
+.sk-keybed{--_kw:1;--_kp:calc((var(--_U) + var(--_G)) * var(--_kw));--_kwd:calc(var(--_kp) - var(--_G));padding:0;position:relative;width:calc(var(--_kc) * (var(--_U) + var(--_G)));height:calc(var(--_kr) * (var(--_U) + var(--_G)))}
+/* its lit lip is the surrounding surface's: the Case or Stage it sits on, or else a faint lift of the page */
+.sk-kb-bed{--sk-canvas:color-mix(in oklab,var(--_bedc,var(--sk-carbon)),#000 16%);position:relative;box-sizing:border-box;width:calc(100% + var(--_G));height:calc(100% + var(--_G));margin:calc(var(--_G) / -2);
+  background:var(--sk-bed);border-radius:calc(var(--_r) + var(--_G));corner-shape:superellipse(var(--sk-k,1));
+  box-shadow:inset calc(var(--_sx) * 2px) calc(var(--_sy) * 2px) 5px rgba(0,0,0,.85),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 var(--sk-lip,color-mix(in oklab,var(--sk-canvas),#fff 10%))}
+/* pill: the bed is the traced pockets only, so the surface under the keybed shows between the sharps */
+.sk-bed.sk-kb-pockets{--sk-canvas:color-mix(in oklab,var(--_bedc,var(--sk-carbon)),#000 16%);background:transparent;box-shadow:none;margin:calc(var(--_G) / -2);border-radius:0}
+.sk-kb-cell{position:absolute;left:calc(var(--_G) / 2 + var(--_x) * var(--_kp));top:calc(var(--_G) / 2 + var(--_y) * (var(--_U) + var(--_G)))}
+/* A piano key pivots on a hinge at its back, so pressed it shows: its front end turning from the sun (darker, or
+   lighter with the sun in front), a recess shaded inside on its sun-facing edges as it drops below the case and its
+   neighbours, its own shadow tucking under it, and its front drawing back a little (foreshortening, eased in, never
+   stretched by the spring's overshoot). All from the one press (--_p). Sharps cast a short, light shadow, and their front lightens as they tip. */
+.sk-pk{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;touch-action:none;overflow:hidden;
+  left:calc(var(--_G) + var(--_x) * var(--_kp));top:var(--_G);width:var(--_kwd);height:calc(var(--_U) * var(--_kr) + var(--_G) * (var(--_kr) - 1));
+  border-radius:max(1.5px,calc(var(--_r) * .2)) max(1.5px,calc(var(--_r) * .2)) calc(var(--_r) * .7) calc(var(--_r) * .7);
+  --_pk-co:2px;--_pk-cb:4px;--_pk-sa:1;--_pe:calc(max(0, var(--_p,0)) * max(0, var(--_p,0)));
+  transform-origin:top;transform:scaleY(calc(1 - var(--_pe) * .008));
+  background:
+    var(--_pk-tip,linear-gradient(transparent,transparent)),
+    linear-gradient(180deg,transparent 86%,rgba(0,0,0,calc(var(--_pe) * .1))),
+    linear-gradient(180deg,transparent 30%,rgba(0,0,0,calc(var(--_p,0) * .36 * clamp(0, -1 * var(--_ly), 1)))),
+    linear-gradient(180deg,transparent 30%,rgba(255,255,255,calc(var(--_p,0) * .3 * clamp(0, var(--_ly), 1)))),
+    linear-gradient(var(--sk-sun),var(--sk-lo),var(--sk-core) 55%,var(--sk-hi));
+  filter:brightness(calc(1 - .06 * var(--_p,0)));
+  box-shadow:inset calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 100%),transparent),
+    inset calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 1px rgba(0,0,0,.12),
+    inset calc(var(--_sx) * 3px * var(--_p,0)) calc(var(--_sy) * 7px * var(--_p,0)) 8px -3px rgba(0,0,0,calc(var(--_p,0) * .45)),
+    calc(var(--_sx) * var(--_pk-co) * (1 - var(--_p,0) * .95)) calc(var(--_sy) * var(--_pk-co) * 1.5 * (1 - var(--_p,0) * .95)) calc(var(--_pk-cb) * (1 - var(--_p,0) * .57)) rgba(0,0,0,calc((var(--sk-cast) + .15) * var(--_pk-sa)))}
+.sk-pk{corner-shape:superellipse(var(--sk-k,1))}
+/* the end naturals' outer corners are concentric with the bed's: its radius less the rim (a seam), so the rim stays
+   even round the corner instead of the bed clipping a tighter key corner */
+.sk-pk[data-edge=start]{border-top-left-radius:var(--_r);border-bottom-left-radius:var(--_r)}
+.sk-pk[data-edge=end]{border-top-right-radius:var(--_r);border-bottom-right-radius:var(--_r)}
+.sk-pk::before{content:"";position:absolute;inset:0;background:var(--sk-tb);opacity:calc(var(--sk-gt) * var(--sk-gk));mix-blend-mode:var(--sk-blend);pointer-events:none}
+/* a sharp is too dark for its front to read darker as it tips, so its front catches more light instead: a soft
+   lightening toward the tip, strongest with the sun in front */
+.sk.sk-pk-sharp{--_kr:inherit}
+.sk.sk-pk-sharp[data-shade=dark]{--_pk-tip:linear-gradient(180deg,transparent 20%,color-mix(in oklab,var(--sk-glint) calc(var(--_p,0) * (30% + 18% * clamp(0, var(--_ly), 1))),transparent));
+}
+.sk.sk-pk-sharp{--_pk-co:1.2px;--_pk-cb:2.5px;--_pk-sa:.55;padding:0;display:block;z-index:1;width:calc(var(--_kwd) * .56);height:calc((var(--_U) * var(--_kr) + var(--_G) * (var(--_kr) - 1)) * .6);
+  left:calc(var(--_G) + var(--_x) * var(--_kp) - var(--_G) / 2 - var(--_kwd) * .28);border-radius:max(1.5px,calc(var(--_r) * .15)) max(1.5px,calc(var(--_r) * .15)) calc(var(--_r) * .45) calc(var(--_r) * .45)}
+.sk-pk-print{position:absolute;left:0;right:0;bottom:calc(var(--_U) * .12);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;
+  font:500 var(--_fs-lab)/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.06em;text-transform:uppercase;color:var(--sk-ink);opacity:.9}
+.sk-pk-sc{font-size:var(--_fs-sc);opacity:.85}
+/* a legend: a word, a number or an icon, sized to the key; on a sharp it sits near the tip, in the sharp's light ink */
+.sk-pk-legend{display:flex;align-items:center;justify-content:center;max-width:calc(var(--_kwd) * .9);overflow:hidden;white-space:nowrap}
+.sk-pk-legend svg{width:max(10px,calc(var(--_U) * .17));height:auto}
+.sk-pk-sharp .sk-pk-print{bottom:calc(var(--_U) * .1);color:color-mix(in oklab,var(--sk-carbon),#fff 80%)}
+/* a held note's light: one spot on every key, clear of the print */
+.sk-pk .sk-pip{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--_U) * .4);width:max(6px,calc(var(--_U) * .09));pointer-events:none}
+.sk-pk:focus-visible{outline:2px solid var(--sk-active);outline-offset:-2px}
+.sk-pk:disabled{cursor:default}
+/* rubber: silicone keys with round ends, in one bed traced concentric round them. The bed and the keys drop the
+   smoothing, so the ends are true half-circles and the bed's corners follow the end keys at an even rim. */
+.sk-keybed[data-profile=rubber] .sk-kb-pockets{--sk-radius:calc(var(--_U) / 2);--sk-smoothing:0}
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] :is(.sk-well,.sk-body){border-radius:999px;corner-shape:round}
+/* each rubber key is set in from its cell all round, so it is about four-fifths of the pitch wide and stays a long pill;
+   the groove between keys and the plate's rim grow by the same amount, so both stay even */
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-well{--_in:calc(var(--_KU) * .045);width:calc(var(--_W) - var(--_in) * 2);height:calc(var(--_H) - var(--_in) * 2);margin:var(--_in)}
+/* on a round end, print and the pip sit on the key's centre line: the legend at the top, the pip at the foot */
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber]:not([data-legend-at]) .sk-face:not(:has(>.sk-bar)){place-items:start center;padding-inline:0}
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-pip{left:50%;right:auto;translate:-50% 0;bottom:max(5px,calc(var(--_KU) * .13))}
+/* bar (indicator="bar", rubber only): a light pipe set in each key. It is centred on a key with no legend, a little
+   over half its length; with a legend it starts at the same place and stops just over the legend at the key's foot. Off it
+   is a dark lens in its own tone, about a third of the tone over black with a little more down its middle, so it
+   shows the colour it lights without reading lit, and is far darker than the lit bar on every material. Lit, it is the
+   tone with a brighter core and a soft spill. The light is the key's own: it is centred and never moves with the sun. */
+.sk-bar{position:absolute;z-index:1;left:50%;translate:-50% 0;top:22%;height:56%;width:max(4px,calc(var(--_KU) * .13));
+  border-radius:999px;pointer-events:none;--_lens:var(--_pc,var(--sk-active));
+  background:linear-gradient(90deg,color-mix(in oklab,var(--_lens) 36%,#000),color-mix(in oklab,var(--_lens) 50%,#000) 50%,color-mix(in oklab,var(--_lens) 36%,#000));
+  box-shadow:inset 0 0 0 .75px color-mix(in oklab,var(--sk-core),#000 25%),inset calc(var(--_sx) * .6px) calc(var(--_sy) * .6px) 1px rgba(0,0,0,.35)}
+.sk-bar[data-on]{background:linear-gradient(90deg,var(--_pc),color-mix(in oklab,var(--_pc),#fff 45%) 50%,var(--_pc));
+  box-shadow:inset 0 0 0 .75px color-mix(in oklab,var(--_pc),#fff 30%),0 0 calc(var(--_KU) * .07) color-mix(in oklab,var(--_pc) 55%,transparent)}
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-face:has(>.sk-bar){padding:0;grid-template-rows:62% 1fr;place-items:start center}
+/* every legend on a rubber keybed prints at the word size, so a row reads as one: "C4" beside "OP1" and "PIT", not
+   a step larger because it is two characters */
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-legend{font-size:var(--_fs-word);font-weight:450}
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-face:has(>.sk-bar)>.sk-legend{grid-row:2}
+/* with a legend, the legend sits at the foot, as far up from the key's end as the shortcut letter sits down from the
+   other, and the bar keeps its start and runs down to just over the legend */
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-face:has(>.sk-bar)>.sk-legend:not(:empty){--_foot:max(5px,calc(var(--_KU) * .13));
+  position:absolute;left:50%;bottom:var(--_foot);translate:-50% 0;margin-bottom:-.12em}
+.sk-keybed[data-profile=rubber] .sk-face:has(.sk-legend:not(:empty))>.sk-bar{height:auto;
+  bottom:calc(max(5px,calc(var(--_KU) * .13)) + var(--_fs-glyph) * .8 + max(4px,calc(var(--_KU) * .09)))}
+/* the shortcut letter sits on the key's centre line at the top of the round end, where the pill is widest, above the
+   bar: in a corner the end's curve would cut it */
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber] .sk-sc{top:max(5px,calc(var(--_KU) * .13));right:auto;left:50%;translate:-50% 0}
+/* with no bar, the legend is at the top too: with a shortcut, it drops below the letter, so the centre line reads
+   shortcut, legend, then the pip at the foot */
+.sk-keybed[data-profile=rubber] .sk-key[data-profile=rubber]:has(.sk-sc) .sk-face:not(:has(>.sk-bar))>.sk-legend{margin-top:calc(var(--_KU) * .08 + var(--_fs-sc))}
+/* rubber's bed is a dark plate in the keys' carbon, a step lighter than other beds, so each key's well reads as a
+   groove cut round it */
+.sk-keybed[data-profile=rubber] .sk-kb-pockets{--sk-canvas:var(--_bedc,var(--sk-carbon));--sk-bed:var(--_bedc,var(--sk-carbon))}

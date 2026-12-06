@@ -1,0 +1,25 @@
+/* SynthKit: Selector. Import after synthkit.css. */
+/* ---------- Selector: named positions around a knob (radio group) ---------- */
+.sk-selector{--_u:var(--_W)}
+.sk-selector .sk-body{cursor:grab;touch-action:none}
+.sk-selector .sk-ring{width:44%}
+.sk-selector .sk-cast{width:36%;translate:calc(-50% + var(--_sx) * 9px * var(--_dp)) calc(-50% + var(--_sy) * 9px * var(--_dp));filter:blur(calc(var(--_u) * .03))}
+
+.sk-selector[data-cap=metal]{--_cl:var(--sk-steel);--_ch:color-mix(in oklab,var(--sk-silver),#fff 45%);--_mc:var(--sk-carbon)}
+.sk-pos{all:unset;position:absolute;translate:-50% -50%;padding:4px;cursor:pointer;font:500 var(--_fs-lab)/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:var(--sk-ink);opacity:.85;transition:opacity .08s,color .08s}
+.sk-pos[data-state=checked]{opacity:1;font-weight:700;color:var(--_hc,var(--sk-ink))}
+/* focus rings the position it's on; the well's own ring would draw a second one round the body */
+.sk-selector .sk-well::after{display:none}
+.sk-pos:focus-visible{outline:2px solid var(--sk-active);border-radius:4px}
+.sk-notch{position:absolute;width:max(1.5px,calc(var(--_u) * .008));height:calc(var(--_u) * .035);background:var(--sk-ink);opacity:.35;translate:-50% -50%;pointer-events:none}
+.sk-notch[data-on]{opacity:1;background:var(--_hc,var(--sk-ink))}
+.sk-selector .sk-lab{position:absolute;bottom:calc(var(--_U) * .07);left:calc(var(--_U) * .08);max-width:calc(100% - var(--_U) * .16);overflow:hidden;text-overflow:ellipsis}
+/* label placement, as on the Dial: centred under the knob, or centred over it. Over it, the knob, its ring, notches and
+   positions all move down by the label's height (--_oy), so a position at the top clears it at every density: the label
+   keeps its 10px floor as the cell shrinks, so a share of the cell would not. */
+.sk-selector .sk-c{top:calc(50% + var(--_oy, 0px))}
+.sk-selector:is([data-label-at=bottom],[data-label-at=top]) .sk-lab{left:50%;translate:-50% 0}
+.sk-selector[data-label-at=top] .sk-lab{bottom:auto;top:calc(var(--_U) * .07)}
+.sk-selector[data-label-at=top]:has(.sk-lab){--_oy:var(--_fs-lab)}
+/* a flush knob's label is printed on the case, so a long one runs past the cell instead of being cut (as on the Dial) */
+.sk-selector[data-flush] .sk-lab{max-width:none;overflow:visible}

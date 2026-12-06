@@ -1,0 +1,40 @@
+/* SynthKit: Wheel. Import after synthkit.css. */
+/* A thumbwheel standing in a slot, seen from straight above: only its rim shows. The rim is a band shaded as a cylinder
+   by the sun (lighter on the side facing it, darker as it rolls away at the ends), with ribs and a mark that roll
+   along it as it turns, foreshortened toward the ends. */
+.sk-wheel{--_ws:calc(var(--_U) * .46);--_wl:calc(var(--_U) * .3)}
+.sk-wheel .sk-body{cursor:default}
+/* the slot: cut through the body, a dark gap with a lit lip on the side away from the sun */
+.sk-wheel-slot{position:absolute;left:50%;top:calc(var(--_U) * .14);bottom:calc(var(--_U) * .36);width:var(--_ws);translate:-50% 0;border-radius:calc(var(--_U) * .07 * var(--sk-sf));corner-shape:superellipse(var(--sk-k,1));
+  background:var(--sk-slot);box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 3px rgba(0,0,0,.9),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent)}
+/* the rim: the wheel's edge, a little narrower than the slot and a little short of its ends */
+.sk-wheel-rim{position:absolute;inset:calc(var(--_U) * .035) calc(var(--_U) * .045);border-radius:calc(var(--_U) * .03);outline:none;cursor:ns-resize;touch-action:none;overflow:hidden;
+  background:linear-gradient(to bottom,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.246 + 0.583 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.246 + 0.583 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 0.0%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.463 + 0.475 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.463 + 0.475 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 9.2%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.624 + 0.310 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.624 + 0.310 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 23.4%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.704 + 0.129 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.704 + 0.129 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 38.9%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.720 + 0.000 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.720 + 0.000 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 50.0%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.704 + -0.129 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.704 + -0.129 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 61.1%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.624 + -0.310 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.624 + -0.310 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 76.6%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.463 + -0.475 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.463 + -0.475 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 90.8%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.246 + -0.583 * calc(var(--_ly) * -1)), 1) * 78%)),#fff calc(clamp(0, (0.246 + -0.583 * calc(var(--_ly) * -1)) - .6, 1) * 50%)) 100.0%);
+  --_mk:color-mix(in oklab,#f1efe9 calc(clamp(0, (.62 - var(--_cap-l, .2)) * 1000, 1) * 100%),#1b1b1b)}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-rim{cursor:ew-resize;background:linear-gradient(to right,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.246 + -0.583 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.246 + -0.583 * var(--_lx)) - .6, 1) * 50%)) 0.0%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.463 + -0.475 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.463 + -0.475 * var(--_lx)) - .6, 1) * 50%)) 9.2%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.624 + -0.310 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.624 + -0.310 * var(--_lx)) - .6, 1) * 50%)) 23.4%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.704 + -0.129 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.704 + -0.129 * var(--_lx)) - .6, 1) * 50%)) 38.9%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.720 + 0.000 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.720 + 0.000 * var(--_lx)) - .6, 1) * 50%)) 50.0%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.704 + 0.129 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.704 + 0.129 * var(--_lx)) - .6, 1) * 50%)) 61.1%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.624 + 0.310 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.624 + 0.310 * var(--_lx)) - .6, 1) * 50%)) 76.6%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.463 + 0.475 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.463 + 0.475 * var(--_lx)) - .6, 1) * 50%)) 90.8%,color-mix(in oklab,color-mix(in oklab,var(--_cap),#000 calc(clamp(0, 1 - (0.246 + 0.583 * var(--_lx)), 1) * 78%)),#fff calc(clamp(0, (0.246 + 0.583 * var(--_lx)) - .6, 1) * 50%)) 100.0%)}
+/* a rib: a raised ridge across the rim. Lit on its side toward the sun; thinner and fainter as it rolls away */
+.sk-wheel-rib,.sk-wheel-mark{position:absolute;left:0;right:0;top:calc(50% - var(--_p) * 50%);height:max(1px,calc(var(--_U) * .014 * var(--_c)));translate:0 -50%;pointer-events:none}
+.sk-wheel-rib{background:rgba(0,0,0,calc(.55 * var(--_c)));
+  box-shadow:0 calc(var(--_ly) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--_c) * var(--sk-rim) * 45%),transparent)}
+/* the mark: a line printed across the rim, so you can see where the wheel is */
+.sk-wheel-mark{height:max(1.5px,calc(var(--_U) * .03 * var(--_c)));background:var(--_mk);opacity:calc(.25 + .7 * var(--_c))}
+.sk-wheel[data-orientation=horizontal] :is(.sk-wheel-rib,.sk-wheel-mark){top:0;bottom:0;left:calc(50% + var(--_p) * 50%);right:auto;width:max(1px,calc(var(--_U) * .014 * var(--_c)));height:auto;translate:-50% 0}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-rib{box-shadow:calc(var(--_lx) * -1px) 0 0 color-mix(in oklab,var(--sk-glint) calc(var(--_c) * var(--sk-rim) * 45%),transparent)}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-mark{width:max(1.5px,calc(var(--_U) * .03 * var(--_c)))}
+/* a sprung wheel's centre, printed either side of the slot */
+.sk-wheel-centre{position:absolute;left:50%;top:calc(var(--_U) * .14 + (100% - var(--_U) * .5) / 2);translate:-50% -50%;width:calc(var(--_ws) + var(--_U) * .26);height:1px;pointer-events:none}
+.sk-wheel-centre i{position:absolute;top:0;width:calc(var(--_U) * .09);height:1px;background:var(--sk-ink);opacity:.65}
+.sk-wheel-centre i:last-child{right:0}
+/* the label prints on a Dial's bottom-label line, .07U up */
+.sk-wheel .sk-lab{position:absolute;bottom:calc(var(--_U) * .07);left:50%;translate:-50% 0;max-width:calc(100% - var(--_U) * .16);overflow:hidden;text-overflow:ellipsis}
+/* horizontal: the slot runs across, the label printed above it at the left, on a Dial's top-label line, .07U down */
+.sk-wheel[data-orientation=horizontal] .sk-wheel-slot{top:auto;bottom:calc(var(--_U) * .14);left:calc(var(--_U) * .14);right:calc(var(--_U) * .14);width:auto;height:var(--_ws);translate:none}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-rim{inset:calc(var(--_U) * .045) calc(var(--_U) * .035)}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-centre{top:auto;bottom:calc(var(--_U) * .14 + var(--_ws) / 2);left:50%;translate:-50% 50%;width:1px;height:calc(var(--_ws) + var(--_U) * .26)}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-centre i{left:0;width:1px;height:calc(var(--_U) * .09)}
+.sk-wheel[data-orientation=horizontal] .sk-wheel-centre i:last-child{right:auto;top:auto;bottom:0}
+.sk-wheel[data-orientation=horizontal] .sk-lab{bottom:auto;top:calc(var(--_U) * .07);left:calc(var(--_U) * .14);translate:none}
+/* focus rings the wheel; the well's own ring would draw a second one round the body */
+.sk-wheel .sk-well::after{display:none}
+.sk-wheel-rim:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.sk-wheel[data-disabled] .sk-wheel-rim{opacity:.5;cursor:default}

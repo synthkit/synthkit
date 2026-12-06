@@ -1,0 +1,22 @@
+/* SynthKit: Stage. Import after synthkit.css. */
+/* ---------- Stage: the surface an instrument sits on ----------
+   A scene is a texture in a colour, like a surface. Texture is set in pixels (160px tiles), not cells, so it is the same
+   desk at every density, and it is always quieter than any finish. The shading follows --sk-sun; the grain never turns.
+   Cases on it cast their shadow from --sk-sun (see .sk-case). Parts placed straight on it take it as their canvas. */
+.sk-stage{--sk-lip:color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 50%),transparent);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px;padding:48px;width:100%;box-sizing:border-box;position:relative;isolation:isolate;
+  --_lx:sin(var(--sk-sun));--_ly:calc(cos(var(--sk-sun)) * -1);--_sx:calc(var(--_lx) * -1);--_sy:calc(var(--_ly) * -1);
+  --_st:var(--sk-core);--_st-tex:var(--sk-fine);--_st-a:.07;--_st-blend:multiply;--sk-canvas:var(--_st);--sk-stage-cast:.5;
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--_st),#000 5%),var(--_st) 50%,color-mix(in oklab,var(--_st),#fff 4%))}
+.sk-stage::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--_st-tex);opacity:var(--_st-a);mix-blend-mode:var(--_st-blend);pointer-events:none}
+.sk-stage[data-shade=dark]{--sk-stage-cast:.75}
+.sk-stage[data-scene=paper]{--_st:var(--sk-paper);--_st-a:.13;
+  --_st-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .4' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.sk-stage[data-scene=concrete]{--_st:var(--sk-concrete);--_st-a:.2;--_st-blend:overlay;
+  --_st-tex:var(--sk-sand),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sk-stage[data-scene=felt]{--_st:var(--sk-felt);--_st-a:.28;--_st-blend:overlay;
+  --_st-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sk-stage[data-scene=walnut]{--_st:var(--sk-walnut);--_st-a:.42;--_st-blend:overlay;
+  --_st-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160' preserveAspectRatio='none'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* walnut's grain runs the length of the board: one tile stretched across the stage, repeated only down it, so it never shows a seam across */
+.sk-stage[data-scene=walnut]::before{background-size:100% 160px;background-repeat:repeat-y}

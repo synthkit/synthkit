@@ -1,0 +1,112 @@
+/* SynthKit: DiscPlayer. Import after synthkit.css. */
+/* ---------- DiscPlayer: a top-loading disc player seen from straight above ----------
+   Everything is sized from one length, --_h: the side of a square deck that fits the plinth. */
+.sk-dp .sk-panel{--_h:min(calc(var(--_H) * .84),calc(var(--_W) * .84))}
+/* overhang: the disc is wider than the plinth and hangs a little over its sides. It lies over the tray and its
+   scoops, and over whatever is beside the part. */
+.sk-dp[data-overhang]{--_k:1.43;position:relative;z-index:2}
+.sk-dp[data-overhang] .sk-panel{overflow:visible}
+.sk-dp[data-overhang] .sk-panel::before{border-radius:inherit}
+/* covered: the disc is enclosed. The window sits well in from the plinth's edge and a little below it, so the plinth
+   reads as a frame round it: the frame's wall shades the glass on the sun's side and its far lip is lit. There are
+   no hinges: this window does not lift. */
+.sk-dp[data-cover] .sk-cover{inset:calc(var(--_U) * .17);border-radius:max(2px,calc(var(--_r) - var(--_U) * .1));
+  box-shadow:inset calc(var(--_sx) * 3px) calc(var(--_sy) * 3px) 5px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.55),
+    calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 85%),transparent)}
+.sk-dp[data-cover] .sk-cover i{display:none}
+/* Nothing of the deck shows outside the window, so the finger scoops are seen only through the glass and never on
+   the frame. The deck is clipped to where the window is. */
+.sk-dp[data-cover] .sk-dp-deck{clip-path:inset(calc(var(--_U) * .17 - (var(--_H) - var(--_h)) / 2) calc(var(--_U) * .17 - (var(--_W) - var(--_h)) / 2))}
+/* the strip: a solid Graphite bar lying over the window, from just past the hub to the frame at the right, nearly
+   square at its corners. Nothing shows through it. Over the hub it has a round boss, and the label is printed along
+   it. With a cover the label is on the strip, so the one in the plinth's corner is not drawn. */
+.sk-dp-bar{position:absolute;z-index:4;pointer-events:none;top:50%;right:calc(var(--_U) * .17);left:calc(50% - var(--_h) * .2);height:calc(var(--_h) * .32);translate:0 -50%;
+  border-radius:calc(var(--_h) * .014) 0 0 calc(var(--_h) * .014);
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-graphite),#000 22%),color-mix(in oklab,var(--sk-graphite),#fff 9%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) 0 rgba(255,255,255,.2),
+    calc(var(--_sx) * 2px * var(--_dp)) calc(var(--_sy) * 2px * var(--_dp)) 3px rgba(0,0,0,.5)}
+.sk-dp-bar::before{content:"";position:absolute;left:calc(var(--_h) * .2);top:50%;width:calc(var(--_h) * .25);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-graphite),#000 10%),color-mix(in oklab,var(--sk-graphite),#fff 16%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 rgba(255,255,255,.22),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 2px rgba(0,0,0,.45)}
+.sk-dp-bar b{position:absolute;left:calc(var(--_h) * .37);right:calc(var(--_h) * .03);top:50%;translate:0 -50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:500 var(--_fs-lab)/1 var(--sk-font-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.sk-dp[data-cover] .sk-lab{display:none}
+/* the indicator: dead centre of the disc, over the hub, lit while it plays */
+.sk-dp-dot{position:absolute;z-index:5;pointer-events:none;left:50%;top:50%;translate:-50% -50%}
+/* flush: no plinth. The tray is cut straight into the surface under it. */
+.sk-dp[data-flush] .sk-panel{background:none;box-shadow:none;overflow:visible}
+.sk-dp[data-flush] .sk-panel::before{display:none}
+.sk-dp-deck{position:absolute;left:50%;top:50%;translate:-50% -50%;width:var(--_h);aspect-ratio:1}
+.sk-dp-deck>*{position:absolute;display:block}
+.sk-dp .sk-lab{position:absolute;bottom:calc(var(--_U) * .1);right:calc(var(--_U) * .12)}
+
+/* The scoops: a small, deep dish each side of the tray, kept inside the plinth, pressed into the plinth itself, so it is the plinth's own colour.
+   It is hollow, so it is shaded the other way from a raised part: darker toward the sun, lighter away from it.
+   The tray is drawn over the inner half of each, so only the crescent outside the tray shows. */
+.sk-dp-scoop{top:50%;width:20.5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-core),#000 calc(var(--sk-dn) * .6)),color-mix(in oklab,var(--sk-core),#000 calc(var(--sk-dn) * 5)));
+  box-shadow:inset calc(var(--_sx) * 3.5px) calc(var(--_sy) * 3.5px) 5px rgba(0,0,0,.7),inset 0 0 0 .5px rgba(0,0,0,.35),
+    calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 85%),transparent)}
+.sk-dp-scoop:nth-child(1){left:4%}
+.sk-dp-scoop:nth-child(2){left:96%}
+
+/* The tray: a round recess, dark like the bed. Its wall is in shadow on the sun's side and its far lip is lit. */
+.sk-dp-tray{inset:0;border-radius:50%;background:var(--sk-bed);
+  box-shadow:inset calc(var(--_sx) * 2.5px) calc(var(--_sy) * 2.5px) 5px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.55),
+    calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 80%),transparent)}
+
+/* The disc. Bare, it is a mirror from its centre ring to its rim, with fine tracks. Printed (--_dc), it has a hole,
+   a clear ring, a mirror ring, the printed area, and a mirror band at the rim.
+   It is the button that starts and stops the player. Focus is a line round it. */
+.sk-dp-disc:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.sk-dp-disc{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:absolute;display:block;left:50%;top:50%;width:calc(88% * var(--_k,1));aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle closest-side,#0a0a0b 0 12.5%,#8a8e94 13% 27%,#c9cdd3 27.6% 36%,var(--_dc) 36.6% 96%,#d4d8de 96.8%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),calc(var(--_sx) * 2px * var(--_dp)) calc(var(--_sy) * 2px * var(--_dp)) calc(3px * var(--_dp)) rgba(0,0,0,.75)}
+.sk-dp[data-raw] .sk-dp-disc{background:radial-gradient(circle closest-side,#0a0a0b 0 12.5%,#8a8e94 13% 27%,transparent 27.6%),
+  repeating-radial-gradient(circle closest-side,#c3c7cd 0 1.1%,#d2d6dc 1.1% 2.2%)}
+.sk-dp-disc>span{position:absolute;display:block}
+
+/* What turns. --_rot is its angle and --_v its speed from 0 to 1, both set by the part as it spins up and runs down. */
+.sk-dp-turn{inset:0;border-radius:50%;rotate:calc(var(--_rot,0) * 1deg)}
+.sk-dp-turn>span{position:absolute;display:block}
+/* the print on a printed disc: a bar, a line and a block, off centre, so the turning shows. It fades as the disc
+   gathers speed, and the rings below take its place. */
+.sk-dp-print{inset:0;opacity:calc(1 - var(--_v,0) * 1.4)}
+.sk-dp-print i{position:absolute;left:27%;right:27%;top:24%;height:4.2%;border-radius:1px;background:var(--_di)}
+.sk-dp-print i::after{content:"";position:absolute;left:0;right:34%;top:190%;height:38%;background:var(--_di);opacity:.7}
+.sk-dp-print b{position:absolute;left:62%;top:66%;width:8%;height:8%;border-radius:1px;background:var(--_di);opacity:.85}
+/* the marks on a bare disc: a few short strokes etched on the clear ring round the hub */
+.sk-dp-print u{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 20deg,rgba(0,0,0,.5) 0 26deg,transparent 26deg 40deg,rgba(0,0,0,.5) 40deg 46deg,transparent 46deg 150deg,rgba(0,0,0,.4) 150deg 190deg,transparent 190deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 18.5%,#000 19% 21.5%,transparent 22%);mask:radial-gradient(circle closest-side,transparent 0 18.5%,#000 19% 21.5%,transparent 22%)}
+/* the smear: at speed the marks are seen as rings at the distances they turn at */
+.sk-dp-smear{inset:0;border-radius:50%;pointer-events:none;opacity:calc(var(--_v,0) * .38);
+  background:radial-gradient(circle closest-side,transparent 35.6%,var(--_di) 36.4% 38.4%,transparent 39.2% 43%,var(--_di) 44% 52%,transparent 53%)}
+.sk-dp[data-raw] .sk-dp-smear{opacity:calc(var(--_v,0) * .3);background:radial-gradient(circle closest-side,transparent 18.5%,rgba(0,0,0,.5) 19% 21.5%,transparent 22%)}
+/* the clamp: a knurled puck over the hub, like the system's knobs. It turns with the disc, and its teeth blur into
+   plain metal as it gathers speed. */
+.sk-dp-clamp{left:50%;top:50%;width:24%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:color-mix(in oklab,var(--sk-steel),var(--sk-silver) 40%);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.sk-dp-clamp::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:calc(1 - var(--_v,0) * .9);
+  background:repeating-conic-gradient(color-mix(in oklab,var(--sk-steel),#000 42%) 0 5deg,color-mix(in oklab,var(--sk-silver),#fff 20%) 5deg 10deg)}
+/* the clamp's top: a still, machined cap, lit across by the sun */
+.sk-dp-cap{left:50%;top:50%;width:17.5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-steel),#000 30%),color-mix(in oklab,var(--sk-silver),#fff 35%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 1.5px rgba(0,0,0,.5)}
+
+/* The light on the disc stays put while it turns: two broad wedges, toward the sun and away from it, and bands of
+   colour where a disc splits the light. On a printed disc the colour shows only on its mirror bands; on a bare one it
+   runs across the whole mirror. */
+.sk-dp-sheen{inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from calc(var(--sk-sun) - 30deg),rgba(255,255,255,0),rgba(255,255,255,.42) 30deg,rgba(255,255,255,0) 60deg,rgba(255,255,255,0) 150deg,rgba(255,255,255,.24) 180deg,rgba(255,255,255,0) 210deg,rgba(255,255,255,0))}
+/* the colour creeps a few degrees forward and back at speed (--_drift), about where the sun puts it */
+.sk-dp-sheen::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.55;rotate:calc(var(--_drift,0) * 1deg);
+  background:conic-gradient(from calc(var(--sk-sun) - 40deg),transparent,#ff7a59 14deg,#ffd24a 28deg,#63d98b 42deg,#56b6ff 56deg,#a67bff 70deg,transparent 84deg,transparent 180deg,#56b6ff 200deg,#63d98b 214deg,#ffd24a 228deg,transparent 244deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 27.6%,#000 28% 36%,transparent 36.6% 96%,#000 96.8%);mask:radial-gradient(circle closest-side,transparent 0 27.6%,#000 28% 36%,transparent 36.6% 96%,#000 96.8%)}
+.sk-dp[data-raw] .sk-dp-sheen::after{opacity:.62;
+  background:conic-gradient(from calc(var(--sk-sun) - 62deg),transparent,#ff7a59 16deg,#ffd24a 32deg,#63d98b 48deg,#56b6ff 64deg,#a67bff 80deg,#ff7ab8 96deg,transparent 116deg,transparent 176deg,#a67bff 192deg,#56b6ff 208deg,#63d98b 224deg,#ffd24a 240deg,#ff7a59 256deg,transparent 276deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 27.6%,#000 28.2%);mask:radial-gradient(circle closest-side,transparent 0 27.6%,#000 28.2%)}
+
+/* with reduced motion on, the part never turns (--_rot stays put); a playing disc takes its at-speed look at once (--_v is 1), so it still reads as playing */
+/* A bare mirror has no print to smear, so held still its at-speed look is only the clamp's blurred teeth. With
+   reduced motion its blur ring is printed darker and wider, so a playing bare disc still reads at a glance. */
+@media (prefers-reduced-motion:reduce){.sk-dp[data-raw] .sk-dp-smear{opacity:calc(var(--_v,0) * .75);background:radial-gradient(circle closest-side,transparent 31%,rgba(0,0,0,.42) 31.6% 33.4%,transparent 34% 37%,rgba(0,0,0,.26) 37.6% 38.6%,transparent 39.2%)}}

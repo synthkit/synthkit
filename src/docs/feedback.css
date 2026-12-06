@@ -1,0 +1,90 @@
+/* Feedback (preview site only). Docs chrome, not a part: the site's type, lines and colours. Pins are crisp: a solid
+   dot in the note's colour with a ring of the page behind it, no glow. */
+.fb-layer{position:absolute;top:0;left:0;width:0;height:0;z-index:1000;font-family:var(--sk-font)}
+html[data-feedback] main{cursor:crosshair}
+html[data-feedback] main *{cursor:crosshair !important}
+
+.fb-toggle{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink2);font:500 13px/1 var(--sk-font);cursor:pointer}
+.fb-toggle:hover{color:var(--ink)}
+@media (max-width:639px){.fb-toggle{padding:0 8px}.fb-label{display:none}}
+.fb-toggle[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fb-toggle:focus-visible,.fb-ui button:focus-visible,.fb-card textarea:focus-visible,.fb-card input:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.fb-count{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:color-mix(in oklab,currentColor,transparent 82%);font:500 10.5px/16px var(--docs-mono);text-align:center}
+
+.fb-hover{position:absolute;border:1.5px solid var(--sk-active);border-radius:8px;pointer-events:none}
+
+.fb-pin{--k:var(--ink);position:absolute;translate:-50% -50%;width:22px;height:22px;padding:0;border-radius:50%;border:0;cursor:pointer;
+  background:var(--k);box-shadow:0 0 0 2px var(--bg),0 0 0 3px color-mix(in oklab,var(--k),#000 35%),0 1px 2px 2px rgba(0,0,0,.18);
+  display:grid;place-items:center;color:#fff;font:600 10.5px/1 var(--docs-mono)}
+.fb-pin:not(:has(span))::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.fb-layer [data-kind=like]{--k:#3d8a57}
+.fb-layer [data-kind=dislike]{--k:#c0463a}
+.fb-layer [data-kind=suggestion]{--k:#2f6bbd}
+.fb-layer [data-kind=bug]{--k:#b9801a}
+
+.fb-card{position:absolute;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.08);font-size:14px}
+.fb-card form{display:flex;flex-direction:column;gap:9px}
+.fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 10.5px/1.3 var(--docs-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.fb-x{width:22px;height:22px;margin:-4px -4px -4px 0;border:0;border-radius:6px;background:none;color:var(--ink2);font-size:17px;line-height:1;cursor:pointer}
+.fb-x:hover{color:var(--ink);background:color-mix(in oklab,var(--ink),transparent 92%)}
+.fb-kinds{display:flex;flex-wrap:wrap;gap:4px}
+.fb-kinds button{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 7px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink2);font:500 12.5px/1 var(--sk-font);cursor:pointer}
+.fb-kinds button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.fb-kinds button:hover{color:var(--ink)}
+.fb-kinds button[aria-checked=true]{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
+.fb-card textarea,.fb-card input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--sk-font);resize:vertical}
+.fb-card textarea::placeholder,.fb-card input::placeholder{color:var(--ink2)}
+.fb-row{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.fb-err{margin-right:auto;font-size:12.5px;color:#c0463a}
+.fb-btn{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font:500 13px/1 var(--sk-font);cursor:pointer}
+.fb-btn:hover{background:color-mix(in oklab,var(--ink),transparent 92%)}
+.fb-send{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fb-send:hover{background:var(--ink);opacity:.88}
+.fb-send:disabled{opacity:.35;cursor:default}
+.fb-note{margin:8px 0 6px;white-space:pre-wrap;line-height:1.45}
+.fb-where{margin-bottom:8px;font-size:12.5px;color:var(--ink2)}
+.fb-card > .fb-btn{display:block}
+
+.fb-bar{position:fixed;left:50%;bottom:20px;translate:-50% 0;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);
+  padding:7px 7px 7px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.08)}
+
+/* the first visit: the guide on a mono screen, its welcome typed beside it */
+.fb-backdrop{position:fixed;inset:0;display:grid;place-items:center;padding:12px;background:rgba(10,10,12,.62);animation:fb-fade .3s ease-out both}
+@keyframes fb-fade{from{opacity:0}}
+.fb-intro{position:relative;width:min(440px,calc(100vw - 24px));padding:14px;border-radius:18px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);box-shadow:0 14px 40px -10px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.08);animation:fb-rise .45s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes fb-rise{from{opacity:0;translate:0 18px}}
+.fb-intro-x{position:absolute;top:12px;right:12px;margin:0}
+.fb-intro-top{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.fb-screen{--sk-u:68px;flex:none;line-height:0}
+.fb-intro-text{padding:4px 18px 0 0;cursor:default}
+.fb-hello{font:800 22px/1 Doto,var(--docs-mono);letter-spacing:.02em;margin:2px 0 8px}
+.fb-say{position:relative;margin:0;font-size:14px;line-height:1.45;color:var(--body)}
+.fb-rest{visibility:hidden}
+.fb-caret{display:inline-block;width:.5em;height:1em;margin-left:1px;vertical-align:-.15em;background:var(--ink);animation:fb-blink 1s steps(1) infinite}
+@keyframes fb-blink{50%{opacity:0}}
+.fb-intro-form{display:flex;align-items:flex-end;gap:8px;margin-top:14px}
+.fb-field{flex:1;display:flex;flex-direction:column;gap:5px;font:500 10.5px/1 var(--docs-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.fb-field input{height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px/1 var(--sk-font);letter-spacing:0;text-transform:none}
+.fb-field input::placeholder{color:var(--ink2)}
+.fb-field input:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.fb-intro-form .fb-send{height:34px;padding:0 16px}
+.fb-tip{margin-top:10px;font-size:12.5px;color:var(--ink2)}
+.fb-tip b{font-weight:600;color:var(--ink)}
+@media (max-width:479px){.fb-screen{--sk-u:50px}.fb-hello{font-size:19px}}
+
+/* thanks, at the top */
+.fb-toast{position:fixed;top:68px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.08);
+  animation:fb-drop .35s cubic-bezier(.2,.9,.3,1.15) both,fb-out .3s ease-in 2.9s forwards}
+@keyframes fb-drop{from{opacity:0;translate:-50% -12px}}
+@keyframes fb-out{to{opacity:0;translate:-50% -8px}}
+.fb-toast-screen{display:grid;place-items:center;width:52px;height:52px;border-radius:9px;flex:none;background-color:var(--sk-screen-bg);
+  background-image:linear-gradient(90deg,var(--sk-screen-grid) 1px,transparent 1px),linear-gradient(var(--sk-screen-grid) 1px,transparent 1px);background-size:2px 2px;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.8)}
+.fb-toast-critter{width:46px;height:46px;fill:var(--sk-screen-ink)}
+.fb-toast-critter .sk-mono-dim{fill:var(--sk-screen-dim)}
+@media (prefers-reduced-motion:reduce){.fb-intro,.fb-toast,.fb-backdrop{animation:none}.fb-caret{animation:none}}

@@ -1,0 +1,33 @@
+/* SynthKit: Jack. Import after synthkit.css. */
+/* A socket seen from straight above: a nut in its own metal, lit by the sun, round a dark hole with a thin sleeve
+   inside it. The nut never turns, so its flats stay put when the sun moves. Its name prints on the surface. */
+/* the jack fills its grid slot, seam included, as a part's body does, so its nut is centred in the slot and its name
+   lands on the same lines as a Dial's */
+.sk-jack{position:relative;width:calc(var(--_W) + var(--_G));height:calc(var(--_H) + var(--_G));padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--_U) * .05);
+  --_jn:calc(var(--_U) * .3);--_jh:calc(var(--_U) * .13)}
+.sk-jack[data-size=large]{--_jn:calc(var(--_U) * .44);--_jh:calc(var(--_U) * .2)}
+.sk-jack[data-label-at=top]{flex-direction:column-reverse}
+.sk-jack-nut{position:relative;flex:none;width:var(--_jn);aspect-ratio:1;padding:0;
+  filter:drop-shadow(calc(var(--_sx) * 1.2px * var(--_dp)) calc(var(--_sy) * 1.2px * var(--_dp)) calc(.8px * var(--_dp)) rgba(0,0,0,.45))}
+/* the nut: its flats lit by the sun, a washer face round the hole */
+.sk-jack-nut::before{content:"";position:absolute;inset:0;
+  /* six flats, fixed: each lit by how squarely it faces the sun */
+  background:conic-gradient(color-mix(in oklab,color-mix(in oklab,var(--sk-core),var(--sk-hi) calc(clamp(0, cos(calc(30deg - var(--sk-sun))), 1) * 100%)),var(--sk-lo) calc(clamp(0, -1 * cos(calc(30deg - var(--sk-sun))), 1) * 100%)) 0deg 60deg,color-mix(in oklab,color-mix(in oklab,var(--sk-core),var(--sk-hi) calc(clamp(0, cos(calc(90deg - var(--sk-sun))), 1) * 100%)),var(--sk-lo) calc(clamp(0, -1 * cos(calc(90deg - var(--sk-sun))), 1) * 100%)) 60deg 120deg,color-mix(in oklab,color-mix(in oklab,var(--sk-core),var(--sk-hi) calc(clamp(0, cos(calc(150deg - var(--sk-sun))), 1) * 100%)),var(--sk-lo) calc(clamp(0, -1 * cos(calc(150deg - var(--sk-sun))), 1) * 100%)) 120deg 180deg,color-mix(in oklab,color-mix(in oklab,var(--sk-core),var(--sk-hi) calc(clamp(0, cos(calc(210deg - var(--sk-sun))), 1) * 100%)),var(--sk-lo) calc(clamp(0, -1 * cos(calc(210deg - var(--sk-sun))), 1) * 100%)) 180deg 240deg,color-mix(in oklab,color-mix(in oklab,var(--sk-core),var(--sk-hi) calc(clamp(0, cos(calc(270deg - var(--sk-sun))), 1) * 100%)),var(--sk-lo) calc(clamp(0, -1 * cos(calc(270deg - var(--sk-sun))), 1) * 100%)) 240deg 300deg,color-mix(in oklab,color-mix(in oklab,var(--sk-core),var(--sk-hi) calc(clamp(0, cos(calc(330deg - var(--sk-sun))), 1) * 100%)),var(--sk-lo) calc(clamp(0, -1 * cos(calc(330deg - var(--sk-sun))), 1) * 100%)) 300deg 360deg);
+  clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}
+.sk-jack-nut[data-nut=round]::before{clip-path:circle(50%);background:linear-gradient(var(--sk-sun),var(--sk-hi),var(--sk-core) 55%,var(--sk-lo));
+  box-shadow:inset 0 0 0 max(1px,calc(var(--_U) * .012)) color-mix(in oklab,var(--sk-core),#000 18%)}
+/* the threaded sleeve and its washer face, a spun ring just inside the nut */
+.sk-jack-nut::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--_jh) + var(--_U) * .08);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 .6px,rgba(0,0,0,.06) .6px 1.2px),linear-gradient(var(--sk-sun),var(--sk-hi),var(--sk-lo));
+  box-shadow:0 0 0 .75px color-mix(in oklab,var(--sk-core),#000 35%)}
+/* the hole: dark, shaded inside on its sun side, with the lit lip of the sleeve on the far side */
+.sk-jack-nut i{position:absolute;z-index:1;left:50%;top:50%;width:var(--_jh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle at calc(50% + var(--_sx) * 12%) calc(50% + var(--_sy) * 12%),#111 0 45%,#000 75%);
+  box-shadow:inset calc(var(--_sx) * 1.5px) calc(var(--_sy) * 1.5px) 1.5px rgba(0,0,0,.9),calc(var(--_sx) * .6px) calc(var(--_sy) * .6px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 80%),transparent)}
+.sk-jack .sk-lab{max-width:calc(var(--_W) + var(--_U) * .2);overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* a cell's height or more: the name sits on a Dial's label line, .07U in from the bottom (or the top), and the nut
+   centres in the space left, .05U clear of it. Under a cell's height there's no room, so nut and name stack centred. */
+.sk-jack[data-lined]{box-sizing:border-box;padding-bottom:calc(var(--_U) * .12 + var(--_fs-lab))}
+.sk-jack[data-lined] .sk-lab{position:absolute;left:50%;translate:-50% 0;bottom:calc(var(--_U) * .07)}
+.sk-jack[data-lined][data-label-at=top]{padding-bottom:0;padding-top:calc(var(--_U) * .12 + var(--_fs-lab))}
+.sk-jack[data-lined][data-label-at=top] .sk-lab{bottom:auto;top:calc(var(--_U) * .07)}

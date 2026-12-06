@@ -1,0 +1,136 @@
+import { defineConfig, createServer } from "vite"
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+import path from "node:path"
+import fs from "node:fs"
+import { extract, propsTables } from "./scripts/props.mjs"
+
+/* virtual:docs-index: the search index, extracted from the page sources at build time so the sources themselves
+   don't ship. Page titles and groups come from the nav at runtime; this adds ledes, section headings, option titles
+   and prop names, each with the section it lives in. */
+function docsIndex() {
+  const ID = "virtual:docs-index", RID = "\0" + ID
+  return {
+    name: "docs-index",
+    resolveId: (id: string) => (id === ID ? RID : null),
+    load(id: string) {
+      if (id !== RID) return null
+      const { tables } = extract()
+      const dir = path.resolve(__dirname, "src/docs/pages"), out: Record<string, { lede: string; items: [string, string, string][] }> = {}
+      for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
+        const src = fs.readFileSync(path.join(dir, f), "utf8"), items: [string, string, string][] = []
+        for (const m of src.matchAll(/<H2 id="([^"]+)"(?: step=\{\d+\})?>([^<]+)<\/H2>/g)) items.push(["section", m[2], m[1]])
+        /* an Audio page's tools (src/docs/audio/tool.tsx), each under its own H3 */
+        for (const m of src.matchAll(/<Tool id="([^"]+)" name="([^"]+)"/g)) items.push(["section", m[2], m[1]])
+        for (const t of new Set([...src.matchAll(/\{ title: "([^"]+)", (?:text|node)/g)].map((m) => m[1]))) items.push(["option", t, t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")])
+        for (const m of src.matchAll(/\bpart: "(\w+)"/g)) for (const [name] of tables[m[1]]?.props ?? []) items.push(["prop", name, "props"])
+        if (f === "glossary.tsx") for (const m of src.matchAll(/^  \["([^"]+)", "/gm)) items.push(["term", m[1], "terms"])
+        out[f.replace(/\.tsx$/, "")] = { lede: /lede[:=] ?"([^"]*)"/.exec(src)?.[1] ?? "", items }
+      }
+      return `export default ${JSON.stringify(out)}`
+    },
+  }
+}
+/* Printed code puts one prop per line once a tag has more than three, so no line runs off the side of the page.
+   Only the layout of the opening tags changes: the props and their order are the source's. */
+export function propPerLine(jsx: string) {
+  let out = "", i = 0
+  while (i < jsx.length) {
+    const open = /^<([A-Za-z][\w.]*)/.exec(jsx.slice(i, i + 64))
+    if (!open) { out += jsx[i++]; continue }
+    /* read the tag's props up to its closing > at depth 0, minding quotes and braces */
+    let j = i + open[0].length, depth = 0, quote = "", cur = ""
+    const props: string[] = []
+    for (; j < jsx.length; j++) {
+      const ch = jsx[j]
+      if (quote) { cur += ch; if (ch === quote && jsx[j - 1] !== "\\") quote = ""; continue }
+      if (ch === '"' || ch === "'" || ch === "`") { quote = ch; cur += ch; continue }
+      if (ch === "{") depth++
+      if (ch === "}") depth--
+      if (depth === 0 && (ch === ">" || (ch === "/" && jsx[j + 1] === ">"))) break
+      if (depth === 0 && /\s/.test(ch)) { if (cur) props.push(cur), (cur = ""); continue }
+      cur += ch
+    }
+    if (cur) props.push(cur)
+    const self = jsx[j] === "/", end = j + (self ? 2 : 1)
+    if (props.length <= 3) { out += jsx.slice(i, end); i = end; continue }
+    const indent = /[^\n]*$/.exec(out)![0].match(/^ */)![0]
+    out += `<${open[1]}\n${props.map((p) => `${indent}  ${p}`).join("\n")}\n${indent}${self ? "/>" : ">"}`
+    i = end
+  }
+  return out
+}
+/* An example on a part page is written once, as JSX in `node: <>…</>`, and a demo on any other page as the children
+   of a `<Demo>`. This prints that same source as its `code`, so the demo and the code beside it can't differ. An
+   example that gives its own `code` keeps it. */
+function exampleCode() {
+  return {
+    name: "example-code",
+    enforce: "pre" as const,
+    transform(src: string, id: string) {
+      if (!/src\/docs\/pages\/[^/]+\.tsx$/.test(id.split("?")[0])) return null
+      return src
+        .replace(/node: <>\n?([\s\S]*?)<\/>(?!,\s*code:)/g, (m, jsx: string) => `${m}, code: ${JSON.stringify(propPerLine(jsx.replace(/\s+$/, "")))}`)
+        /* a <Demo> on any page prints its own children, with their indent taken off */
+        .replace(/<Demo((?: [^>]*)?)>\n([\s\S]*?)\n\s*<\/Demo>/g, (_m, attrs: string, jsx: string) => {
+          const lines = jsx.split("\n"), cut = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)![0].length))
+          return `<Demo${attrs} code={${JSON.stringify(propPerLine(lines.map((l) => l.slice(cut)).join("\n")))}}>\n${jsx}\n</Demo>`
+        })
+    },
+  }
+}
+/* A preview build (SK_PREVIEW=1, as netlify.toml sets it) is for sharing, not for search: it asks every crawler to
+   stay out three ways, a robots.txt, a robots meta tag and an X-Robots-Tag header (Netlify's _headers file).
+   Feedback pins (src/docs/feedback.tsx) are their own switch, SK_FEEDBACK=1, off on synthkit.dev for now. Their notes
+   go to Netlify Forms: Netlify finds the form by reading the hidden copy below in the built HTML. A plain build has
+   none of this, so the public site can't ship hidden or with pins by mistake. */
+const PREVIEW = process.env.SK_PREVIEW === "1"
+const FEEDBACK = process.env.SK_FEEDBACK === "1"
+const FEEDBACK_FIELDS = ["name", "kind", "note", "page", "where", "link", "screen", "theme", "sun"]
+function preview() {
+  const on = PREVIEW
+  return {
+    name: "preview",
+    transformIndexHtml: () => [
+      ...(on ? [{ tag: "meta", attrs: { name: "robots", content: "noindex, nofollow" }, injectTo: "head" as const }] : []),
+      ...(FEEDBACK ? [{ tag: "form", attrs: { name: "feedback", "data-netlify": "true", "netlify-honeypot": "bot-field", hidden: true },
+        children: ["bot-field", ...FEEDBACK_FIELDS].map((n) => ({ tag: n === "note" ? "textarea" : "input", attrs: { name: n } })), injectTo: "body" as const }] : []),
+    ],
+    generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }) {
+      if (!on) return
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: "User-agent: *\nDisallow: /\n" })
+      this.emitFile({ type: "asset", fileName: "_headers", source: "/*\n  X-Robots-Tag: noindex, nofollow\n" })
+    },
+  }
+}
+/* Real 404s on Netlify. The site is one page, so Netlify can't tell a page's path from a made-up one. This writes
+   a _redirects file that serves index.html with 200 for each path the router knows (PATHS in src/docs/nav.tsx, read
+   by loading that module), and netlify.toml serves it with 404 for anything else.
+   Netlify reads this file before netlify.toml and takes the first rule that matches, so a rule that must win over
+   the 200s (a move from another host) comes first. Such rules are the deploy's own: SK_FIRST_REDIRECTS, one per line. */
+const FIRST = (process.env.SK_FIRST_REDIRECTS ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
+function routes() {
+  return {
+    name: "routes",
+    async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }) {
+      const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
+      try {
+        const { ROUTES } = (await server.ssrLoadModule("/src/docs/nav.tsx")) as { ROUTES: string[] }
+        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  /index.html  200`)].join("\n") + "\n" })
+      } finally { await server.close() }
+    },
+  }
+}
+export default defineConfig({
+  base: "/",
+  define: { __SK_FEEDBACK__: JSON.stringify(FEEDBACK) },
+  plugins: [exampleCode(), react(), tailwindcss(), docsIndex(), propsTables(), preview(), routes()],
+  resolve: { alias: [
+    { find: /^@\/lib\/(.*)$/, replacement: path.resolve(__dirname, "registry/synthkit/lib/$1") },
+    { find: /^@\/components\/synthkit\/(.*)$/, replacement: path.resolve(__dirname, "registry/synthkit/ui/$1") },
+    { find: /^@docs\/(.*)$/, replacement: path.resolve(__dirname, "src/docs/$1") },
+    /* the docs site's own shadcn components (components.json): code-block and what it needs */
+    { find: /^@site\/(.*)$/, replacement: path.resolve(__dirname, "src/$1") },
+  ] },
+  build: { outDir: "dist", assetsDir: "assets" },
+})

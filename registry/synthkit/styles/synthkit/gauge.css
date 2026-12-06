@@ -1,0 +1,50 @@
+/* SynthKit: Gauge. Import after synthkit.css. */
+/* A needle meter: a printed card under glass, set into the body, with a scale along an arc and a needle that swings
+   from a pivot below the window. The card is print, not light: it takes the sun's sheen, and the needle's shadow on it
+   falls away from the sun. */
+.sk-gauge .sk-body{cursor:default}
+/* the window. Its geometry, from its own size: the arc's radius --_R is .96 of the window's height or .43 of its
+   width, whichever is less, so the figures at the ends of a 50° swing stay inside. The pivot --_py sits so the
+   drawing, from the figures down to the name, is centred: in a wide window it falls below the lower edge and the
+   needle comes up from behind the bezel; in a square one it is inside, under a small boss */
+.sk-gauge-glass{position:absolute;inset:calc(var(--_U) * var(--sk-bezel));container-type:size;overflow:hidden;
+  border-radius:max(2px,calc(var(--_r) * .6));corner-shape:superellipse(var(--sk-k,1));
+  --_sw:50deg;--_R:min(96cqh,43cqw);--_py:calc(48cqh + var(--_R) * .825);
+  --_gi:#1d1d1b;--_gz:var(--sk-brick);color:var(--_gi);background:linear-gradient(var(--sk-sun),#e4e0d5,#f1eee6);
+  box-shadow:inset calc(var(--_lx) * 1.5px) calc(var(--_ly) * 1.5px) 2px rgba(0,0,0,.25),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent)}
+.sk-gauge[data-glass=dark] .sk-gauge-glass{--_gi:color-mix(in oklab,#f2efe8,transparent 8%);--_gz:var(--sk-signal);background:linear-gradient(var(--sk-sun),#0b0b0b,#141414);
+  box-shadow:inset calc(var(--_lx) * 1.5px) calc(var(--_ly) * 1.5px) 2px rgba(0,0,0,.7),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent)}
+/* the card is lighter toward the sun; a faint sheen on the glass, toward the sun, over everything printed */
+.sk-gauge-glass::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(calc(var(--sk-sun) + 180deg),rgba(255,255,255,.1),transparent 45%)}
+/* the arc: a fine printed line across the whole swing, centred on the pivot */
+.sk-gauge-arc,.sk-gauge-zone{position:absolute;left:50%;top:var(--_py);width:calc(var(--_R) * 2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none}
+.sk-gauge-arc{background:conic-gradient(from calc(var(--_sw) * -1),var(--_gi) 0 calc(var(--_sw) * 2),transparent 0);
+  mask:radial-gradient(closest-side,transparent calc(100% - 1px),#000 calc(100% - 1px))}
+/* the red band, outside the arc, from the zone to the right end */
+.sk-gauge-zone{width:calc(var(--_R) * 2.14);background:conic-gradient(from var(--_z),var(--_gz) 0 calc(var(--_sw) - var(--_z)),transparent 0);
+  mask:radial-gradient(closest-side,transparent calc(100% - var(--_R) * .065),#000 calc(100% - var(--_R) * .065))}
+/* ticks stand on the arc, pointing out; a long one at each printed figure */
+.sk-gauge-tick{position:absolute;left:50%;top:var(--_py);width:1px;height:calc(var(--_R) * .05);margin-left:-.5px;background:var(--_gi);
+  transform-origin:50% 0;transform:rotate(var(--_a)) translateY(calc(-1 * (var(--_R) + var(--_R) * .05)))}
+.sk-gauge-tick[data-big]{height:calc(var(--_R) * .1);transform:rotate(var(--_a)) translateY(calc(-1 * (var(--_R) + var(--_R) * .1)))}
+/* figures stand upright, centred on a circle just outside the long ticks */
+.sk-gauge-mark{position:absolute;left:50%;top:var(--_py);width:0;height:0;transform:rotate(var(--_a)) translateY(calc(-1 * var(--_R) * 1.21)) rotate(calc(var(--_a) * -1))}
+.sk-gauge-mark>span{font:500 var(--_fs-sc)/1 var(--sk-font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-gauge-mark>span{position:absolute;translate:-50% -50%}
+.sk-gauge-mark[data-zone]{color:var(--_gz)}
+/* − and + at the ends of the vu scale, beyond the last figures */
+.sk-gauge-mark[data-end=low]{--_a:calc(var(--_sw) * -1 - 9deg)}
+.sk-gauge-mark[data-end=high]{--_a:calc(var(--_sw) + 9deg);color:var(--_gz)}
+/* the name, printed under the arc on the needle's line */
+.sk-gauge-name{position:absolute;left:50%;top:calc(var(--_py) - var(--_R) * .42);translate:-50% -50%;
+  font:600 var(--_fs-word)/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.08em;padding-left:.08em;text-transform:uppercase;white-space:nowrap}
+/* the peak lamp, in the card's top right corner */
+.sk-gauge-peak{position:absolute;top:calc(var(--_U) * .08);right:calc(var(--_U) * .09)}
+/* the needle: a fine line from the pivot, a little past the arc, in the print's colour unless given one. Its shadow is
+   cast by the unturned wrapper, so the offset follows the sun, not the needle's angle. */
+.sk-gauge-needles{position:absolute;inset:0;z-index:1;pointer-events:none;filter:drop-shadow(calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) .6px rgba(0,0,0,.35))}
+.sk-gauge-needle{position:absolute;left:50%;top:var(--_py);width:max(1.5px,calc(var(--_U) * .022));height:calc(var(--_R) * 1.08);border-radius:99px;
+  background:var(--_gp,var(--_gi));translate:-50% -100%;transform-origin:50% 100%;rotate:calc((var(--_g,0) * 2 - 1) * var(--_sw))}
+/* the boss over the pivot, in the print's colour; out of sight when the pivot is below the window */
+.sk-gauge-needles::after{content:"";position:absolute;left:50%;top:var(--_py);width:max(6px,calc(var(--_R) * .14));aspect-ratio:1;border-radius:50%;translate:-50% -50%;
+  background:radial-gradient(circle at calc(50% + var(--_lx) * 25%) calc(50% + var(--_ly) * 25%),color-mix(in oklab,var(--_gi),#fff 22%),var(--_gi) 70%)}

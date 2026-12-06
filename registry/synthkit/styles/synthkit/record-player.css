@@ -1,0 +1,94 @@
+/* SynthKit: RecordPlayer. Import after synthkit.css. */
+/* ---------- RecordPlayer: a turntable seen from straight above ----------
+   Everything is sized from one length, --_h: the height of a 4:3 deck that fits the plinth. The platter's centre is
+   half of --_h in from the deck's left; the arm's pivot is at the top right. */
+.sk-rp .sk-panel{--_h:min(calc(var(--_H) * .88),calc(var(--_W) * .66))}
+/* overhang: the record and platter are 1.4 times as wide, so the record hangs a little over the plinth's top,
+   bottom and left. The arm's rest moves out to where the arm parks. It lies over whatever is beside the part. */
+.sk-rp[data-overhang]{--_k:1.4;position:relative;z-index:2}
+.sk-rp[data-overhang] .sk-panel{overflow:visible}
+.sk-rp[data-overhang] .sk-panel::before{border-radius:inherit}
+.sk-rp[data-overhang] .sk-rp-rest{left:calc(var(--_h) * 1.184);top:calc(var(--_h) * .658);rotate:6deg}
+/* flush: no plinth. The deck sits straight on the surface under it. */
+.sk-rp[data-flush] .sk-panel{background:none;box-shadow:none;overflow:visible}
+.sk-rp[data-flush] .sk-panel::before{display:none}
+.sk-rp-deck{position:absolute;left:50%;top:50%;translate:-50% -50%;height:var(--_h);aspect-ratio:4/3}
+.sk-rp-deck>*{position:absolute;display:block}
+.sk-rp .sk-lab{position:absolute;bottom:calc(var(--_U) * .1);right:calc(var(--_U) * .12)}
+
+/* the platter: a machined disc with a knurled rim, lit across by the sun, with a short shadow on the plinth */
+.sk-rp-platter{overflow:hidden;left:calc(var(--_h) * .49);top:50%;width:calc(var(--_h) * .915 * var(--_k,1));aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-steel),#000 34%),color-mix(in oklab,var(--sk-silver),#fff 30%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset calc(var(--_sx) * 1.5px) calc(var(--_sy) * 1.5px) 0 rgba(255,255,255,.5),
+    calc(var(--_sx) * 3px * var(--_dp)) calc(var(--_sy) * 3px * var(--_dp)) calc(4px * var(--_dp)) rgba(0,0,0,.4)}
+/* The knurl: a thin band of fine teeth round the rim, like the system's knobs, the same at rest and at speed.
+   It is drawn turning at three tenths of the record's speed. Teeth this fine can't be shown at the record's own
+   speed: it moves further each frame than the teeth are apart, so they would seem to flicker, stall and run
+   backwards. At three tenths they move less than half a tooth a frame, so the rim is seen to turn steadily, and
+   quicker at 45 than at 33. Each time the angle comes round the band has moved a whole number of teeth, so it never
+   jumps. The platter clips it, so a turning square never reaches past the circle. */
+.sk-rp-platter::before{content:"";position:absolute;inset:0;border-radius:50%;rotate:calc(var(--_rot,0) * .3deg);
+  background:repeating-conic-gradient(rgba(0,0,0,.34) 0 1.5deg,rgba(255,255,255,.2) 1.5deg 3deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 95%,#000 95.6%);mask:radial-gradient(circle closest-side,transparent 0 95%,#000 95.6%)}
+
+/* the record: black vinyl with fine grooves, a smooth run-out near the label, and a thin lit edge. It is the button
+   that starts and stops the player. Focus is a line round it. */
+.sk-rp-record:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
+.sk-rp-record{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:absolute;display:block;left:calc(var(--_h) * .49);top:50%;width:calc(var(--_h) * .86 * var(--_k,1));aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle,#0d0d0f 0 22%,transparent 22.4%),repeating-radial-gradient(circle,#101012 0 1.3px,#1b1b1e 1.3px 1.9px);
+  box-shadow:inset 0 0 0 1px #000,inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 rgba(255,255,255,.22),
+    calc(var(--_sx) * 1.5px) calc(var(--_sy) * 1.5px) 1.5px rgba(0,0,0,.5)}
+.sk-rp-record>span{position:absolute;display:block}
+/* the sheen: two broad wedges of light, toward the sun and away from it. It stays where the sun puts it while the
+   record turns under it, and rocks a few degrees once every turn (--_wob), as light does on a record that is not
+   quite flat. That rocking is the record's real pace: every 1.8 seconds at 33. */
+.sk-rp-sheen{inset:0;border-radius:50%;pointer-events:none;rotate:calc(var(--_wob,0) * 3.5deg);
+  background:conic-gradient(from calc(var(--sk-sun) - 34deg),rgba(255,255,255,0),rgba(255,255,255,.36) 34deg,rgba(255,255,255,0) 68deg,rgba(255,255,255,0) 146deg,rgba(255,255,255,.2) 180deg,rgba(255,255,255,0) 214deg,rgba(255,255,255,0));
+  -webkit-mask:radial-gradient(circle,transparent 0 22%,#000 23%);mask:radial-gradient(circle,transparent 0 22%,#000 23%)}
+
+/* What turns: the label. --_rot is its angle and --_v its speed from 0 to 1, set by the part as it spins up and runs
+   down. Its print is a bar and a line, off centre; at speed they fade and a ring takes their place, dead centre. */
+.sk-rp-turn{inset:0;border-radius:50%;rotate:calc(var(--_rot,0) * 1deg)}
+.sk-rp-turn>span{position:absolute;display:block}
+.sk-rp-label{left:50%;top:50%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--_rl);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.sk-rp-label i{position:absolute;left:16%;right:16%;top:26%;height:9%;border-radius:1px;background:rgba(255,255,255,.82);box-shadow:0 calc(var(--_h) * .028) 0 -.5px rgba(255,255,255,.5);opacity:calc(1 - var(--_v,0) * 1.4)}
+.sk-rp-label b{position:absolute;inset:0;border-radius:50%;opacity:calc(var(--_v,0) * .5);
+  background:radial-gradient(circle closest-side,transparent 27%,rgba(255,255,255,.82) 30% 48%,transparent 51%)}
+.sk-rp-spindle{left:50%;top:50%;width:5.5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle at calc(50% + var(--_lx) * 25%) calc(50% + var(--_ly) * 25%),#fff,var(--sk-silver) 45%,var(--sk-steel));
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 1px rgba(0,0,0,.6)}
+
+/* the rest: a small cradle on the plinth, under the tube where the parked arm lies */
+.sk-rp-rest{left:calc(var(--_h) * 1.096);top:calc(var(--_h) * .651);width:calc(var(--_h) * .085);height:calc(var(--_h) * .05);translate:-50% -50%;rotate:17deg;border-radius:calc(var(--_h) * .014);
+  background:linear-gradient(var(--sk-sun),#111113,#34343a);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),calc(var(--_sx) * 1.5px * var(--_dp)) calc(var(--_sy) * 1.5px * var(--_dp)) 1.5px rgba(0,0,0,.4)}
+
+/* the arm's base: a ring fixed to the plinth round the pivot */
+.sk-rp-base,.sk-rp-cap{left:calc(var(--_h) * 1.173);top:calc(var(--_h) * .2);translate:-50% -50%;border-radius:50%;aspect-ratio:1}
+.sk-rp-base{width:calc(var(--_h) * .19);
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-steel),#000 30%),color-mix(in oklab,var(--sk-silver),#fff 25%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),calc(var(--_sx) * 1.5px * var(--_dp)) calc(var(--_sy) * 1.5px * var(--_dp)) 2px rgba(0,0,0,.4)}
+.sk-rp-cap{width:calc(var(--_h) * .085);background:radial-gradient(circle at calc(50% + var(--_lx) * 25%) calc(50% + var(--_ly) * 25%),#3a3a3d,var(--sk-carbon) 60%);box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+
+/* The arm is round in section, so it is lit evenly along its top, whichever way it points. The shadow is cast by the
+   still wrapper, so it falls away from the sun whatever way the arm is turned. Inside, the arm turns about its pivot:
+   drawn pointing straight down, then turned --_arm degrees toward the record. --_head is the headshell's colour. */
+.sk-rp-arm{inset:0;pointer-events:none;filter:drop-shadow(calc(var(--_sx) * 3px * var(--_dp)) calc(var(--_sy) * 3px * var(--_dp)) calc(2px * var(--_dp)) rgba(0,0,0,.42))}
+.sk-rp-arm-turn{position:absolute;left:calc(var(--_h) * 1.173);top:calc(var(--_h) * .2);width:0;height:0;rotate:calc(var(--_arm) * 1deg);transition:rotate .9s cubic-bezier(.3,0,.2,1)}
+.sk-rp-arm-turn svg{position:absolute;left:calc(var(--_h) * -.2);top:calc(var(--_h) * -.26);width:calc(var(--_h) * .4);height:calc(var(--_h) * 1.04);overflow:visible}
+.sk-rp-tube{fill:none;stroke:color-mix(in oklab,var(--_armc,var(--sk-steel)),#000 26%);stroke-width:3.4;stroke-linecap:round}
+.sk-rp-shine{fill:none;stroke:color-mix(in oklab,var(--_armc,var(--sk-silver)),#fff 55%);stroke-width:1.3;stroke-linecap:round}
+.sk-rp-weight{fill:#232326;stroke:rgba(255,255,255,.14);stroke-width:.5}
+.sk-rp-head{fill:var(--_head,#1d1d20);stroke:rgba(0,0,0,.35);stroke-width:.5}
+.sk-rp-lift{fill:color-mix(in oklab,var(--sk-steel),#000 20%)}
+
+/* bare: no record, so the mat shows. A rubber mat in its colour with fine raised rings that turn with the platter,
+   lit softly from the sun, round a plain centre and the spindle. No label and no vinyl sheen. */
+.sk-rp[data-bare] .sk-rp-record{
+  background:repeating-radial-gradient(circle,color-mix(in oklab,var(--_mat),#000 22%) 0 .9px,transparent .9px 4.5px),
+    radial-gradient(circle at calc(50% + var(--_lx) * 30%) calc(50% + var(--_ly) * 30%),color-mix(in oklab,var(--_mat),#fff 10%),var(--_mat) 55%,color-mix(in oklab,var(--_mat),#000 14%));
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--_mat),#000 40%),inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 rgba(255,255,255,.18),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 1px rgba(0,0,0,.35)}
+.sk-rp[data-bare] .sk-rp-label,.sk-rp[data-bare] .sk-rp-sheen{display:none}
+.sk-rp[data-bare] .sk-rp-turn{background:conic-gradient(from 0deg,transparent 0 88deg,color-mix(in oklab,var(--_mat),#000 30%) 88deg 92deg,transparent 92deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 30.5% 46%,transparent 46.5%);mask:radial-gradient(circle,transparent 0 30%,#000 30.5% 46%,transparent 46.5%);opacity:calc(1 - var(--_v,0))}
+
+@media (prefers-reduced-motion:reduce){.sk-rp-arm-turn{transition:none}}

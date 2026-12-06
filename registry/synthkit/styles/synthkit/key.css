@@ -1,0 +1,244 @@
+/* SynthKit: Key and Toggle. Import after synthkit.css. */
+/* A key's own unit: the cell, or less on a key smaller than a cell either way, so its cap, legend and insets scale
+   down to fit (a 0.5x0.5 key is a half-size key). At one cell or more it is the cell, so larger keys are unchanged.
+   Travel and spring are the same at every size. */
+.sk-key{--_u:var(--_H);--_t:var(--sk-travel);--_KU:calc(var(--_U) * min(1, var(--_kc), var(--_kr)));
+  --_fs-sc:max(10px,calc(var(--_KU) * var(--sk-text-shortcut)));--_fs-lab:max(10px,calc(var(--_KU) * var(--sk-text-label)));
+  --_fs-val:max(10px,calc(var(--_KU) * var(--sk-text-value)));--_fs-word:max(10px,calc(var(--_KU) * var(--sk-text-word)));
+  --_fs-glyph:max(12px,calc(var(--_KU) * var(--sk-text-glyph)))}
+.sk-skirt{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:linear-gradient(var(--sk-sun),var(--sk-lo),var(--sk-hi));filter:blur(3px);opacity:.95}
+.sk-face{position:relative;width:72%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(var(--sk-sun),var(--sk-flo),var(--sk-fhi));
+  box-shadow:inset calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) .5px color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 100%),transparent),inset calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 1px rgba(0,0,0,.1),
+    calc(var(--_sx) * 2.2px * var(--_dp)) calc(var(--_sy) * 2.2px * var(--_dp)) 0 0 var(--sk-wall),
+    calc(var(--_sx) * 7px * var(--_dp)) calc(var(--_sy) * 7px * var(--_dp)) calc(11px * var(--_dp) + 2px) rgba(0,0,0,var(--sk-cast)),
+    calc(var(--_lx) * 3px) calc(var(--_ly) * 3px) 6px color-mix(in oklab,var(--_kglint,var(--sk-glint)) calc(var(--_kcove,var(--sk-cove)) * 100%),transparent)}
+/* a cap in its own colour: the light bounced round it falls on the body, so it keeps the body's glint and cove, read here before the face takes the cap's */
+.sk-key[data-cap=colour]{--_kglint:var(--sk-glint);--_kcove:var(--sk-cove)}
+.sk-face::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sk-tf);opacity:calc(var(--sk-gt) * var(--sk-gk));mix-blend-mode:var(--sk-blend);pointer-events:none}
+.sk-face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at calc(50% + var(--_lx) * 30%) calc(50% + var(--_ly) * 30%),color-mix(in oklab,var(--sk-glint) calc(var(--sk-spec) * 100%),transparent) 0,transparent var(--sk-ss))}
+.sk-key[data-wide] .sk-skirt{width:calc(100% - var(--_KU) * .2);height:calc(100% - var(--_KU) * .2);aspect-ratio:auto;border-radius:calc(var(--_KU) * .26)}
+.sk-key[data-wide] .sk-face{width:calc(100% - var(--_KU) * .28);height:calc(100% - var(--_KU) * .28);aspect-ratio:auto;border-radius:calc(var(--_KU) * .22)}
+/* tall keys: a pill-shaped cap, an even .15U in from the sides, with its mound under it */
+.sk-key[data-tall]:not([data-profile]):not([data-frame]) .sk-face{width:calc(100% - var(--_KU) * .3);height:calc(100% - var(--_KU) * .3);aspect-ratio:auto;border-radius:999px;corner-shape:round}
+.sk-key[data-tall]:not([data-profile]):not([data-frame]) .sk-skirt{width:calc(100% - var(--_KU) * .2);height:calc(100% - var(--_KU) * .2);aspect-ratio:auto;border-radius:999px}
+.sk-legend{position:relative;font:300 var(--_fs-glyph)/1 var(--sk-font);letter-spacing:-.02em;color:var(--sk-ink);padding-top:calc(var(--_KU) * .04)}
+/* a legend stays on its cap: longer than the cap is wide, it ends in an ellipsis (and warns). The padding keeps descenders. */
+.sk-legend{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.15em;margin-bottom:-.15em}
+.sk-key:not([data-profile]):not([data-frame]):not([data-wide]):not([data-tall]) .sk-legend{max-width:88%}
+.sk-legend[data-long]{font-size:var(--_fs-word);font-weight:450;letter-spacing:0}
+.sk-legend[data-two]{display:flex;flex-direction:column;align-items:center;gap:calc(var(--_KU) * .02);letter-spacing:0;padding-top:0}
+/* a pair at the word size (legendSize="word") takes the word rules above and below, as a single word legend does */
+.sk-legend[data-two]:not([data-long]){font-size:var(--_fs-val);font-weight:450}
+.sk-legend[data-two]:not([data-long])>span:first-child{opacity:.85}
+.sk-legend[data-caps]{font-size:calc(var(--_fs-word) * .9);font-weight:550;letter-spacing:.09em;padding-left:.09em}
+/* an icon on the cap (a Glyph, or any svg): it sizes with the type of wherever it sits (--_gs), and a lone icon takes
+   no top padding, which only centres a letter's visible height */
+.sk-legend svg{width:var(--_gs,calc(var(--_KU) * .3));height:var(--_gs,calc(var(--_KU) * .3));display:block}
+.sk-legend:has(>svg:only-child){padding-top:0}
+.sk-legend[data-two]{--_gs:max(10px,calc(var(--_KU) * .21))}
+.sk-insert{--_gs:calc(var(--_KU) * .22)}
+.sk-key[data-profile=sculpt]{--_gs:calc(var(--_KU) * .22)}
+.sk-key[data-profile=flat]{--_gs:calc(var(--_KU) * .24)}
+.sk-key[data-frame]{--_gs:calc(var(--_KU) * .24)}
+.sk-key:not([data-profile]):is([data-legend-at=top],[data-legend-at=corner]){--_gs:calc(var(--_KU) * .22)}
+/* the light is sized by the cell (--_KU), not the key's height, so a tall key's light matches a 1x1's */
+.sk-key .sk-pip{position:absolute;top:9%;left:50%;translate:-50% 0;z-index:1;width:max(5px,calc(var(--_KU) * .07))}
+.sk-sc{position:absolute;top:7%;right:9%;font:500 var(--_fs-sc)/1 var(--sk-font-mono);color:var(--sk-ink);opacity:.85;pointer-events:none}
+/* a round key's cap colour: a disc printed flat on the dome, with a ring of the key's own colour showing round it. It
+   is print, so it has no edge and no depth of its own: only the light across the dome falls on it, as on the dome
+   itself. The legend prints on the disc, in its ink. */
+.sk-insert{position:absolute;inset:15%;border-radius:inherit;display:grid;place-items:center;color:var(--sk-ink);
+  background:linear-gradient(var(--sk-sun),var(--sk-flo),var(--sk-fhi))}
+.sk-insert>.sk-legend{color:var(--sk-ink)}
+/* the light sits in the ring, centred between the disc's edge and the dome's: the ring is the outer 15% of the dome */
+.sk-face:has(>.sk-insert)>.sk-pip{top:7.5%;translate:-50% -50%}
+
+/* sculpt: a low keyboard cap seen from straight above. The top sits inside the cap's walls by the same margin on all
+   four sides, whatever the key's size; it is scooped like a cylinder, darker toward the back and lighter toward the
+   front lip. Legends sit near the top edge. */
+.sk-key[data-profile] .sk-skirt{display:none}
+.sk-key[data-profile=sculpt] .sk-face{position:absolute;inset:calc(var(--_KU) * .1);width:auto;height:auto;aspect-ratio:auto;
+  border-radius:calc(max(var(--_r) * .6, var(--_r) - var(--_KU) * .1 + 2px) * var(--sk-sf));corner-shape:superellipse(var(--sk-k,1));place-items:start center;padding-top:calc(var(--_KU) * .1);
+  background:linear-gradient(180deg,color-mix(in oklab,var(--sk-core),#000 7%),var(--sk-core) 45%,color-mix(in oklab,var(--sk-core),var(--sk-lc) 30%));
+  box-shadow:inset 0 1px 1.5px rgba(0,0,0,.1),inset 0 -1px 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .9 * 100%),transparent),0 calc(var(--_KU) * .02) calc(var(--_KU) * .03) rgba(0,0,0,.14)}
+.sk-key[data-profile=sculpt] .sk-face::after{display:none}
+.sk-key[data-profile=sculpt] .sk-legend{padding-top:0;font-size:calc(var(--_fs-glyph) * .72);font-weight:400;letter-spacing:0}
+.sk-key[data-profile=sculpt] .sk-legend[data-two]{gap:calc(var(--_KU) * .06)}
+.sk-key[data-profile=sculpt] .sk-legend[data-two]:not([data-long]){font-size:calc(var(--_fs-val) * .9)}
+.sk-key[data-profile=sculpt] .sk-legend[data-two]>span:first-child{opacity:1}
+.sk-key[data-profile=sculpt] .sk-legend[data-long]{font-size:calc(var(--_fs-word) * .95);font-weight:400}
+.sk-key[data-profile=sculpt] .sk-legend[data-caps]{letter-spacing:.02em;padding-left:0;font-weight:400}
+.sk-key[data-profile=sculpt] .sk-pip{top:auto;bottom:calc(var(--_KU) * .17)}
+/* dish: seen from straight above, the whole cap is its flat top with a deep round dish in it; no side walls show.
+   Inside the dish the wall facing the light is lit and the near wall is in shadow; the legend sits in the bottom
+   of the dish. Wide caps get a long stadium dish. */
+.sk-key[data-profile=dish] .sk-face{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;border-radius:inherit;background:none;box-shadow:none}
+.sk-key[data-profile=dish] .sk-face::after{left:50%;top:50%;right:auto;bottom:auto;width:86%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;corner-shape:round;
+  /* a finger dish: the flat colour of the cap, with the wall nearest the sun falling into a soft shadow and the far
+     wall catching a thin highlight. Inset shadows follow the dish's own outline, so round and long dishes shade alike. */
+  background:transparent;
+  box-shadow:inset calc(var(--_lx) * var(--_KU) * -.08) calc(var(--_ly) * var(--_KU) * -.1) calc(var(--_KU) * .16) rgba(0,0,0,calc(.14 + (1 - var(--sk-rim)) * .34)),
+    inset calc(var(--_lx) * var(--_KU) * .04) calc(var(--_ly) * var(--_KU) * .05) calc(var(--_KU) * .07) color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .55 * 100%),transparent);
+  filter:blur(calc(var(--_KU) * .012))}
+/* long dishes (space, shift, enter, or a key two units tall): a stadium whose short ends are full half-circles,
+   shaded the same way. corner-shape is set here so the smoothing block below can't turn the ends into a squircle. */
+.sk-key[data-profile=dish]:is([data-wide],[data-tall]) .sk-face::after{width:calc(100% - var(--_KU) * .16);height:calc(100% - var(--_KU) * .16);aspect-ratio:auto;border-radius:999px;corner-shape:round}
+.sk-key[data-profile=dish] .sk-legend{z-index:1;padding-top:0}
+.sk-key[data-profile=dish] .sk-pip{top:calc(var(--_KU) * .045)}
+.sk-key[data-profile=dish] .sk-legend[data-caps]{letter-spacing:.04em;padding-left:0;font-weight:450}
+
+/* legend position, whatever the profile */
+.sk-key[data-legend-at=center] .sk-face{place-items:center;padding:0}
+.sk-key[data-legend-at=top] .sk-face{place-items:start center;padding:calc(var(--_KU) * .1) 0 0}
+.sk-key[data-legend-at=corner] .sk-face{place-items:start start;padding:calc(var(--_KU) * .1) calc(var(--_KU) * .12) 0}
+.sk-key:is([data-legend-at=top],[data-legend-at=corner]) .sk-legend{padding-top:0}
+/* on a dish cap the legend is printed inside the dish, below its wall. Offsets are shares of the key's shorter side
+   (the dish scales with it): top sits .22 down; corner sits .25 down and .3 in, clear of the curve of a round dish or
+   of a long dish's rounded end. On a 1u, wide or tall key that is .22U, .25U and .3U. */
+.sk-key[data-profile=dish]{--_ds:min(var(--_W),var(--_H))}
+.sk-key[data-profile=dish][data-legend-at=top] .sk-face{padding-top:calc(var(--_ds) * .22)}
+.sk-key[data-profile=dish][data-legend-at=corner] .sk-face{padding:calc(var(--_ds) * .25) 0 0 calc(var(--_ds) * .3)}
+.sk-key[data-legend-at=corner] .sk-legend{text-align:left}
+.sk-key[data-legend-at=corner] .sk-legend[data-two]{align-items:flex-start}
+.sk-key:not([data-profile]):is([data-legend-at=top],[data-legend-at=corner]) .sk-face{padding-top:calc(var(--_KU) * .14)}
+.sk-key:not([data-profile])[data-legend-at=corner] .sk-face{padding-left:calc(var(--_KU) * .16)}
+
+/* framed: the well is a sharp black frame cut into the panel, with a lit lower lip; the cap is a low rectangle inside it */
+.sk-key[data-frame] .sk-well{--_ft:max(3px,calc(var(--_KU) * .05));width:calc(var(--_W) - var(--_KU) * .12);height:calc(var(--_H) - var(--_KU) * .4);margin:calc(var(--_KU) * .2) calc(var(--_KU) * .06);
+  border-radius:max(2px,calc(var(--_r) * .3));box-shadow:calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 var(--sk-lip,color-mix(in oklab,var(--sk-canvas),#fff 10%)),calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 0 rgba(0,0,0,.25)}
+.sk-key[data-frame] .sk-well::before{background:var(--sk-slot);box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 2px #000}
+.sk-key[data-frame] .sk-body{inset:var(--_ft);border-radius:max(2px,calc(var(--_r) * .55));
+  box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) .5px color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .8 * 100%),transparent),inset calc(var(--_lx) * 1.2px) calc(var(--_ly) * 1.2px) 1px rgba(0,0,0,.25),
+    calc(var(--_lx) * 1px) calc(var(--_ly) * 1.5px) 1.5px rgba(0,0,0,.6)}
+.sk-key[data-frame] .sk-body::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sk-tb);opacity:calc(var(--sk-gt) * var(--sk-gk));mix-blend-mode:var(--sk-blend);pointer-events:none}
+.sk-key[data-frame] .sk-skirt{display:none}
+.sk-key[data-frame] .sk-face{width:100%;height:100%;aspect-ratio:auto;border-radius:inherit;background:none;box-shadow:none}
+.sk-key[data-frame] .sk-face::before,.sk-key[data-frame] .sk-face::after{display:none}
+.sk-key[data-frame] .sk-legend{padding-top:0;font-size:var(--_fs-word);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.sk-key[data-frame] .sk-pip{top:max(3px,calc(var(--_KU) * .07));left:max(3px,calc(var(--_KU) * .07));translate:0 0;width:max(4px,calc(var(--_KU) * .055))}
+.sk-key[data-frame] .sk-sc{top:auto;bottom:-1px;right:4px;font-size:calc(var(--_fs-sc) * .85)}
+
+/* flush: no bed. The key sits straight on the case, in the case's surface (or its own), in a hole the shape of its
+   cap: a round key shows only its dome; a sculpt, dish or flat keycap keeps its body; a frame key drops its frame.
+   Pressed, the cap drops into the hole like any key: the hole clips it, so its bottom edge is cut off and a dark slit
+   of the hole opens above it. The hole is still while the cap moves, so the press stays transform-only. Its wall
+   and cast shadow sit on a still layer under the hole (the key's ::before), so the clip never cuts them. */
+.sk-key[data-flush] .sk-well{overflow:hidden}
+.sk-key[data-flush] .sk-well::after{display:none}
+.sk-key[data-flush]::before{content:"";position:absolute;inset:calc(var(--_G) / 2);border-radius:var(--_r);pointer-events:none;
+  box-shadow:calc(var(--_sx) * 2.2px * var(--_dp)) calc(var(--_sy) * 2.2px * var(--_dp)) 0 0 var(--sk-wall),
+    calc(var(--_sx) * 7px * var(--_dp)) calc(var(--_sy) * 7px * var(--_dp)) calc(11px * var(--_dp) + 2px) rgba(0,0,0,var(--sk-cast))}
+.sk-key[data-flush]:has(.sk-body:focus-visible)::before{outline:2px solid var(--sk-active);outline-offset:2px}
+/* round: the hole is the dome's own outline (72% of the key, or the long face of a wide or tall key) */
+.sk-key[data-flush]:not([data-profile]):not([data-frame]) .sk-body{background:none;box-shadow:none}
+.sk-key[data-flush]:not([data-profile]):not([data-frame]) .sk-body::before{display:none}
+.sk-key[data-flush] .sk-skirt{display:none}
+.sk-key[data-flush]:not([data-profile]):not([data-frame]):not([data-wide]):not([data-tall]) .sk-well{clip-path:circle(calc(36% + 1px) at 50% 50%)}
+.sk-key[data-flush]:not([data-profile]):not([data-frame]):not([data-wide]):not([data-tall])::before{inset:auto;left:50%;top:50%;translate:-50% -50%;width:calc((var(--_W) + 2px) * .72);aspect-ratio:1;border-radius:50%}
+.sk-key[data-flush][data-wide]:not([data-profile]):not([data-frame]) .sk-well{clip-path:inset(calc(var(--_KU) * .14 - 1px) round calc(var(--_KU) * .22))}
+.sk-key[data-flush][data-wide]:not([data-profile]):not([data-frame])::before{inset:calc(var(--_G) / 2 + var(--_KU) * .14 - 1px);border-radius:calc(var(--_KU) * .22)}
+.sk-key[data-flush][data-tall]:not([data-profile]):not([data-frame]) .sk-well{clip-path:inset(calc(var(--_KU) * .15 - 1px) round 999px)}
+.sk-key[data-flush][data-tall]:not([data-profile]):not([data-frame])::before{inset:calc(var(--_G) / 2 + var(--_KU) * .15 - 1px);border-radius:999px}
+/* the dome's own outer wall and shadow would be clipped by the hole; the still layer carries them */
+.sk-key[data-flush]:not([data-profile]):not([data-frame]) .sk-face{box-shadow:inset calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) .5px color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 100%),transparent),inset calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 1px rgba(0,0,0,.1)}
+/* frame: the low cap fills its hole, so the hole and its wall take the cap's corners. The cap runs 1px under the
+   hole's edge, so the hole's clip draws that edge and no slot shows round a cap whose layer lands a pixel off */
+.sk-key[data-flush][data-frame] .sk-well{box-shadow:none;border-radius:max(2px,calc(var(--_r) * .55))}
+.sk-key[data-flush][data-frame] .sk-body{inset:-1px;border-radius:calc(max(2px,calc(var(--_r) * .55)) + 1px)}
+.sk-key[data-flush][data-frame]::before{inset:auto;left:calc(var(--_G) / 2 + var(--_KU) * .06);right:calc(var(--_G) / 2 + var(--_KU) * .06);top:calc(var(--_G) / 2 + var(--_KU) * .2);bottom:calc(var(--_G) / 2 + var(--_KU) * .2);border-radius:max(2px,calc(var(--_r) * .55))}
+
+/* caption: a line printed on the surface just under the key, in the quarter cell below it. It is print, so it takes
+   the ink of whatever it is printed on (the case, or the bed in a Pocket), set as that surface's colour on the
+   caption itself; outside a Case it takes the page's ink. Too long for the key's width, it ends in an ellipsis. */
+.sk-key{position:relative}
+.sk-caption{position:absolute;left:0;right:0;top:100%;display:block;padding:0 calc(var(--_G) / 2);box-sizing:border-box;
+  height:calc((var(--_U) + var(--_G)) / 4);line-height:calc((var(--_U) + var(--_G)) / 4);margin-top:calc(var(--_G) / -2);
+  font:500 var(--_fs-lab)/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);line-height:calc((var(--_U) + var(--_G)) / 4);letter-spacing:.06em;text-transform:uppercase;
+  text-align:center;color:var(--sk-ink);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.sk-caption:not(.sk){color:var(--sk-canvas-ink)}
+/* a round key under a cell has no room for its indicator above the legend, so the indicator rises to the cap's edge
+   and the legend drops below it */
+.sk-key[data-small]:not([data-profile]):not([data-frame]) .sk-pip{top:3%}
+.sk-key[data-small]:not([data-profile]):not([data-frame]) .sk-face:has(.sk-pip) .sk-legend{translate:0 2px}
+
+/* flat: a chiclet key. A flat square cap that fills the key's cells, set in the bed, with a thin lit edge on the sun's
+   side and a soft dark edge away from it. No dome, scoop or dish. The legend sits in the top-left corner and the
+   indicator in the bottom-right, clear of it. */
+.sk-key[data-profile=flat] .sk-face{position:absolute;inset:calc(var(--_KU) * .03);width:auto;height:auto;aspect-ratio:auto;
+  border-radius:calc(max(var(--_r) * .8, var(--_r) - var(--_KU) * .03) * var(--sk-sf));corner-shape:superellipse(var(--sk-k,1));
+  background:linear-gradient(var(--sk-sun),color-mix(in oklab,var(--sk-core),var(--sk-lc) 7%),var(--sk-core) 40%,color-mix(in oklab,var(--sk-core),#000 3%));
+  box-shadow:inset calc(var(--_sx) * 1.2px) calc(var(--_sy) * 1.2px) .5px color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 100%),transparent),
+    inset calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 1px rgba(0,0,0,.12)}
+.sk-key[data-profile=flat] .sk-face::after{display:none}
+.sk-key[data-profile=flat]:not([data-legend-at]) .sk-face{place-items:start start;padding:calc(var(--_KU) * .12) calc(var(--_KU) * .14) 0}
+.sk-key[data-profile=flat] .sk-legend{padding-top:0;font-size:calc(var(--_fs-glyph) * .8);font-weight:400;letter-spacing:0;text-align:left}
+.sk-key[data-profile=flat] .sk-legend[data-long]{font-size:var(--_fs-word);font-weight:450}
+.sk-key[data-profile=flat] .sk-legend[data-two]{align-items:flex-start;gap:calc(var(--_KU) * .05)}
+.sk-key[data-profile=flat] .sk-legend[data-two]:not([data-long]){font-size:calc(var(--_fs-glyph) * .7);font-weight:400}
+.sk-key[data-profile=flat] .sk-pip{top:auto;bottom:max(4px,calc(var(--_KU) * .12));left:auto;right:max(4px,calc(var(--_KU) * .14));translate:none}
+.sk-key[data-legend-color] .sk-legend{color:var(--_lc)}
+/* a caption printed over the key, in the quarter cell above it */
+.sk-key[data-caption-at=top] .sk-caption{top:auto;bottom:100%}
+/* the cap box holds a round key's skirt and dome at the size of the body over the key's own cells (1px past them on
+   each side, as every body is), so they keep their size and place whatever the
+   body does. Without a reach it draws nothing of its own. */
+.sk-capbox{display:contents}
+/* reach: the body grows past the key's cells by the reach on each side; the key's cells, and a round cap, stay put */
+.sk-key[data-reach] .sk-well{--_cell:calc(var(--_U) + var(--_G));
+  margin:calc(var(--_rt) * -1 * var(--_cell)) 0 0 calc(var(--_rl) * -1 * var(--_cell));
+  width:calc(var(--_W) + (var(--_rl) + var(--_rr)) * var(--_cell));height:calc(var(--_H) + (var(--_rt) + var(--_rb)) * var(--_cell))}
+.sk-key[data-reach]:not([data-profile]):not([data-frame]) .sk-capbox{display:grid;place-items:center;position:absolute;
+  left:calc(var(--_rl) * var(--_cell));top:calc(var(--_rt) * var(--_cell));width:calc(var(--_W) + 2px);height:calc(var(--_H) + 2px)}
+.sk-key[data-reach]:not([data-profile]):not([data-frame]) .sk-capbox>*{grid-area:1/1}
+/* a flat key's two-item legend follows legendAt: centred when asked, rather than the corner it takes by default */
+.sk-key[data-profile=flat][data-legend-at=center] .sk-legend[data-two]{align-items:center}
+.sk-key[data-profile=flat][data-legend-at=top] .sk-legend[data-two]{align-items:center}
+
+/* rubber: a square of silicone, drawn by the Rubber block in synthkit.css (shared with Pad). Like a Pad it goes down
+   half the shared travel. The cap is the rubber body itself, so the face only holds the print: the legend
+   in the top-left corner and the light, as a pip, in the bottom-right, as on a flat key. */
+.sk-key[data-profile=rubber]{--_t:calc(var(--sk-travel) * .5)}
+.sk-key[data-profile=rubber] .sk-face{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;border-radius:inherit;background:none;box-shadow:none;z-index:2}
+.sk-key[data-profile=rubber] .sk-face::before,.sk-key[data-profile=rubber] .sk-face::after{display:none}
+.sk-key[data-profile=rubber]:not([data-legend-at]) .sk-face{place-items:start start;padding:calc(var(--_KU) * .1) calc(var(--_KU) * .12) 0}
+.sk-key[data-profile=rubber]{--_gs:calc(var(--_KU) * .24)}
+.sk-key[data-profile=rubber] .sk-legend{padding-top:0;font-size:calc(var(--_fs-glyph) * .8);font-weight:400;letter-spacing:0;text-align:left}
+.sk-key[data-profile=rubber] .sk-legend[data-long]{font-size:var(--_fs-word);font-weight:450}
+.sk-key[data-profile=rubber] .sk-legend[data-two]{align-items:flex-start;gap:calc(var(--_KU) * .05)}
+.sk-key[data-profile=rubber] .sk-legend[data-two]:not([data-long]){font-size:calc(var(--_fs-glyph) * .7);font-weight:400}
+/* centred or at the top, a pair's lines centre on each other, as on flat */
+.sk-key[data-profile=rubber]:is([data-legend-at=center],[data-legend-at=top]) .sk-legend[data-two]{align-items:center}
+.sk-key[data-profile=rubber] .sk-pip{top:auto;bottom:max(4px,calc(var(--_KU) * .1));left:auto;right:max(4px,calc(var(--_KU) * .12));translate:none}
+
+/* Light drawn on the cap (indicator="window", "cap" or "ring", on flat and rubber keys). The light is the key's own: it is
+   centred on its source and never moves with the sun, which only shades the cap over it, faintly. Rubber's cap and ring
+   are drawn in synthkit.css with the Pad's. */
+/* a flat cap lit through: a frosted cap over a diffuser, lit evenly in its tone, a little of the cap's colour in it,
+   with a fine bright line at its edge */
+.sk-key[data-profile=flat][data-indicator=cap][data-lit] .sk-face{--_lt:color-mix(in oklab,var(--_pc),var(--sk-core) 18%);
+  background:linear-gradient(var(--sk-sun),rgba(0,0,0,.07),transparent 50%,rgba(255,255,255,.07)),var(--_lt);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--_pc),#fff 30%)}
+.sk-key[data-profile=flat][data-indicator=cap][data-lit] :is(.sk-legend,.sk-sc){color:#141414}
+.sk-key[data-profile=flat][data-indicator=cap][data-lit]:is([data-tone=mode],[data-tone=alert]) :is(.sk-legend,.sk-sc){color:#fff}
+/* a flat ring: a flat key fills its cells, so the light comes up just inside the cap's edge; the cap stays unlit */
+.sk-key[data-profile=flat][data-indicator=ring][data-lit] .sk-face{
+  background:linear-gradient(var(--sk-sun),rgba(0,0,0,.07),transparent 50%,rgba(255,255,255,.07)),color-mix(in oklab,var(--sk-core),var(--_pc) 6%);
+  box-shadow:inset 0 0 0 calc(var(--_KU) * .022) color-mix(in oklab,var(--_pc),#fff 18%),inset 0 0 calc(var(--_KU) * .07) calc(var(--_KU) * .02) color-mix(in oklab,var(--_pc) 55%,transparent)}
+/* window: the cap is painted, with a frosted strip left clear across its top: smoked when off, lit in the tone when on.
+   The legend moves down below it. */
+.sk-window{position:absolute;z-index:1;left:calc(var(--_KU) * .14);right:calc(var(--_KU) * .14);top:calc(var(--_KU) * .12);
+  height:max(3px,calc(var(--_KU) * .07));border-radius:max(1px,calc(var(--_KU) * .02));pointer-events:none;
+  background:color-mix(in oklab,color-mix(in oklab,var(--_pc),#000 70%),var(--sk-core) 30%);
+  box-shadow:inset 0 1px 1.5px rgba(0,0,0,.55),0 .6px 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 55%),transparent)}
+.sk-window[data-on]{background:var(--_pc);
+  box-shadow:inset 0 0 0 .75px color-mix(in oklab,var(--_pc),#fff 30%),0 0 calc(var(--_KU) * .05) color-mix(in oklab,var(--_pc) 40%,transparent)}
+.sk-key[data-indicator=window]:not([data-legend-at]) .sk-face{padding-top:calc(var(--_KU) * .3)}
+/* legend: the legend is the light, printed in a clear ink with the light behind it. Off, the ink is frosted, the key's
+   own ink faded, so the key still reads; on, it shows the tone, a little lifted, with a tight spill round the letters
+   (a drop-shadow, so an icon legend lights the same). The spill is centred on the legend and never follows the sun. Its
+   colour is its light, so it wins over legendColor. */
+.sk-key[data-indicator=legend] .sk-legend{color:color-mix(in oklab,var(--sk-ink),transparent 45%)}
+.sk-key[data-indicator=legend][data-lit] .sk-legend{color:var(--_pc);
+  filter:drop-shadow(0 0 calc(var(--_KU) * .03) color-mix(in oklab,var(--_pc) 60%,transparent)) drop-shadow(0 0 calc(var(--_KU) * .09) color-mix(in oklab,var(--_pc) 25%,transparent))}

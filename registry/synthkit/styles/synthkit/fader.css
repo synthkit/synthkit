@@ -1,0 +1,64 @@
+/* SynthKit: Fader. Import after synthkit.css. */
+/* ---------- Fader: a capped range in a body with a printed scale, vertical or horizontal ---------- */
+.sk-groove{position:relative;flex:1;height:calc(var(--_U) * .085);border-radius:99px;background:linear-gradient(calc(var(--sk-sun) + 180deg),#000,color-mix(in oklab,var(--sk-carbon),#000 20%) 60%,var(--sk-slot));
+  box-shadow:inset calc(var(--_sx) * 2px) calc(var(--_sy) * 2px) 3px rgba(0,0,0,.9),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent);overflow:hidden}
+.sk-range{position:absolute;height:100%;background:color-mix(in oklab,var(--sk-core),#fff 25%);opacity:.0}
+.sk-thumb{display:block;position:relative;cursor:grab;outline:none;
+  background:linear-gradient(var(--sk-sun),var(--sk-flo),var(--sk-fhi));
+  box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) .5px color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 100%),transparent),
+    calc(var(--_sx) * 2px * var(--_dp)) calc(var(--_sy) * 2px * var(--_dp)) 0 var(--sk-wall),calc(var(--_sx) * 4px * var(--_dp)) calc(var(--_sy) * 5px * var(--_dp)) 7px rgba(0,0,0,calc(var(--sk-cast) + .1))}
+.sk-thumb:active{cursor:grabbing}
+.sk-thumb::after{content:"";position:absolute;background:var(--_mark,var(--sk-ink));opacity:.75;border-radius:99px}
+.sk-fader{--_t:0px;--_fe:calc(var(--_U) * .5)} /* vertical travel ends: the first and last marks sit .5U in from the body's ends, clear of the value and label */
+.sk-fader .sk-body{cursor:default}
+.sk-fader .sk-root{position:absolute;left:50%;top:var(--_fe);bottom:var(--_fe);width:calc(var(--_U) * .5);translate:-50% 0;display:flex;justify-content:center;touch-action:none;cursor:pointer}
+/* the slot is cut through the body: a narrow dark gap with a lit lower lip */
+.sk-fader .sk-groove{width:calc(var(--_U) * .055);height:100%;flex:none;background:var(--sk-slot);box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 2px rgba(0,0,0,.9),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent),calc(var(--_lx) * .8px) calc(var(--_ly) * .8px) 0 rgba(0,0,0,.18)}
+/* the cap sits low on its stem: a short wall and a tight contact shadow, grip ridges either side of the index line */
+.sk-fader .sk-thumb{width:calc(var(--_U) * .46);height:calc(var(--_U) * .3);border-radius:calc(var(--_U) * .045 * var(--sk-sf));
+  background:repeating-linear-gradient(180deg,transparent 0 calc(var(--_U) * .028),rgba(0,0,0,.13) calc(var(--_U) * .028) calc(var(--_U) * .028 + 1px),color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .5 * 100%),transparent) calc(var(--_U) * .028 + 1px) calc(var(--_U) * .028 + 2px)) 50% 50% / 64% 74% no-repeat,
+    linear-gradient(var(--sk-sun),var(--sk-flo),var(--sk-fhi));
+  box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) .5px color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 100%),transparent),
+    var(--_pw,0 0 0 transparent),inset calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 1px rgba(0,0,0,.12),
+    calc(var(--_sx) * 1.5px * var(--_dp)) calc(var(--_sy) * 1.5px * var(--_dp)) 0 var(--sk-wall),calc(var(--_sx) * 2px * var(--_dp)) calc(var(--_sy) * 3px * var(--_dp)) 3px rgba(0,0,0,calc(var(--sk-cast) * .9))}
+/* centre scale: one printed line across the slot at the middle */
+.sk-ticks i[data-center]{top:50%;left:50%;right:auto;width:calc(var(--_U) * .62);translate:-50% -50%;opacity:.75}
+.sk-fader[data-orientation=horizontal] .sk-ticks i[data-center]{top:50%;left:50%;width:1px;height:calc(var(--_U) * .62);translate:-50% -50%}
+/* seen from in front: off-centre, the cap shows its wall toward the middle of its travel */
+.sk-fader{--_d:calc((var(--_fv,.5) - .5) * 2)}
+.sk-fader[data-orientation=vertical] .sk-thumb{--_pw:0 calc(var(--_d) * var(--_U) * .045) 0 var(--sk-wall)}
+.sk-fader[data-orientation=horizontal] .sk-thumb{--_pw:calc(var(--_d) * var(--_U) * -.045) 0 0 var(--sk-wall)}
+.sk-fader .sk-thumb::after{left:12%;right:12%;top:50%;height:2px;translate:0 -50%;background:var(--sk-ink);opacity:.7;transition:background .08s,opacity .08s;box-shadow:0 0 0 2px color-mix(in oklab,var(--sk-core),var(--sk-lc) 10%)}
+.sk-fader:is([data-active],:has(.sk-thumb:focus-visible)) .sk-thumb::after{background:var(--_mark,var(--sk-active));opacity:1}
+.sk-fader .sk-root:has(.sk-thumb:focus-visible){outline:none}
+/* The cap's centre sits exactly on the value's mark, from the first mark to the last. Radix keeps a thumb wholly inside
+   its track by shifting it in by half its length at each end; the track here spans the marks exactly, so that shift
+   would stop the cap short of the end marks and off every mark between. Place it from --_fv instead. */
+.sk-fader[data-orientation=vertical] .sk-root>span:has(>.sk-thumb){bottom:calc(var(--_fv,.5) * 100%)!important}
+.sk-fader[data-orientation=horizontal] .sk-root>span:has(>.sk-thumb){left:calc(var(--_fv,.5) * 100%)!important}
+.sk-ticks{position:absolute;inset:12% 0;pointer-events:none}
+.sk-ticks i{position:absolute;top:calc(var(--_fe) + (100% - var(--_fe) * 2) * var(--_y));height:1px;width:calc(var(--_U) * .07);translate:0 -50%;background:var(--sk-ink);opacity:.4;right:calc(50% + var(--_U) * .26)}
+.sk-ticks i:nth-child(even){right:auto;left:calc(50% + var(--_U) * .26)}
+.sk-ticks i[data-big]{width:calc(var(--_U) * .11);opacity:.65}
+/* the label prints on a Dial's bottom-label line, .07U up, so it shares a row's line at any length */
+.sk-fader .sk-lab{position:absolute;bottom:calc(var(--_U) * .07);left:50%;translate:-50% 0}
+.sk-fader .sk-val{position:absolute;top:3%;left:50%;translate:-50% 0;opacity:0;transition:opacity .2s}
+/* the value shows while you hold the cap, or for a second after a key (showing) */
+.sk-fader:is([data-active],[data-showing]) .sk-val{opacity:1;transition:opacity .05s}
+.sk-fader[data-orientation=horizontal] .sk-root{left:10%;right:10%;top:56%;bottom:auto;width:auto;height:calc(var(--_U) * .5);translate:0 -50%;flex-direction:row;align-items:center}
+.sk-fader[data-orientation=horizontal] .sk-groove{width:100%;height:calc(var(--_U) * .055)}
+.sk-fader[data-orientation=horizontal] .sk-thumb{width:calc(var(--_U) * .3);height:calc(var(--_U) * .46);
+  background:repeating-linear-gradient(90deg,transparent 0 calc(var(--_U) * .028),rgba(0,0,0,.13) calc(var(--_U) * .028) calc(var(--_U) * .028 + 1px),color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .5 * 100%),transparent) calc(var(--_U) * .028 + 1px) calc(var(--_U) * .028 + 2px)) 50% 50% / 74% 64% no-repeat,linear-gradient(var(--sk-sun),var(--sk-flo),var(--sk-fhi))}
+.sk-fader[data-orientation=horizontal] .sk-thumb::after{left:50%;right:auto;top:14%;bottom:14%;width:2px;height:auto;translate:-50% 0}
+.sk-fader[data-orientation=horizontal] .sk-ticks i{width:1px;height:calc(var(--_U) * .06);translate:-50% 0;right:auto;left:var(--_x);top:calc(56% + var(--_U) * .2)}
+.sk-fader[data-orientation=horizontal] .sk-ticks i:nth-child(even){display:none}
+.sk-fader[data-orientation=horizontal] .sk-ticks i{top:calc(56% + var(--_U) * .26)}
+.sk-fader[data-orientation=horizontal] .sk-ticks i[data-big]{height:calc(var(--_U) * .1)}
+.sk-fader[data-orientation=horizontal] .sk-lab{bottom:auto;top:calc(var(--_U) * .07);left:calc(var(--_U) * .08);translate:none}
+.sk-fader[data-orientation=horizontal] .sk-val{top:calc(var(--_U) * .07);left:auto;right:calc(var(--_U) * .08);translate:none}
+
+/* a flush fader: no well either, and focus rings the cap it moves */
+.sk-fader[data-flush] .sk-well{background:none;box-shadow:none}
+
+.sk-fader[data-flush] .sk-well::after{display:none}
+.sk-fader[data-flush] .sk-thumb:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}

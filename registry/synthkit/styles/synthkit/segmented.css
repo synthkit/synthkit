@@ -1,0 +1,3 @@
+/* SynthKit: Segmented (with key.css). Import after synthkit.css. */
+/* Segmented: a row of real keys; the chosen one stays half-down with its pip lit */
+.sk-seg{display:inline-flex;vertical-align:top}

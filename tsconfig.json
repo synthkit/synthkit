@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": {
+      "@/lib/*": [
+        "./registry/synthkit/lib/*"
+      ],
+      "@/components/synthkit/*": [
+        "./registry/synthkit/ui/*"
+      ],
+      "@docs/*": [
+        "./src/docs/*"
+      ],
+      "@site/*": [
+        "./src/*"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src",
+    "registry"
+  ]
+}

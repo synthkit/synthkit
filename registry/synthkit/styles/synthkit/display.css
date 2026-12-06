@@ -1,0 +1,140 @@
+/* SynthKit: Display. Import after synthkit.css. */
+/* ---------- Display: a flat dark screen with crisp type ---------- */
+.sk-display{--_kc:4;--_bz:calc(var(--_U) * var(--sk-bezel))}
+/* the bezel: the surround between the glass and the body's edge, --sk-bezel of a cell, as on the SlideRule and Gauge */
+.sk-display .sk-body{cursor:default}
+/* the screen: a dot-matrix lattice. --_px is one pixel, a fortieth of a cell (2px at least), so a 3x2 panel is about the 128x64 of a small graphic OLED; unlit pixels show faintly, as on a real LED/LCD matrix. */
+.sk-display{--_px:max(2px,calc(var(--_U) * .025));--_gh:0px;--_d-bg:var(--sk-screen-bg);--_d-grid:var(--sk-screen-grid);--_d-ink:var(--sk-screen-ink);--_d-dim:var(--sk-screen-dim);--_d-off:var(--sk-screen-off);--_d-unlit:var(--sk-screen-unlit)}
+/* amber: orange pixels on a near-black, warm screen, like a mixer's FX display */
+.sk-display[data-tint=amber]{--_d-bg:var(--sk-amber-bg);--_d-grid:var(--sk-amber-grid);--_d-ink:var(--sk-amber-ink);--_d-dim:var(--sk-amber-dim);--_d-off:var(--sk-amber-off);--_d-unlit:var(--sk-amber-unlit)}
+.sk-glass{position:absolute;inset:var(--_bz) var(--_bz) calc(var(--_bz) + var(--_gh));border-radius:calc(max(var(--sk-radius) * .6, var(--sk-radius) - var(--_bz)) * var(--sk-sf));container-type:size;overflow:hidden;
+  background-color:var(--_d-bg);
+  background-image:linear-gradient(90deg,var(--_d-grid) 1px,transparent 1px),linear-gradient(var(--_d-grid) 1px,transparent 1px);background-size:var(--_px) var(--_px);
+  box-shadow:inset calc(var(--_sx) * 2px) calc(var(--_sy) * 2px) 6px rgba(0,0,0,.85),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .6 * 100%),transparent);color:var(--_d-ink)}
+.sk-screen{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;padding:11cqh 9cqh 10cqh 9cqh;column-gap:6cqh}
+.sk-display:not([data-gfx]) .sk-dside{grid-row:1 / -1}
+.sk-display[data-gfx] .sk-screen{grid-template-rows:auto 1fr auto;row-gap:4cqh}
+.sk-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.05),transparent 40%);pointer-events:none}
+.sk-dlab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 max(10px,min(15cqh,3.4cqw))/1 var(--sk-font-screen);letter-spacing:.06em;text-transform:uppercase;color:var(--_d-dim)}
+.sk-dval{grid-column:1;align-self:end;font:800 clamp(16px,min(58cqh,15cqw),150px)/.85 var(--sk-font-screen);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+.sk-display[data-gfx] .sk-dval{font-size:clamp(14px,min(24cqh,11cqw),110px)}
+.sk-colon{display:inline-block;width:.32em;height:.66em;vertical-align:baseline;background:radial-gradient(circle,currentColor 48%,transparent 54%) 50% 18% / .15em .15em no-repeat,radial-gradient(circle,currentColor 48%,transparent 54%) 50% 82% / .15em .15em no-repeat}
+.sk-point{display:inline-block;width:.24em;height:.66em;vertical-align:baseline;background:radial-gradient(circle,currentColor 48%,transparent 54%) 50% 100% / .15em .15em no-repeat}
+.sk-dval small{font-size:.38em;letter-spacing:0;margin-left:.3em;color:var(--_d-dim)}
+.sk-dgfx{grid-column:1 / -1;align-self:stretch;min-height:0;display:flex;align-items:center;overflow:hidden}
+.sk-dside{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.sk-dstat{display:inline-flex;align-items:center;gap:.6em;font:700 max(10px,min(15cqh,3.4cqw))/1 var(--sk-font-screen);letter-spacing:.06em;text-transform:uppercase;color:var(--_d-off)}
+/* status lights on a screen are square pixels */
+.sk-dstat .sk-pip{width:max(5px,calc(var(--_px) * 4));border-radius:0;background:var(--_d-unlit);box-shadow:none}
+.sk-dstat .sk-pip[data-on]{background:var(--_pc);box-shadow:none}
+.sk-dstat:has([data-on]){color:var(--_d-ink)}
+.sk-display[data-tone] .sk-dval{color:var(--_pc)}
+
+/* a flush display: no surround, the screen cut straight into the surface and filling the cell like any part body.
+   Space round it comes from the grid (a quarter-cell gap between groups), not from the screen. Its cut edge is lit on
+   the side away from the sun, like any recess. */
+.sk-display[data-flush] .sk-well{background:none;box-shadow:none}
+.sk-display[data-flush] .sk-glass{inset:0 0 var(--_gh);border-radius:var(--_r)}
+.sk-display[data-flush] .sk-glass{box-shadow:inset calc(var(--_sx) * 2px) calc(var(--_sy) * 2px) 6px rgba(0,0,0,.85),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .8 * 100%),transparent),calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 0 color-mix(in oklab,var(--sk-core),#000 calc(var(--sk-dn) * 1.4))}
+
+/* a lens: one pane of black glass over the whole part, set into the surface like a flush part. The screen shows
+   through a window in the pane's black mask, --sk-bezel in from its edge, under the same pane, so the window has no
+   depth: only the faint edge of the screen beneath. The pane's sheen and its rim follow the sun; its cut edge is lit
+   on the side away from it, like any recess. */
+.sk.sk-display[data-lens] .sk-body{background:#09090a;border-radius:var(--_r);corner-shape:superellipse(var(--sk-k,1));
+  box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .5 * 100%),transparent),calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .8 * 100%),transparent),calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 0 color-mix(in oklab,var(--sk-core),#000 calc(var(--sk-dn) * 1.4))}
+.sk.sk-display[data-lens] .sk-body::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;
+  background:linear-gradient(calc(var(--sk-sun) + 180deg),rgba(255,255,255,.075),rgba(255,255,255,.02) 38%,transparent 60%)}
+.sk.sk-display[data-lens] .sk-glass{inset:var(--_bz) var(--_bz) calc(var(--_bz) + var(--_gh));border-radius:calc(max(var(--sk-radius) * .6, var(--sk-radius) - var(--_bz)) * var(--sk-sf));
+  box-shadow:0 0 0 1px rgba(255,255,255,.045)}
+.sk.sk-display[data-lens] .sk-glass::after{display:none}
+
+/* ---------- vfd: segment digits over their ghosted segments ----------
+   The glass is dark, tinted by the light it shows, with the fine mesh of a fluorescent tube's grid across it. Lit
+   segments are the light's colour, crisp; unlit ones are drawn at a tenth of it. Labels are printed on the glass at
+   60%; status words at a quarter, lighting fully when on. Units keep their case (kHz). */
+.sk-display[data-face=vfd]{--_vfd:var(--sk-vfd-amber)}
+.sk-display[data-face=vfd][data-tint=red]{--_vfd:var(--sk-vfd-red)}
+.sk-display[data-face=vfd][data-tint=cyan]{--_vfd:var(--sk-vfd-cyan)}
+.sk-display[data-face=vfd] .sk-glass{color:var(--_vfd);background-color:color-mix(in oklab,var(--_vfd) 6%,#060606);
+  background-image:repeating-linear-gradient(60deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),repeating-linear-gradient(-60deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px);background-size:auto}
+.sk-vfd{position:absolute;inset:0;width:100%;height:100%;display:block;fill:currentColor}
+.sk-vfd .sk-vfd-off{opacity:.1}
+.sk-vfd-print{font:600 14px/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.1em;text-transform:uppercase;opacity:.25}
+.sk-vfd-print[data-on]{opacity:1}
+.sk-vfd-print[data-label]{opacity:.6}
+.sk-vfd-unit{text-transform:none;letter-spacing:.02em}
+.sk-vfd-print.sk-vfd-cut{fill:#060606;opacity:1}
+.sk-display[data-face=vfd][data-tone] .sk-vfd-value{fill:var(--_pc)}
+
+/* ---------- mono: the scene an empty screen shows ----------
+   Drawn in the screen's ink over its lattice, in Doto. Lines are a pixel wide; a selection is a filled bar with its
+   text cut out of it in the glass colour. */
+.sk-mono{position:absolute;inset:0;width:100%;height:100%;display:block;fill:var(--_d-ink);shape-rendering:crispEdges}
+.sk-mono text{font-family:var(--sk-font-screen);font-weight:800;letter-spacing:.04em}
+.sk-mono .sk-mono-dim{fill:var(--_d-dim)}
+.sk-mono .sk-mono-cut{fill:var(--_d-bg)}
+.sk-mono .sk-mono-line{fill:none;stroke:var(--_d-ink);stroke-width:2}
+
+/* ---------- lcd: a segment counter with a sheet of icons round it ----------
+   Smoked dark glass with no lattice: a segment LCD's artwork is fixed, so only its segments and icons show. Unlit,
+   they show faintly; lit, the counter is the screen's ink and an icon its tone. */
+.sk-display[data-face=lcd] .sk-glass{background-color:#0a0a0b;background-image:linear-gradient(180deg,#121213,#070708);color:var(--sk-screen-ink)}
+.sk-display[data-face=lcd][data-tint=amber] .sk-glass{color:var(--sk-amber-ink)}
+.sk-lcd{position:absolute;inset:0;width:100%;height:100%;display:block;fill:currentColor}
+.sk-lcd .sk-vfd-off{opacity:.12}
+.sk-lcd-cap{font:600 12px/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.sk-lcd-icon{fill:currentColor;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;opacity:.13}
+.sk-lcd-icon[data-on]{opacity:1}
+.sk-lcd-icon[data-tone]{fill:var(--_pc);stroke:var(--_pc)}
+.sk-display[data-face=lcd][data-tone] .sk-lcd-value{fill:var(--_pc)}
+.sk-lcd .sk-lcd-word{font-family:var(--sk-font-mono);font-weight:700;letter-spacing:.04em;text-transform:uppercase;stroke:none}
+
+/* ---------- vector: a colour OLED drawn in hairlines ----------
+   Pure black glass with no lattice. Lines a hair wide; numbers in the numerals face (Major Mono Display), whose
+   strokes are already hairlines; words in the face at its thinnest; labels in print. */
+.sk-display[data-face=vector] .sk-glass{background:#000}
+.sk-vec{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sk-vec .sk-vec-line{fill:none;stroke:var(--sk-vector-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk-vec .sk-vec-dim{stroke:var(--sk-vector-dim)}
+.sk-vec-thin{font-family:var(--sk-font);font-weight:150;fill:var(--sk-vector-ink);letter-spacing:-.01em}
+.sk-vec-num{font-family:var(--sk-font-numerals);font-weight:400;letter-spacing:0}
+.sk-vec-print{font:500 13px/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.06em;text-transform:uppercase;fill:var(--sk-vector-dim)}
+.sk-vec-dot{fill:var(--_pc)}
+.sk-vec-unit{font-family:var(--sk-font);font-weight:300;fill:var(--sk-vector-dim)}
+.sk-display[data-face=vector][data-tone] .sk-vec-value{fill:var(--_pc)}
+
+/* ---------- glass: a TFT LCD with a soft gradient and widgets ----------
+   No lattice or mesh: a TFT's pixels are too fine to see. Words are in the face; a widget's big number is in the
+   numerals face. */
+/* Behind the content, the Edge backdrop in the tint (display-glass-edge.tsx): a canvas the glass clips to its own
+   corners, over a still gradient in the same colours that shows until the first frame, or without WebGL2. An empty
+   glass shows neither: it is dark. */
+.sk-display[data-face=glass]{--_g1:var(--sk-glass-blue-1);--_g2:var(--sk-glass-blue-2);--_g3:var(--sk-glass-blue-3);--_g4:var(--sk-glass-blue-4);--_g5:var(--sk-glass-blue-5);--_gbg:var(--sk-glass-blue-bg)}
+.sk-display[data-face=glass][data-tint=red]{--_g1:var(--sk-glass-red-1);--_g2:var(--sk-glass-red-2);--_g3:var(--sk-glass-red-3);--_g4:var(--sk-glass-red-4);--_g5:var(--sk-glass-red-5);--_gbg:var(--sk-glass-red-bg)}
+.sk-display[data-face=glass][data-tint=violet]{--_g1:var(--sk-glass-violet-1);--_g2:var(--sk-glass-violet-2);--_g3:var(--sk-glass-violet-3);--_g4:var(--sk-glass-violet-4);--_g5:var(--sk-glass-violet-5);--_gbg:var(--sk-glass-violet-bg)}
+.sk-display[data-face=glass][data-tint=green]{--_g1:var(--sk-glass-green-1);--_g2:var(--sk-glass-green-2);--_g3:var(--sk-glass-green-3);--_g4:var(--sk-glass-green-4);--_g5:var(--sk-glass-green-5);--_gbg:var(--sk-glass-green-bg)}
+.sk-display[data-face=glass] .sk-glass{background:#000}
+.sk-gls-edge{position:absolute;inset:0;background:var(--_gbg) radial-gradient(130% 120% at 22% 62%,var(--_g5),var(--_g4) 30%,var(--_g3) 55%,var(--_g2) 72%,color-mix(in oklab,var(--_g1),var(--_gbg) 30%) 80%,transparent 92%)}
+.sk-gls-edge canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sk-gls{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sk-gls text{font-family:var(--sk-font)}
+.sk-gls .sk-gls-card{fill:var(--sk-glass-card)}
+.sk-gls .sk-gls-big{font-family:var(--sk-font-numerals);font-weight:400;fill:var(--sk-glass-ink);letter-spacing:0}
+.sk-gls .sk-gls-unit{font-family:var(--sk-font);font-weight:400;fill:var(--sk-glass-accent)}
+.sk-gls .sk-gls-date{font-weight:500;fill:var(--sk-glass-accent)}
+.sk-gls .sk-gls-soft{font-weight:400;fill:var(--sk-glass-soft)}
+.sk-gls .sk-gls-title{font-weight:600;fill:var(--sk-glass-deep)}
+.sk-gls .sk-gls-track{fill:var(--sk-glass-deep);opacity:.18}
+.sk-gls .sk-gls-fill{fill:var(--sk-glass-deep)}
+.sk-gls .sk-gls-pill{fill:var(--_pc)}
+/* an unlit pill is the widgets' black, a little clear, so its word reads over the light part of the backdrop too */
+.sk-gls .sk-gls-pill-off{fill:color-mix(in oklab,var(--sk-glass-card) 72%,transparent);stroke:color-mix(in oklab,var(--sk-glass-ink) 22%,transparent);stroke-width:1}
+.sk-gls .sk-gls-pilltext{font:600 12px/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);fill:var(--sk-glass-card);letter-spacing:.04em;text-transform:uppercase}
+.sk-gls .sk-gls-pilltext-off{font:600 12px/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);fill:color-mix(in oklab,var(--sk-glass-ink) 58%,var(--sk-glass-card));letter-spacing:.04em;text-transform:uppercase}
+.sk-display[data-face=glass][data-tone] .sk-gls-value{fill:var(--_pc)}
+/* your own screen (screen): it fills the glass, clipped to its corners, under nothing of ours; the face's own glass
+   is the dark behind it */
+.sk-display[data-own] .sk-glass{background:#000;background-image:none}
+.sk-own{position:absolute;inset:0;overflow:hidden;border-radius:inherit;display:grid}
+.sk-own>*{min-width:0;min-height:0}

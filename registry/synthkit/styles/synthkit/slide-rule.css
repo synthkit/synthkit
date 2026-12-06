@@ -1,0 +1,28 @@
+/* SynthKit: SlideRule. Import after synthkit.css. */
+/* A slide-rule dial: a window of glass set into the body, printed with one scale per band, and a fine pointer that
+   travels across every band to the value. The glass is flat, with a faint sheen toward the sun; the print sits under it. */
+.sk-slide-rule .sk-body{cursor:default}
+/* the glass is a grid: a column of names as wide as the widest name (at least .36U), then the scales. Each band is a row;
+   the pointer rides a track over the scale column, so it meets every scale's ends however wide the names are. */
+.sk-sr-glass{position:absolute;inset:calc(var(--_U) * var(--sk-bezel));display:grid;grid-template-columns:minmax(calc(var(--_U) * .36),max-content) 1fr;
+  grid-template-rows:repeat(var(--_rows,1),minmax(0,1fr));column-gap:calc(var(--_U) * .1);padding:calc(var(--_U) * .04) calc(var(--_U) * .14);color:var(--_sri);
+  border-radius:max(2px,calc(var(--_r) * .6));corner-shape:superellipse(var(--sk-k,1));overflow:hidden;
+  --_sri:color-mix(in oklab,#f2efe8,transparent 8%);background:linear-gradient(var(--sk-sun),#0b0b0b,#141414);
+  box-shadow:inset calc(var(--_lx) * 1.5px) calc(var(--_ly) * 1.5px) 2px rgba(0,0,0,.7),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent)}
+.sk-slide-rule[data-glass=light] .sk-sr-glass{--_sri:#1d1d1b;background:linear-gradient(var(--sk-sun),#e3dfd4,#efece4);box-shadow:inset calc(var(--_lx) * 1.5px) calc(var(--_ly) * 1.5px) 2px rgba(0,0,0,.25),calc(var(--_sx) * .8px) calc(var(--_sy) * .8px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .7 * 100%),transparent)}
+/* a faint sheen on the glass, toward the sun */
+.sk-sr-glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(calc(var(--sk-sun) + 180deg),rgba(255,255,255,.08),transparent 45%)}
+.sk-sr-band{display:contents}
+.sk-sr-name{grid-column:1;align-self:end;white-space:nowrap;font:600 var(--_fs-sc)/1 var(--sk-font-print);font-stretch:var(--sk-font-print-width);letter-spacing:.06em;text-transform:uppercase;padding-bottom:1px}
+/* the scale: marks evenly spaced from the low end to the high, a long tick at each, four short ticks between */
+.sk-sr-scale{grid-column:2;position:relative;margin-right:calc(var(--_U) * .1)}
+.sk-sr-tick{position:absolute;left:calc(var(--_x) * 100%);bottom:0;width:1px;height:16%;background:var(--_sri);opacity:.7;translate:-50% 0}
+.sk-sr-tick[data-big]{height:30%;opacity:1}
+.sk-sr-mark{position:absolute;left:calc(var(--_x) * 100%);bottom:36%;translate:-50% 0;font:500 var(--_fs-sc)/1 var(--sk-font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-sr-mark i{display:none}
+/* the pointer: a fine line in its colour across every band, crisp, with a hairline of shadow on the print below it */
+/* absolutely placed in the scale column's area, so it takes no part in placing the bands */
+.sk-sr-track{grid-column:2 / 3;grid-row:1 / -1;position:absolute;inset:0 calc(var(--_U) * .1) 0 0;pointer-events:none}
+.sk-sr-pointer{position:absolute;z-index:1;top:calc(var(--_U) * -.01);bottom:calc(var(--_U) * -.01);width:max(1.5px,calc(var(--_U) * .022));border-radius:99px;pointer-events:none;
+  left:calc(100% * var(--_sr,0));translate:-50% 0;
+  background:var(--_pc);box-shadow:calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) .5px rgba(0,0,0,.45)}

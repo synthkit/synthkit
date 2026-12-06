@@ -1,0 +1,31 @@
+/* SynthKit: Roller. Import after synthkit.css. */
+/* a light well: it sits on app surfaces, so lift the dark-body cap and keep the shadow shallow */
+.sk-roller{display:flex;flex-direction:column;gap:7px;padding:0;--sk-well:11%}
+.sk-roller .sk-well{--sk-core-l:1.4}
+.sk-roller:not([data-placed]) .sk-lab{color:var(--sk-canvas-ink);opacity:.9}
+
+.sk-roller{flex:1;min-width:150px}
+/* inside a Case: the part takes its cells and draws on a raised panel (PlacedBody, in synthkit.css) */
+.sk-roller[data-placed]{flex:none;min-width:0;padding:calc(var(--_G) / 2)}
+
+.sk-roller[data-placed] .sk-well{flex:1;height:auto;min-height:0}
+.sk-roller .sk-well{width:auto;height:max(54px,calc(var(--_U) * .92));border-radius:calc(var(--_r) * .85)}
+/* the whole well is the control: a window onto the printed drum, and the knurled wheel in its slot */
+.sk-roll{position:absolute;inset:5px;display:flex;gap:5px;cursor:ns-resize;touch-action:none;outline:none}
+.sk-drum{position:relative;flex:1;min-width:0;border-radius:calc(max(2px, var(--sk-radius) * .85 - 5px) * var(--sk-sf));corner-shape:superellipse(var(--sk-k,1));container-type:size;overflow:hidden;
+  background:linear-gradient(color-mix(in oklab,var(--sk-core),#000 30%),color-mix(in oklab,var(--sk-core),#000 4%) 26%,var(--sk-core) 50%,color-mix(in oklab,var(--sk-core),#000 4%) 74%,color-mix(in oklab,var(--sk-core),#000 32%));
+  box-shadow:inset calc(var(--_sx) * 2px) calc(var(--_sy) * 2px) 3px rgba(0,0,0,.22),inset calc(var(--_lx) * 1px) calc(var(--_ly) * 1px) 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * .35 * 100%),transparent)}
+.sk-drum::before{content:"";position:absolute;inset:0;background:var(--sk-tb);opacity:calc(var(--sk-gt) * var(--sk-gk));mix-blend-mode:var(--sk-blend);pointer-events:none}
+.sk-drum-item{position:absolute;left:0;right:0;top:50%;padding:0 10px;text-align:left;font:500 var(--_fs-ctl)/1 var(--sk-font);letter-spacing:-.01em;color:var(--sk-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;will-change:transform,opacity}
+.sk-drum-lens{display:none}
+.sk-roller-wheel{position:relative;flex:none;width:max(26px,calc(var(--_U) * .5));border-radius:calc(max(2px, var(--sk-radius) * .85 - 5px) * var(--sk-sf));overflow:hidden;background:var(--sk-slot);box-shadow:inset calc(var(--_sx) * 1px) calc(var(--_sy) * 1px) 3px rgba(0,0,0,.9)}
+.sk-roller-wheel canvas{position:absolute;inset:0 2px;width:calc(100% - 4px);height:100%;display:block;
+  /* a change of sun, set anywhere above, ends this transition, and the wheel redraws for it */
+  transition:--sk-sun 1ms allow-discrete}
+.sk-roller .sk-well:has(.sk-roll:focus-visible)::after{opacity:1}
+.sk-roller[data-disabled] .sk-roller-wheel canvas{opacity:.45}
+/* flush: no panel; the window and the wheel's slot are cut straight into the surface, and the label is printed on it */
+.sk-roller[data-flush] .sk-pbody{background:none;box-shadow:none}
+.sk-roller[data-flush] .sk-pbody::before{display:none}
+/* drum: the printed drum in its own colour, lit as a body in that colour would be, with its own ink */
+.sk-roller[data-drum] .sk-drum{--sk-core:var(--_drum);--sk-core-l:var(--_drum-l)}
