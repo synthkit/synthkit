@@ -11,7 +11,6 @@ import { Building } from "@docs/pages/building"
 import { Sunlight } from "@docs/pages/sun"
 import { Behaviour } from "@docs/pages/behaviour"
 import { State } from "@docs/pages/state"
-import { Corners } from "@docs/pages/corners"
 import { KeyPage } from "@docs/pages/key"
 import { TogglePage } from "@docs/pages/toggle"
 import { SegmentedPage } from "@docs/pages/segmented"
@@ -49,6 +48,8 @@ import { GrooveboxPage } from "@docs/pages/groovebox"
 import { RubberSynthPage } from "@docs/pages/rubber-synth"
 import { Tokens } from "@docs/pages/tokens"
 import { Glossary } from "@docs/pages/glossary"
+import { WithShadcn } from "@docs/pages/with-shadcn"
+import SHOWCASE from "@docs/showcase.json"
 import { SharedProps } from "@docs/pages/shared-props"
 import { Palette } from "@docs/pages/palette"
 import { Glyphs } from "@docs/pages/glyphs"
@@ -72,6 +73,9 @@ export type Page = {
   /** Joined the released list since the last release: a New marker shows beside it in the sidebar and on the
       Components overview. Comes off at the next release. */
   isNew?: boolean
+  /** The picture a link to the page unfurls to, 1200×630, with its alt text, where it differs from the site's own
+      (index.html). The build writes it into the page's own <head> (vite.config.ts, routes()). */
+  image?: { src: string; alt: string }
 }
 /** The name a page goes by in the sidebar. */
 export const labelOf = (p: Page) => p.label ?? p.title
@@ -121,8 +125,8 @@ export const NAV: Group[] = [
     { id: "materials", title: "Materials and colour", render: Materials },
     { id: "sun", title: "Sunlight", render: Sunlight },
     { id: "state", title: "State and tone", render: State },
-    { id: "corners", title: "Corners", render: Corners },
     { id: "behaviour", title: "Behaviour and accessibility", render: Behaviour },
+    { id: "with-shadcn", title: "With shadcn", render: WithShadcn, isNew: true },
   ] },
   { group: "Reference", pages: [
     { id: "tokens", title: "Tokens", render: Tokens },
@@ -159,13 +163,13 @@ export const PAGES = NAV.flatMap(listed)
 /** Pages outside the sidebar: the Editor and Showcase, full width. */
 export const FULL: Page[] = [
   { id: "editor", title: "Editor", render: EditorPage },
-  { id: "showcase", title: "Showcase", render: ShowcasePage },
+  { id: "showcase", title: "Showcase", render: ShowcasePage, image: { src: `/images/showcase/${SHOWCASE.entries[0].id}-share.jpg`, alt: `${SHOWCASE.entries[0].name}, ${SHOWCASE.entries[0].kind.toLowerCase()} built with SynthKit, seen from above.` } },
 ]
 /** Every page with an address. */
 export const ALL = [...PAGES, ...FULL]
 /** Page ids that moved, so old links still land. */
 export const MOVED: Record<string, string> = {
-  plate: "case", "pocket-blank": "blank", pocket: "case", slide: "slide-switch", lab: "components", "contact-sheet": "components", shape: "corners", app: "introduction", "app-controls": "introduction", "app-ui": "introduction", settings: "introduction", "in-an-app": "introduction",
+  plate: "case", "pocket-blank": "blank", pocket: "case", slide: "slide-switch", lab: "components", "contact-sheet": "components", shape: "tokens", corners: "tokens", app: "introduction", "app-controls": "introduction", "app-ui": "introduction", settings: "introduction", "in-an-app": "introduction",
   surface: "materials", "record-player-study": "record-player", "record-arm-study": "record-player", sticker: "print", rule: "print", nameplate: "print", colour: "state", lights: "state", motion: "behaviour", layers: "building", grid: "building", "first-instrument": "quick-start", synth: "in-4", recorder: "in-1", groovebox: "in-2", "rubber-synth": "in-5", sound: "basics",
 }
 

@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite"
 import path from "node:path"
 import fs from "node:fs"
 import { extract, propsTables } from "./scripts/props.mjs"
-import { buildLlms } from "./scripts/llms.mjs"
+import { buildLlms, ledeFor } from "./scripts/llms.mjs"
 
 /* virtual:docs-index: the search index, extracted from the page sources at build time so the sources themselves
    don't ship. Page titles and groups come from the nav at runtime; this adds ledes, section headings, option titles
@@ -80,7 +80,7 @@ function exampleCode() {
     },
   }
 }
-/* A preview build (SK_PREVIEW=1, as netlify.toml sets it) is for sharing, not for search: it asks every crawler to
+/* A preview build (SK_PREVIEW=1, for a deploy meant only for sharing) is not for search: it asks every crawler to
    stay out three ways, a robots.txt, a robots meta tag and an X-Robots-Tag header (Netlify's _headers file).
    Feedback pins (src/docs/feedback.tsx) are their own switch, SK_FEEDBACK=1, off on synthkit.dev for now. Their notes
    go to Netlify Forms: Netlify finds the form by reading the hidden copy below in the built HTML. A plain build has
@@ -104,21 +104,55 @@ function preview() {
     },
   }
 }
-/* Real 404s on Netlify. The site is one page, so Netlify can't tell a page's path from a made-up one. This writes
-   a _redirects file that serves index.html with 200 for each path the router knows (PATHS in src/docs/nav.tsx, read
-   by loading that module), and netlify.toml serves it with 404 for anything else.
-   Netlify reads this file before netlify.toml and takes the first rule that matches, so a rule that must win over
+/* Real 404s on Netlify, and a <head> of its own for each page. The site is one page, so Netlify can't tell a page's
+   path from a made-up one. This writes a _redirects file that serves each path the router knows (ROUTES in
+   src/docs/nav.tsx, read by loading that module) with 200, and netlify.toml serves anything else with 404.
+   Search engines and link previews read a page's <head> before any script runs, so each page is served its own copy
+   of index.html, pages/<path>.html, with its title, its lede as the description, its address as the canonical
+   link and og:url, and its own share picture where it has one (Page.image). A folder that opens its group's
+   first page (/docs/guides) is served that page's copy, so its
+   canonical link names the page. A public build also writes robots.txt and sitemap.xml; a preview build (SK_PREVIEW=1)
+   writes the robots.txt that keeps crawlers out instead (preview(), above).
+   Netlify reads _redirects before netlify.toml and takes the first rule that matches, so a rule that must win over
    the 200s (a move from another host) comes first. Such rules are the deploy's own: SK_FIRST_REDIRECTS, one per line. */
 const FIRST = (process.env.SK_FIRST_REDIRECTS ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
+const SITE = "https://synthkit.dev"
+type Head = { file: string; url: string; title: string; lede: string; image?: { src: string; alt: string } }
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 function routes() {
+  let heads: Head[] = []
+  let outDir = "dist"
   return {
     name: "routes",
+    configResolved(c: { build: { outDir: string }; root: string }) { outDir = path.resolve(c.root, c.build.outDir) },
     async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }) {
       const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
       try {
-        const { ROUTES } = (await server.ssrLoadModule("/src/docs/nav.tsx")) as { ROUTES: string[] }
-        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  /index.html  200`)].join("\n") + "\n" })
+        const { ROUTES, PATHS, ALL, pageAt } = (await server.ssrLoadModule("/src/docs/nav.tsx")) as { ROUTES: string[]; PATHS: Record<string, string>; ALL: { id: string; title: string; image?: { src: string; alt: string } }[]; pageAt(p: string): string | undefined }
+        heads = ALL.map((p) => ({ file: `pages${PATHS[p.id]}.html`, url: SITE + PATHS[p.id], title: `${p.title} · SynthKit`, lede: ledeFor(p.id), image: p.image }))
+        const fileOf = (r: string) => (r === "/" ? "/index.html" : `/pages${PATHS[pageAt(r)!]}.html`)
+        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  ${fileOf(r)}  200`)].join("\n") + "\n" })
+        if (!PREVIEW) {
+          this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\nDisallow: /pages/\n\nSitemap: ${SITE}/sitemap.xml\n` })
+          /* plus the Showcase builds we host, which live on synthkit.dev though another project serves them */
+          const hosted = (JSON.parse(fs.readFileSync("src/docs/showcase.json", "utf8")).entries as { url: string }[]).map((e) => e.url).filter((u) => u.startsWith(SITE + "/"))
+          const urls = [SITE + "/", ...heads.map((h) => h.url), ...hosted]
+          this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n` })
+        }
       } finally { await server.close() }
+    },
+    /* the copies are made from the built index.html, so they load the same scripts and styles */
+    writeBundle() {
+      const home = fs.readFileSync(path.join(outDir, "index.html"), "utf8")
+      const meta = (html: string, attr: string, value: string) => html.replace(new RegExp(`(<meta ${attr} content=")[^"]*(")`), `$1${esc(value)}$2`)
+      for (const h of heads) {
+        let html = home.replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)}</title>`).replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${h.url}$2`)
+        html = meta(meta(html, 'property="og:title"', h.title), 'property="og:url"', h.url)
+        if (h.lede) html = meta(meta(html, 'name="description"', h.lede), 'property="og:description"', h.lede)
+        if (h.image) html = meta(meta(html, 'property="og:image"', SITE + h.image.src), 'property="og:image:alt"', h.image.alt)
+        fs.mkdirSync(path.dirname(path.join(outDir, h.file)), { recursive: true })
+        fs.writeFileSync(path.join(outDir, h.file), html)
+      }
     },
   }
 }

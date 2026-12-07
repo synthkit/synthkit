@@ -1,12 +1,88 @@
-import { href } from "@docs/nav"
-import { Full } from "@docs/full"
+import * as React from "react"
+import { ALL, href } from "@docs/nav"
+import SHOWCASE from "@docs/showcase.json"
 
-/* Other people's builds, curated. Marked Soon until it has entries, as the Editor is. */
-export function ShowcasePage() {
+/* Showcase: instruments people build with SynthKit, curated, each linking out to the real thing (never into the
+   Editor). The entries live in src/docs/showcase.json, newest first, and scripts/showcase-shots.mjs shoots each one's
+   picture from the live build. The newest is drawn large, the rest two to a row under it. Each entry shows what a
+   reader weighs before opening it: the picture, what it is, who made it, the software behind its sound, and the parts
+   it is built from, each linking to its page. The data already carries kind, sound and parts, so when there are
+   enough entries to need it, filters by those are a change to this page only. */
+type Entry = (typeof SHOWCASE.entries)[number]
+const PAGE = { title: "Showcase", lede: "Instruments people have built with SynthKit." }
+const EMAIL = "hello@synthkit.dev"
+const title = (id: string) => ALL.find((p) => p.id === id)?.title ?? id
+/* An entry's url is always a full URL. One we host lives under synthkit.dev/showcase and opens in place; one on the
+   maker's own site opens in a new tab, and its link names that site. */
+const away = (url: string) => new URL(url).hostname !== "synthkit.dev"
+const out = (url: string) => (away(url) ? { target: "_blank", rel: "noreferrer" } : {})
+const site = (url: string) => new URL(url).hostname.replace(/^www\./, "")
+
+function Picture({ e, eager }: { e: Entry; eager?: boolean }) {
   return (
-    <Full title="Showcase">
-      <p>Showcase is a collection of instruments other people build with SynthKit. Each entry links to the real thing. It has no entries yet.</p>
-      <p>To build your own, start from a <a href={href("in-4")}>kit</a>.</p>
-    </Full>
+    <a href={e.url} {...out(e.url)} aria-label={`Open ${e.name}`}
+      className="group block overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--card)]">
+      <img src={`/images/showcase/${e.id}.jpg`} alt={`${e.name}, ${e.kind.toLowerCase()}, seen from above.`} width={2400} height={1500}
+        loading={eager ? "eager" : "lazy"} decoding="async"
+        className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]" />
+    </a>
+  )
+}
+
+function About({ e, large }: { e: Entry; large?: boolean }) {
+  return (
+    <div className="min-w-0">
+      <h2 className={`m-0 font-semibold tracking-[-.02em] text-[var(--ink)] ${large ? "text-[32px] leading-[1.1]" : "text-[22px] leading-tight"}`}>
+        <a href={e.url} {...out(e.url)} className="text-inherit no-underline hover:underline">{e.name}</a>
+      </h2>
+      <p className="mt-1.5 mb-0 text-[15px] text-[var(--ink2)]">{e.kind} by <a href={e.by.url} className="text-[var(--ink2)] underline-offset-2 hover:text-[var(--ink)]">{e.by.name}</a></p>
+      <p className={`mt-4 mb-0 text-[var(--body)] ${large ? "text-[17px] leading-relaxed" : "text-[15px] leading-relaxed"}`}>{e.summary}</p>
+      <dl className="mt-5 mb-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[14px]">
+        <dt className="text-[var(--ink2)]">Sound</dt>
+        <dd className="m-0 text-[var(--body)]"><a href={e.sound.url} target="_blank" rel="noreferrer" className="text-[var(--ink)]">{e.sound.name}</a>, {e.sound.about}</dd>
+        <dt className="text-[var(--ink2)]">Parts</dt>
+        <dd className="m-0 flex flex-wrap gap-1.5">
+          {e.parts.map((id) => (
+            <a key={id} href={href(id)} className="rounded-md border border-[var(--line)] px-2 py-0.5 text-[13px] text-[var(--body)] no-underline hover:border-[var(--ink2)] hover:text-[var(--ink)]">{title(id)}</a>
+          ))}
+        </dd>
+      </dl>
+      <a href={e.url} {...out(e.url)}
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2 text-[14px] font-medium text-[var(--bg)] no-underline hover:opacity-90">
+        {away(e.url) ? <>Play on {site(e.url)} <span aria-hidden>↗</span></> : <>Play {e.name} <span aria-hidden>→</span></>}
+      </a>
+    </div>
+  )
+}
+
+export function ShowcasePage() {
+  const [first, ...rest] = SHOWCASE.entries
+  return (
+    <div className="mx-auto max-w-[1120px] px-6 py-[9vh]">
+      <h1 className="m-0 text-[clamp(32px,4vw,44px)] font-semibold leading-[1.05] tracking-[-.03em] text-[var(--ink)]">{PAGE.title}</h1>
+      <p className="mt-4 mb-0 max-w-[620px] text-[19px] leading-relaxed text-[var(--body)]">{PAGE.lede}</p>
+
+      {first && (
+        <article className="mt-12 grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <Picture e={first} eager />
+          <About e={first} large />
+        </article>
+      )}
+
+      {rest.length > 0 && (
+        <div className="mt-20 grid gap-x-10 gap-y-16 md:grid-cols-2">
+          {rest.map((e) => (
+            <article key={e.id} className="flex flex-col gap-6"><Picture e={e} /><About e={e} /></article>
+          ))}
+        </div>
+      )}
+
+      <section className="mt-24 max-w-[620px] border-t border-[var(--line)] pt-10">
+        <h2 className="m-0 text-[22px] font-semibold tracking-[-.02em] text-[var(--ink)]">Built something?</h2>
+        <p className="mt-3 mb-0 text-[16px] leading-relaxed text-[var(--body)]">
+          Send a link to <a href={`mailto:${EMAIL}`} className="text-[var(--ink)]">{EMAIL}</a>. We're after playable instruments of your own design. Want a head start? Install one of the <a href={href("in-4")} className="text-[var(--ink)]">kits</a> and rework it.
+        </p>
+      </section>
+    </div>
   )
 }

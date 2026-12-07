@@ -87,9 +87,12 @@ code,pre{font-family:var(--docs-mono)}
 :root,[data-theme=dark]{ --background:var(--bg); --foreground:var(--ink); --muted:var(--card); --muted-foreground:var(--ink2);
   --border:var(--line); --input:var(--line); --ring:var(--sk-active); --destructive:var(--sk-alert); --radius:.625rem }
 @theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --color-muted:var(--muted);
+  --color-card:var(--card); --color-card-foreground:var(--card-foreground); --color-popover:var(--popover); --color-popover-foreground:var(--popover-foreground);
+  --color-primary:var(--primary); --color-primary-foreground:var(--primary-foreground); --color-secondary:var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground); --color-accent:var(--accent); --color-accent-foreground:var(--accent-foreground);
   --color-muted-foreground:var(--muted-foreground); --color-border:var(--border); --color-input:var(--input);
   --color-ring:var(--ring); --color-destructive:var(--destructive);
-  --radius-md:calc(var(--radius) - 2px); --radius-lg:var(--radius) }
+  --radius-md:calc(var(--radius) - 2px); --radius-lg:var(--radius); --radius-xl:calc(var(--radius) * 1.4) }
 
 /* Code samples (Code in src/docs/page.tsx). The block follows the site theme, and inside it shadcn's tokens are the code
    surface's. Ligatures are off: the code font would otherwise join 2x2 into one glyph, and code is read character by
@@ -129,8 +132,6 @@ code,pre{font-family:var(--docs-mono)}
 .mx-pick-row{display:flex;flex-wrap:wrap;gap:6px}
 .mx-opt{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;font-size:13px;color:var(--body);transition:background .12s,color .12s}
 .mx-opt:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
-.mx-opt-mat{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1px solid var(--line)}
-.mx-opt-mat .mx-sw{width:22px;height:22px;--_r:6px}
 .mx-opt-fin{padding:6px 11px;border:1px solid var(--line)}
 .mx-opt[aria-checked=true]{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
 .mx-opt:not([aria-checked=true]):hover{background:color-mix(in oklab,var(--ink),transparent 94%)}

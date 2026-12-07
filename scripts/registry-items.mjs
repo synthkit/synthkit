@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Writes the blocks and kits into registry.json, so each installs whole by name: `npx shadcn add @synthkit/in-5`.
+/* Writes the blocks and kits, and the shadcn theme (below), into registry.json, so each installs whole by name: `npx shadcn add @synthkit/in-5`.
    Everything an item says is read from somewhere else: its title and description from its docs page's PageHead,
    and the parts and sounds it needs from its own imports. So the registry can't drift from the code or the docs.
    Each also gets one stylesheet, styles/synthkit/kits/<file>.css, that imports its parts' stylesheets by paths
@@ -74,14 +74,66 @@ const built = ITEMS.map(({ name, kind, files, page }) => {
   }
 })
 
+/* ---------- the shadcn theme (@synthkit/shadcn-theme) ----------
+   Sets shadcn's variables from SynthKit's tokens, written into a project's CSS by the shadcn command. Each colour is
+   the token's hex, read from styles/synthkit.css, so it works in every browser Tailwind 4 does, and the shadcn command
+   treats it as a colour. A value names its token, then an alpha ("carbon 12%") or a lift for each channel
+   ("graphite +18"). The token names go in the item's meta, for the table on the With shadcn page. Radius and font
+   stay token references, so a project that sets --sk-radius or --sk-font carries it over. */
+const THEME = {
+  light: {
+    background: "canvas", foreground: "carbon", card: "chalk", "card-foreground": "carbon", popover: "chalk", "popover-foreground": "carbon",
+    primary: "carbon", "primary-foreground": "chalk", secondary: "fog", "secondary-foreground": "carbon", muted: "fog", "muted-foreground": "gunmetal",
+    accent: "fog", "accent-foreground": "carbon", destructive: "brick", border: "carbon 12%", input: "carbon 18%", ring: "active",
+    "chart-1": "signal", "chart-2": "cobalt", "chart-3": "fern", "chart-4": "ochre", "chart-5": "sky",
+    sidebar: "chalk", "sidebar-foreground": "carbon", "sidebar-primary": "carbon", "sidebar-primary-foreground": "chalk",
+    "sidebar-accent": "fog", "sidebar-accent-foreground": "carbon", "sidebar-border": "carbon 12%", "sidebar-ring": "active",
+  },
+  dark: {
+    background: "carbon", foreground: "chalk", card: "graphite", "card-foreground": "chalk", popover: "graphite", "popover-foreground": "chalk",
+    primary: "chalk", "primary-foreground": "carbon", secondary: "graphite +18", "secondary-foreground": "chalk", muted: "graphite +18", "muted-foreground": "steel",
+    accent: "graphite +18", "accent-foreground": "chalk", destructive: "brick +90 +70 +60", border: "chalk 12%", input: "chalk 18%", ring: "active",
+    "chart-1": "signal", "chart-2": "sky", "chart-3": "ochre", "chart-4": "fern", "chart-5": "cobalt",
+    sidebar: "graphite", "sidebar-foreground": "chalk", "sidebar-primary": "chalk", "sidebar-primary-foreground": "carbon",
+    "sidebar-accent": "graphite +18", "sidebar-accent-foreground": "chalk", "sidebar-border": "chalk 12%", "sidebar-ring": "active",
+  },
+}
+const BASE_CSS = fs.readFileSync(path.join(ROOT, "registry/synthkit/styles/synthkit.css"), "utf8")
+const hexOf = (token) => {
+  const m = new RegExp(`--sk-${token}:(#[0-9a-f]{6})\\b`, "i").exec(BASE_CSS)
+  if (!m) throw new Error(`shadcn theme: no hex for --sk-${token} in styles/synthkit.css`)
+  return m[1].toLowerCase()
+}
+const colourOf = (spec) => {
+  const [token, ...mods] = spec.split(" ")
+  let rgb = hexOf(token).slice(1).match(/../g).map((h) => parseInt(h, 16))
+  let alpha = ""
+  if (mods[0]?.endsWith("%")) alpha = Math.round((parseFloat(mods[0]) / 100) * 255).toString(16).padStart(2, "0")
+  else if (mods.length) rgb = rgb.map((c, i) => Math.min(255, c + Number(mods[mods.length === 1 ? 0 : i])))
+  return "#" + rgb.map((c) => c.toString(16).padStart(2, "0")).join("") + alpha
+}
+const theme = {
+  name: "shadcn-theme",
+  type: "registry:theme",
+  title: "shadcn theme",
+  description: "Sets shadcn's colours, radius and font from SynthKit's tokens, so shadcn's dialogs, menus and other screen components sit quietly beside the parts. Light and dark. It replaces the shadcn theme in your global CSS.",
+  registryDependencies: ["@synthkit/synthkit"],
+  cssVars: {
+    theme: { "font-sans": "var(--sk-font)", "font-heading": "var(--sk-font)" },
+    light: { radius: "var(--sk-radius)", ...Object.fromEntries(Object.entries(THEME.light).map(([k, v]) => [k, colourOf(v)])) },
+    dark: Object.fromEntries(Object.entries(THEME.dark).map(([k, v]) => [k, colourOf(v)])),
+  },
+  meta: { tokens: THEME },
+}
+
 if (problems.length) { console.error(problems.join("\n")); process.exit(1) }
 /* the parts stay first, in their own order; then the blocks, then the kits */
-const next = { ...registry, items: [...registry.items.filter((i) => !ITEMS.some((x) => x.name === i.name)), ...built] }
+const next = { ...registry, items: [...registry.items.filter((i) => !ITEMS.some((x) => x.name === i.name)).map((i) => (i.name === theme.name ? theme : i)), ...built] }
 const text = JSON.stringify(next, null, 2) + "\n"
 if (CHECK) {
-  if (text !== fs.readFileSync(FILE, "utf8") || stale.length) { console.error(`Out of date with the blocks and kits: ${stale.length ? stale.join(", ") + " and " : ""}registry.json. Run node scripts/registry-items.mjs`); process.exit(1) }
-  console.log(`registry: ${built.length} blocks and kits up to date.`)
+  if (text !== fs.readFileSync(FILE, "utf8") || stale.length) { console.error(`Out of date with the blocks, kits and shadcn theme: ${stale.length ? stale.join(", ") + " and " : ""}registry.json. Run node scripts/registry-items.mjs`); process.exit(1) }
+  console.log(`registry: ${built.length} blocks and kits and the shadcn theme up to date.`)
 } else {
   fs.writeFileSync(FILE, text)
-  console.log(`registry: wrote ${built.length} blocks and kits.`)
+  console.log(`registry: wrote ${built.length} blocks and kits and the shadcn theme.`)
 }

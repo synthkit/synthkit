@@ -23,6 +23,8 @@ function ledeOf(id) {
 }
 /** The page file for a page id, where it differs (kits are named for what they are). */
 const PAGE_FILE = { "in-4": "synth", "in-1": "recorder", "in-2": "groovebox", "in-5": "rubber-synth", basics: "audio-basics", components: "components" }
+/** A page's lede by its id: llms.txt and each page's own <head> (vite.config.ts, routes()) read it. */
+export const ledeFor = (id) => ledeOf(PAGE_FILE[id] ?? id)
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ")
 const table = (rows) => ["| Prop | Type | Default | Description |", "| --- | --- | --- | --- |", ...rows.map((r) => `| \`${r[0]}\` | \`${cell(r[1])}\` | ${r[2] === "—" ? "—" : /\s/.test(r[2]) && !/^["'`]/.test(r[2]) ? cell(r[2]) : `\`${cell(r[2])}\``} | ${cell(r[3])} |`)].join("\n")
 
@@ -34,7 +36,7 @@ export function buildLlms({ nav, paths }) {
   const items = Object.fromEntries(registry.items.map((i) => [i.name, i]))
   const { tables } = extract()
   const url = (id) => `${SITE}${paths[id]}`
-  const lede = (id) => ledeOf(PAGE_FILE[id] ?? id)
+  const lede = ledeFor
   const pages = (g) => [...(g.first ? [g.first] : []), ...g.pages]
   const registryUrl = `${registry.homepage}/r/{name}.json`
   const fonts = /https:\/\/fonts\.googleapis\.com\/css2[^"`]+/.exec(read("src/docs/pages/installation.tsx"))?.[0]
@@ -52,7 +54,7 @@ export function buildLlms({ nav, paths }) {
 
   const summary = "> Hardware-grade synth controls for React: keys, knobs, faders, pads and screens that look, move and sound like real gear, for building synths, drum machines, samplers and other music machines in the browser. A shadcn registry, built on Radix and Tailwind 4. MIT licence."
   const about = [
-    "SynthKit has only controls you could put your finger on. For menus, dialogs, tooltips and tables, use shadcn's own components beside it.",
+    "SynthKit has only controls you could put your finger on. For menus, dialogs, tooltips and tables, use shadcn's own components beside it: `npx shadcn@latest add @synthkit/shadcn-theme` sets their colours, radius and font from SynthKit's tokens.",
     "Parts sit on the grid of a `Case`, each placed with `at` (column,row from 1) and sized with `span` (such as \"2x1\"), in cells. `<SynthKit>` round a region sets the material, density and sun for the parts inside it. Sound comes from `@synthkit/sounds` (`useSynth`, `useDrums`, `useSteps`).",
     "The quickest start is a kit: install one whole, then change it.",
   ].join("\n\n")

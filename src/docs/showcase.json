@@ -1,0 +1,16 @@
+{
+  "$comment": "The Showcase: instruments people build with SynthKit, newest first. Each entry is shown on /showcase (src/docs/pages/showcase.tsx), and scripts/showcase-shots.mjs captures its picture from url (always a full URL: on synthkit.dev for builds we host, else the maker's own site) into public/images/showcase/<id>.jpg (a card, 16:10) and <id>-share.jpg (1200×630, the card a link unfurls to). parts are part page ids, as SynthKit's own pages name them.",
+  "entries": [
+    {
+      "id": "ch-01",
+      "name": "CH-01",
+      "kind": "Singing keyboard",
+      "summary": "A keyboard that sings using the CHIMERA voice by Jameson Hodge. Choose a song, then either play the keys or hit Sing to play it automatically. The display shows the upcoming words.",
+      "by": { "name": "Cory Williams", "url": "https://github.com/corywww" },
+      "sound": { "name": "CHIMERA", "about": "physically modelled voice", "url": "https://www.chimera.audio" },
+      "parts": ["case", "keybed", "key", "dial", "display", "slide-switch", "lamp", "grille", "stage"],
+      "url": "https://synthkit.dev/showcase/ch-01/",
+      "added": "2026-12-07"
+    }
+  ]
+}

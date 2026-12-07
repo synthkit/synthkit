@@ -11,8 +11,8 @@ const GUIDES: [string, string][] = [
   ["materials", "The finish and colour of each surface, and the named pairs of them."],
   ["sun", "Where the one light comes from, and how far its shadows reach."],
   ["state", "How a lit indicator shows that a part is on, in one of six tones."],
-  ["corners", "How to match the parts' corners in a card of your own."],
   ["behaviour", "How parts move, act and sound, and what keyboard and screen reader users get."],
+  ["with-shadcn", "How SynthKit and shadcn's components share a project, and a theme that makes them match."],
 ]
 
 export function Introduction() {

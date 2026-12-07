@@ -57,7 +57,7 @@ export function Tokens() {
         ["--sk-seam", "length", "2px", "The gap between parts, and the bed's margin on a case."],
         ["--sk-frame", "length", "2 × radius", "The case's frame round the bed. It is twice the radius unless you set it, so it stays in proportion as corners change. The case's corner is the bed's corner plus the frame, so the two stay concentric: set the frame to the margin you want round the parts, and the corner follows."],
         ["--sk-smoothing", "0–1", ".6", "Corner smoothing. 0.6 matches Corner smoothing at 60% in Figma."],
-        ["--sk-radius", "length", "8px", "The corner radius of a part. Containers work theirs out from it."],
+        ["--sk-radius", "length", "8px", "The corner radius of a part. Each container works its corner out from it: a container's corner is the corner inside it plus the gap, so the two stay concentric. A card of your own round parts takes this radius plus its padding."],
         ["--sk-bezel", "number", ".09", "The surround between the glass and the body's edge on a Display, SlideRule and Gauge, as a fraction of a cell, so it keeps its proportion at every density. Set it on one part with style to change only that part. A flush Display has none."],
         ["--sk-sun", "angle", "315deg", "Where the sun is, as a compass angle. 0 is the top, 90 the right and 315 the top left. Read it in your own CSS."],
         ["--sk-canvas", "color", "#e7e4df", "The colour of the surface a part sits on. The part's well is a dark tone of it. A Case sets it to its bed's colour."],

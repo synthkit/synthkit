@@ -1,6 +1,3 @@
-import * as React from "react"
-import { SynthKit, type Material } from "@/lib/synthkit"
-import { Dial } from "@/components/synthkit/dial"
 import { PageHead, H2, P, Code, Install } from "@docs/page"
 import { href } from "@docs/nav"
 
@@ -38,19 +35,16 @@ export function Installation() {
 @import "../styles/synthkit/display.css";`}</Code>
       <P>The part stylesheets can follow the base theme in any order. A part built from another part needs that part's stylesheet too. Segmented needs <code>key.css</code>, and Encoder needs <code>dial.css</code>. Keybed needs <code>key.css</code> and <code>case.css</code>. Blank and Encoder have no stylesheet of their own.</P>
       <Code file="tempo.tsx">{`import * as React from "react"
-import { Dial } from "@/components/synthkit/dial"
 
 export function Tempo() {
   const [bpm, setBpm] = React.useState(120)
   return <Dial label="Tempo" min={60} max={200} value={bpm} onValueChange={setBpm} />
 }`}</Code>
+      <H2 id="shadcn-theme" step={5}>Match shadcn's theme (optional)</H2>
+      <P>To give shadcn's components SynthKit's colours, corners and type, install the theme. It replaces the shadcn theme in your global CSS, so skip this step if your app has a theme of its own. <a href={href("with-shadcn")}>With shadcn</a> shows what it sets.</P>
+      <Install name="shadcn-theme" />
       <H2 id="browsers">Browsers</H2>
-      <P>SynthKit works in current Chrome, Edge, Safari and Firefox. <a href={href("corners", "smoothing")}>Corner smoothing</a> uses the CSS property <code>corner-shape</code>. A browser without it draws plain rounded corners at the same radius. Sound plays through Web Audio from the first press.</P>
-      <H2 id="provider">Defaults for a region</H2>
-      <P><code>&lt;SynthKit&gt;</code> sets defaults for the parts inside it. It sets their <a href={href("glossary", "material")}>material</a>, a named finish and colour, and their <a href={href("glossary", "density")}>density</a>, the size of a cell. It also sets whether they make a sound, and where the <a href={href("glossary", "sun")}>sun</a> is. A prop set on a part still wins.</P>
-      <Code>{`<SynthKit material="night" density="compact" silent={false}>
-  <App />
-</SynthKit>`}</Code>
+      <P>SynthKit works in current Chrome, Edge, Safari and Firefox. <a href={href("tokens", "all")}>Corner smoothing</a> uses the CSS property <code>corner-shape</code>. A browser without it draws plain rounded corners at the same radius. Sound plays through Web Audio from the first press.</P>
       <H2 id="ai">For AI tools</H2>
       <P>Building with an AI tool? Point it at <a href="/llms.txt">synthkit.dev/llms.txt</a>. It lists every page, with what each one covers. <a href="/llms-full.txt">llms-full.txt</a> adds every part's props and every block and kit, so the tool can build without the site.</P>
       <H2 id="next">Next</H2>
