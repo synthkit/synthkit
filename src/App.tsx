@@ -119,7 +119,7 @@ export function App() {
           <div className="ml-auto flex items-center gap-2 text-[13px]">
             {Feedback && page && <React.Suspense fallback={null}><Feedback page={page.id} /></React.Suspense>}
             <ThemeToggle />
-            <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub"
+            <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub"
               className="grid size-[30px] place-items-center rounded-lg border border-[var(--line)] bg-[var(--card)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
               <GitHubMark size={15} />
             </a>

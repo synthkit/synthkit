@@ -15,12 +15,13 @@ const title = (id: string) => ALL.find((p) => p.id === id)?.title ?? id
 /* An entry's url is always a full URL. One we host lives under synthkit.dev/showcase and opens in place; one on the
    maker's own site opens in a new tab, and its link names that site. */
 const away = (url: string) => new URL(url).hostname !== "synthkit.dev"
-const out = (url: string) => (away(url) ? { target: "_blank", rel: "noreferrer" } : {})
+/* an entry's links: away ones open in a new tab, and each open is counted (Umami, vite.config.ts) with the entry's id */
+const out = (e: Entry) => ({ ...(away(e.url) ? { target: "_blank", rel: "noreferrer" } : {}), "data-umami-event": "Showcase play", "data-umami-event-entry": e.id })
 const site = (url: string) => new URL(url).hostname.replace(/^www\./, "")
 
 function Picture({ e, eager }: { e: Entry; eager?: boolean }) {
   return (
-    <a href={e.url} {...out(e.url)} aria-label={`Open ${e.name}`}
+    <a href={e.url} {...out(e)} aria-label={`Open ${e.name}`}
       className="group block overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--card)]">
       <img src={`/images/showcase/${e.id}.jpg`} alt={`${e.name}, ${e.kind.toLowerCase()}, seen from above.`} width={2400} height={1500}
         loading={eager ? "eager" : "lazy"} decoding="async"
@@ -33,7 +34,7 @@ function About({ e, large }: { e: Entry; large?: boolean }) {
   return (
     <div className="min-w-0">
       <h2 className={`m-0 font-semibold tracking-[-.02em] text-[var(--ink)] ${large ? "text-[32px] leading-[1.1]" : "text-[22px] leading-tight"}`}>
-        <a href={e.url} {...out(e.url)} className="text-inherit no-underline hover:underline">{e.name}</a>
+        <a href={e.url} {...out(e)} className="text-inherit no-underline hover:underline">{e.name}</a>
       </h2>
       <p className="mt-1.5 mb-0 text-[15px] text-[var(--ink2)]">{e.kind} by <a href={e.by.url} className="text-[var(--ink2)] underline-offset-2 hover:text-[var(--ink)]">{e.by.name}</a></p>
       <p className={`mt-4 mb-0 text-[var(--body)] ${large ? "text-[17px] leading-relaxed" : "text-[15px] leading-relaxed"}`}>{e.summary}</p>
@@ -47,7 +48,7 @@ function About({ e, large }: { e: Entry; large?: boolean }) {
           ))}
         </dd>
       </dl>
-      <a href={e.url} {...out(e.url)}
+      <a href={e.url} {...out(e)}
         className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2 text-[14px] font-medium text-[var(--bg)] no-underline hover:opacity-90">
         {away(e.url) ? <>Play on {site(e.url)} <span aria-hidden>↗</span></> : <>Play {e.name} <span aria-hidden>→</span></>}
       </a>

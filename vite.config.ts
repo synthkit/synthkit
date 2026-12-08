@@ -184,10 +184,21 @@ function llms() {
     },
   }
 }
+/* Page views, by Umami (cloud.umami.is): cookieless, so no consent banner. On only when SK_UMAMI_ID (the website's id
+   in Umami) is set, which it is on synthkit.dev's Netlify project, and never in a preview build. data-domains keeps
+   it to synthkit.dev, so a local build or a deploy preview with the id counts nothing. Clicks worth knowing carry a
+   data-umami-event attribute (the GitHub button, a Showcase entry's links). */
+const UMAMI = PREVIEW ? "" : (process.env.SK_UMAMI_ID ?? "")
+function umami() {
+  return {
+    name: "umami",
+    transformIndexHtml: () => UMAMI ? [{ tag: "script", attrs: { defer: true, src: "https://cloud.umami.is/script.js", "data-website-id": UMAMI, "data-domains": "synthkit.dev" }, injectTo: "head" as const }] : [],
+  }
+}
 export default defineConfig({
   base: "/",
   define: { __SK_FEEDBACK__: JSON.stringify(FEEDBACK) },
-  plugins: [exampleCode(), react(), tailwindcss(), docsIndex(), propsTables(), preview(), routes(), llms()],
+  plugins: [exampleCode(), react(), tailwindcss(), docsIndex(), propsTables(), preview(), umami(), routes(), llms()],
   resolve: { alias: [
     { find: /^@\/lib\/(.*)$/, replacement: path.resolve(__dirname, "registry/synthkit/lib/$1") },
     /* kits and blocks install to components/synthkit/kits/ and /blocks/, beside the parts */
