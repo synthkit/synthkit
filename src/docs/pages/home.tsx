@@ -2,7 +2,7 @@
    and relight, how to build with an agent, every part by name in a band, and the footer. Every part on it is live. */
 import * as React from "react"
 import { Maximize2 } from "lucide-react"
-import { Modal, barBtn } from "@docs/modal"
+import { Modal } from "@docs/modal"
 import { SynthKit, COLORS, FINISHES, audioContext, shadeOf, type Color, type Finish, type Material } from "@/lib/synthkit"
 import { Glyph } from "@/lib/glyphs"
 import { Case } from "@/components/synthkit/case"
@@ -152,54 +152,14 @@ const SETTINGS: Record<Setting, { name: string; text: string; doc: string; to: s
   finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. One prop, and the surface of every part changes.", doc: "Materials and colour", to: "/docs/guides/materials" },
   light: { name: "Light", text: "One sun lights the instrument. Move it round the pad, and every highlight and shadow follows.", doc: "Sunlight", to: "/docs/guides/sun" },
 }
-const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-function useTheme(): Theme {
-  const [t, setT] = React.useState<Theme>(() => (document.documentElement.dataset.theme as Theme) ?? "dark")
-  React.useEffect(() => { const o = new MutationObserver(() => setT(document.documentElement.dataset.theme as Theme)); o.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); return () => o.disconnect() }, [])
-  return t
-}
-const FRAG = `precision highp float;uniform vec2 r;uniform float t,k;uniform vec3 a,b,c;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,m=.5;for(int i=0;i<4;i++){v+=m*n(p);p*=2.02;m*=.5;}return v;}
-void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;float s=t*.045;
-vec2 q=vec2(fbm(p*1.2+s),fbm(p*1.2-s+4.2));float f=fbm(p*1.5+q*1.9+vec2(s*.7,-s*.4));
-vec3 col=mix(a,b,smoothstep(.28,.82,f));
-float glow=smoothstep(1.05,0.,length(p*vec2(.85,1.05)))*(.5+.5*fbm(p*2.1-q*1.4+s));
-col=mix(col,c,glow*k);col+=(h(gl_FragCoord.xy+fract(t))-.5)/170.;gl_FragColor=vec4(col,1.);}`
-function StageShader({ tint }: { tint: string }) {
-  const ref = React.useRef<HTMLCanvasElement>(null)
-  const theme = useTheme()
-  const look = React.useRef({ a: [0, 0, 0], b: [0, 0, 0], c: [0, 0, 0], k: 0 })
-  look.current = theme === "dark" ? { a: rgb("#050506"), b: rgb("#1a1a1d"), c: rgb(tint), k: 0.34 } : { a: rgb("#f4f3ef"), b: rgb("#ffffff"), c: rgb(tint), k: 0.3 }
-  React.useEffect(() => {
-    const cv = ref.current!, gl = cv.getContext("webgl", { antialias: false, alpha: false })
-    if (!gl) return
-    const sh = (type: number, src: string) => { const o = gl.createShader(type)!; gl.shaderSource(o, src); gl.compileShader(o); return o }
-    const prog = gl.createProgram()!
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}")); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); gl.useProgram(prog)
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-    const u = (name: string) => gl.getUniformLocation(prog, name)
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-    let raf = 0, seen = true
-    const draw = (now: number) => {
-      raf = 0
-      const w = Math.max(2, Math.round(cv.clientWidth / 2)), hh = Math.max(2, Math.round(cv.clientHeight / 2))
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh) }
-      const l = look.current
-      gl.uniform2f(u("r"), w, hh); gl.uniform1f(u("t"), still ? 12 : now / 1000); gl.uniform1f(u("k"), l.k)
-      gl.uniform3fv(u("a"), l.a); gl.uniform3fv(u("b"), l.b); gl.uniform3fv(u("c"), l.c)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-      if (seen && !still) raf = requestAnimationFrame(draw)
-    }
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(draw) })
-    io.observe(cv); const ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(draw) }); ro.observe(cv)
-    const redraw = () => { if (!raf) raf = requestAnimationFrame(draw) }; cv.addEventListener("redraw", redraw)
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); cv.removeEventListener("redraw", redraw) }
-  }, [])
-  React.useEffect(() => { ref.current?.dispatchEvent(new Event("redraw")) }, [theme, tint])
-  return <canvas ref={ref} className="dm-shader" aria-hidden />
+/* The stage's ground: a pool of light on the side the sun is on, with shade opposite, drawn as two gradients over the
+   site's own stage tone. A coloured case throws its own colour, lifted so its brightest channel is nearly full; a
+   neutral one throws warm white. It moves only when the sun or the colour does. Site chrome, not a part. */
+function StageLight({ tint, neutral, sun }: { tint: string; neutral: boolean; sun: number }) {
+  const c = [1, 3, 5].map((i) => parseInt(tint.slice(i, i + 2), 16)), m = Math.max(...c, 1)
+  const light = neutral ? "#fff4e4" : `rgb(${c.map((v) => Math.round((v / m) * 245)).join(" ")})`
+  const rad = (sun * Math.PI) / 180
+  return <div className="dm-light" data-neutral={neutral || undefined} aria-hidden style={{ ["--light" as string]: light, ["--sx" as string]: Math.sin(rad).toFixed(3), ["--sy" as string]: Math.cos(rad).toFixed(3) }} />
 }
 /* the sun's control: a dotted pad with the sun on a ring. Only its angle counts, as with the sun prop: drag anywhere
    on the pad and the sun goes to that side of the ring. Arrow keys step it 15 degrees. */
@@ -242,14 +202,14 @@ function Demo() {
   const body = (big: boolean) => (
     <>
         <div className="dm-stage">
-          <StageShader tint={COLORS[color].hex} />
+          <StageLight tint={COLORS[color].hex} neutral={COLORS[color].neutral} sun={sun} />
           <Fit pad={40} max={big ? 1.7 : 1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit>
         </div>
         <div className="dm-panel">
           {/* the three settings, and on the far right the docs' own expand; in the modal the close button takes its place */}
           <div className="dm-bar">
             <SettingTabs value={setting} onChange={setSetting} />
-            {!big && <button ref={expand} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Expand" title="Expand" className={`dm-x ${barBtn}`}><Maximize2 size={15} strokeWidth={1.75} aria-hidden /></button>}
+            {!big && <button ref={expand} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Expand" title="Expand" className="dm-x"><Maximize2 size={16} strokeWidth={1.75} aria-hidden /></button>}
           </div>
           <p className="dm-text"><b>{SETTINGS[setting].name}.</b> {SETTINGS[setting].text}</p>
           <a className="dm-doc" href={SETTINGS[setting].to}>{SETTINGS[setting].doc}<Chev /></a>
@@ -471,4 +431,3 @@ export function HomePage() {
   )
 }
 
-type Theme = "light" | "dark"

@@ -334,7 +334,7 @@
 /* ── each container keeps its own rounded layout inside that keyline ── */
 .ch-page .dm{margin:var(--sy-gap) 0 0;grid-template-columns:55fr 45fr;height:720px;border-radius:32px;border:1px solid var(--hp-line);background:none;overflow:clip}
 .ch-page .dm-stage{position:relative;background:none}
-:where(.ch-page) .dm-shader{position:absolute;inset:0;width:100%;height:100%;display:block}
+
 .ch-page .dm-panel{padding:56px;border-left:1px solid var(--hp-line)}
 .ch-page .ag-cards{margin:var(--sy-gap) 0 0;gap:24px;border:0}
 .ch-page .ag-cards p,.ch-page .ag-cards p:first-child,.ch-page .ag-cards p:last-child{padding:28px 28px 34px;border-radius:24px;border:1px solid var(--hp-line);background:none}
@@ -493,3 +493,20 @@
 @media (max-width:760px){.ch-page .dm-panel{padding:22px 22px 28px;min-height:0}.ch-page .dm-bar{margin-bottom:24px}.ch-page .dm-opts{margin-top:24px}}
 /* small labels are never under 12px */
 .ch-page .dm-opts>small,.ch-page .fa-links small,.ch-page .ag-prompt small,.ch-page .ag-copy,.ch-page .fa-note{font-size:12px}
+/* the expand button is a round twin of the switch beside it: the same height and ground, and it fills as the chosen
+   setting does when pointed at */
+.ch-page .dm-x{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--hp-ink2);background:color-mix(in srgb,var(--hp-ink) 8%,transparent);transition:background .2s,color .2s}
+.ch-page .dm-x:hover{background:var(--hp-ink);color:var(--hp-bg)}
+.ch-page .dm-x:focus-visible{outline:2px solid var(--hp-ink);outline-offset:3px}
+/* the stage's light: a pool on the sun's side in the case's colour, and shade opposite. --sx and --sy point at the sun
+   (right and up are positive); --light is the colour thrown. The colour eases when the case changes. */
+@property --light{syntax:"<color>";inherits:true;initial-value:#fff4e4}
+.ch-page .dm-light{position:absolute;inset:0;transition:--light .45s;
+  --a:#111113;--b:#29292c;--k:52%;--pool:var(--light);--shade:rgb(0 0 0/.3);
+  background:
+    radial-gradient(92% 104% at calc(50% + var(--sx) * 40%) calc(50% - var(--sy) * 46%),color-mix(in srgb,var(--pool) var(--k),transparent),color-mix(in srgb,var(--pool) calc(var(--k) * .58),transparent) 30%,color-mix(in srgb,var(--pool) calc(var(--k) * .2),transparent) 62%,transparent),
+    radial-gradient(100% 112% at calc(50% - var(--sx) * 52%) calc(50% + var(--sy) * 62%),var(--shade),transparent 78%),
+    color-mix(in srgb,var(--a),var(--b))}
+.ch-page .dm-light[data-neutral]{--k:30%}
+:root[data-theme=light] .ch-page .dm-light{--a:#d2cec7;--b:#e6e3dd;--k:80%;--pool:color-mix(in srgb,var(--light) 45%,#fff);--shade:rgb(70 60 48/.14)}
+:root[data-theme=light] .ch-page .dm-light[data-neutral]{--k:85%;--pool:#fffdf8}
