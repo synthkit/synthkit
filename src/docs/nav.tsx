@@ -1,64 +1,64 @@
 import * as React from "react"
-import { Introduction } from "@docs/pages/introduction"
-import { AudioBasics } from "@docs/pages/audio-basics"
-import { Engines } from "@docs/pages/engines"
-import { Midi } from "@docs/pages/midi"
-import { PluginsAndHardware } from "@docs/pages/plugins-and-hardware"
-import { Installation } from "@docs/pages/installation"
-import { QuickStart } from "@docs/pages/quick-start"
-import { Materials } from "@docs/pages/materials"
-import { Building } from "@docs/pages/building"
-import { Sunlight } from "@docs/pages/sun"
-import { Behaviour } from "@docs/pages/behaviour"
-import { State } from "@docs/pages/state"
-import { KeyPage } from "@docs/pages/key"
-import { TogglePage } from "@docs/pages/toggle"
-import { SegmentedPage } from "@docs/pages/segmented"
-import { KeybedPage } from "@docs/pages/keybed"
-import { ButtonPage } from "@docs/pages/button"
-import { DialPage } from "@docs/pages/dial"
-import { EncoderPage } from "@docs/pages/encoder"
-import { RecordPlayerPage } from "@docs/pages/record-player"
-import { DiscPlayerPage } from "@docs/pages/disc-player"
-import { SelectorPage } from "@docs/pages/selector"
-import { RollerPage } from "@docs/pages/roller"
-import { WheelPage } from "@docs/pages/wheel"
-import { RibbonPage } from "@docs/pages/ribbon"
-import { StickPage } from "@docs/pages/stick"
-import { FaderPage } from "@docs/pages/fader"
-import { SlideSwitchPage } from "@docs/pages/slide-switch"
-import { SwitchPage } from "@docs/pages/switch"
-import { DisplayPage } from "@docs/pages/display"
-import { MeterPage } from "@docs/pages/meter"
-import { LampPage } from "@docs/pages/lamp"
-import { PadPage } from "@docs/pages/pad"
-import { JackPage } from "@docs/pages/jack"
-import { SlideRulePage } from "@docs/pages/slide-rule"
-import { GaugePage } from "@docs/pages/gauge"
-import { StagePage } from "@docs/pages/stage"
-import { CasePage } from "@docs/pages/case"
-import { BlankPage } from "@docs/pages/blank"
-import { GrillePage } from "@docs/pages/grille"
-import { ScrewPage } from "@docs/pages/screw"
-import { PrintPage } from "@docs/pages/print"
-import { SynthPage } from "@docs/pages/synth"
-import { KeyboardPage } from "@docs/pages/keyboard"
-import { RecorderPage } from "@docs/pages/recorder"
-import { GrooveboxPage } from "@docs/pages/groovebox"
-import { RubberSynthPage } from "@docs/pages/rubber-synth"
-import { Tokens } from "@docs/pages/tokens"
-import { Glossary } from "@docs/pages/glossary"
-import { WithShadcn } from "@docs/pages/with-shadcn"
+const Introduction = () => import("@docs/pages/introduction").then((m) => m.Introduction as React.ComponentType)
+const AudioBasics = () => import("@docs/pages/audio-basics").then((m) => m.AudioBasics as React.ComponentType)
+const Engines = () => import("@docs/pages/engines").then((m) => m.Engines as React.ComponentType)
+const Midi = () => import("@docs/pages/midi").then((m) => m.Midi as React.ComponentType)
+const PluginsAndHardware = () => import("@docs/pages/plugins-and-hardware").then((m) => m.PluginsAndHardware as React.ComponentType)
+const Installation = () => import("@docs/pages/installation").then((m) => m.Installation as React.ComponentType)
+const QuickStart = () => import("@docs/pages/quick-start").then((m) => m.QuickStart as React.ComponentType)
+const Materials = () => import("@docs/pages/materials").then((m) => m.Materials as React.ComponentType)
+const Building = () => import("@docs/pages/building").then((m) => m.Building as React.ComponentType)
+const Sunlight = () => import("@docs/pages/sun").then((m) => m.Sunlight as React.ComponentType)
+const Behaviour = () => import("@docs/pages/behaviour").then((m) => m.Behaviour as React.ComponentType)
+const State = () => import("@docs/pages/state").then((m) => m.State as React.ComponentType)
+const KeyPage = () => import("@docs/pages/key").then((m) => m.KeyPage as React.ComponentType)
+const TogglePage = () => import("@docs/pages/toggle").then((m) => m.TogglePage as React.ComponentType)
+const SegmentedPage = () => import("@docs/pages/segmented").then((m) => m.SegmentedPage as React.ComponentType)
+const KeybedPage = () => import("@docs/pages/keybed").then((m) => m.KeybedPage as React.ComponentType)
+const ButtonPage = () => import("@docs/pages/button").then((m) => m.ButtonPage as React.ComponentType)
+const DialPage = () => import("@docs/pages/dial").then((m) => m.DialPage as React.ComponentType)
+const EncoderPage = () => import("@docs/pages/encoder").then((m) => m.EncoderPage as React.ComponentType)
+const RecordPlayerPage = () => import("@docs/pages/record-player").then((m) => m.RecordPlayerPage as React.ComponentType)
+const DiscPlayerPage = () => import("@docs/pages/disc-player").then((m) => m.DiscPlayerPage as React.ComponentType)
+const SelectorPage = () => import("@docs/pages/selector").then((m) => m.SelectorPage as React.ComponentType)
+const RollerPage = () => import("@docs/pages/roller").then((m) => m.RollerPage as React.ComponentType)
+const WheelPage = () => import("@docs/pages/wheel").then((m) => m.WheelPage as React.ComponentType)
+const RibbonPage = () => import("@docs/pages/ribbon").then((m) => m.RibbonPage as React.ComponentType)
+const StickPage = () => import("@docs/pages/stick").then((m) => m.StickPage as React.ComponentType)
+const FaderPage = () => import("@docs/pages/fader").then((m) => m.FaderPage as React.ComponentType)
+const SlideSwitchPage = () => import("@docs/pages/slide-switch").then((m) => m.SlideSwitchPage as React.ComponentType)
+const SwitchPage = () => import("@docs/pages/switch").then((m) => m.SwitchPage as React.ComponentType)
+const DisplayPage = () => import("@docs/pages/display").then((m) => m.DisplayPage as React.ComponentType)
+const MeterPage = () => import("@docs/pages/meter").then((m) => m.MeterPage as React.ComponentType)
+const LampPage = () => import("@docs/pages/lamp").then((m) => m.LampPage as React.ComponentType)
+const PadPage = () => import("@docs/pages/pad").then((m) => m.PadPage as React.ComponentType)
+const JackPage = () => import("@docs/pages/jack").then((m) => m.JackPage as React.ComponentType)
+const SlideRulePage = () => import("@docs/pages/slide-rule").then((m) => m.SlideRulePage as React.ComponentType)
+const GaugePage = () => import("@docs/pages/gauge").then((m) => m.GaugePage as React.ComponentType)
+const StagePage = () => import("@docs/pages/stage").then((m) => m.StagePage as React.ComponentType)
+const CasePage = () => import("@docs/pages/case").then((m) => m.CasePage as React.ComponentType)
+const BlankPage = () => import("@docs/pages/blank").then((m) => m.BlankPage as React.ComponentType)
+const GrillePage = () => import("@docs/pages/grille").then((m) => m.GrillePage as React.ComponentType)
+const ScrewPage = () => import("@docs/pages/screw").then((m) => m.ScrewPage as React.ComponentType)
+const PrintPage = () => import("@docs/pages/print").then((m) => m.PrintPage as React.ComponentType)
+const SynthPage = () => import("@docs/pages/synth").then((m) => m.SynthPage as React.ComponentType)
+const KeyboardPage = () => import("@docs/pages/keyboard").then((m) => m.KeyboardPage as React.ComponentType)
+const RecorderPage = () => import("@docs/pages/recorder").then((m) => m.RecorderPage as React.ComponentType)
+const GrooveboxPage = () => import("@docs/pages/groovebox").then((m) => m.GrooveboxPage as React.ComponentType)
+const RubberSynthPage = () => import("@docs/pages/rubber-synth").then((m) => m.RubberSynthPage as React.ComponentType)
+const Tokens = () => import("@docs/pages/tokens").then((m) => m.Tokens as React.ComponentType)
+const Glossary = () => import("@docs/pages/glossary").then((m) => m.Glossary as React.ComponentType)
+const WithShadcn = () => import("@docs/pages/with-shadcn").then((m) => m.WithShadcn as React.ComponentType)
 import SHOWCASE from "@docs/showcase.json"
-import { SharedProps } from "@docs/pages/shared-props"
-import { Palette } from "@docs/pages/palette"
-import { Glyphs } from "@docs/pages/glyphs"
-import { KeypadPage } from "@docs/pages/keypad"
-import { PadBankPage } from "@docs/pages/pad-bank"
-import { StepGridPage } from "@docs/pages/step-grid"
-import { ComponentsOverview } from "@docs/pages/components"
-import { EditorPage } from "@docs/pages/editor"
-import { ShowcasePage } from "@docs/pages/showcase"
+const SharedProps = () => import("@docs/pages/shared-props").then((m) => m.SharedProps as React.ComponentType)
+const Palette = () => import("@docs/pages/palette").then((m) => m.Palette as React.ComponentType)
+const Glyphs = () => import("@docs/pages/glyphs").then((m) => m.Glyphs as React.ComponentType)
+const KeypadPage = () => import("@docs/pages/keypad").then((m) => m.KeypadPage as React.ComponentType)
+const PadBankPage = () => import("@docs/pages/pad-bank").then((m) => m.PadBankPage as React.ComponentType)
+const StepGridPage = () => import("@docs/pages/step-grid").then((m) => m.StepGridPage as React.ComponentType)
+const ComponentsOverview = () => import("@docs/pages/components").then((m) => m.ComponentsOverview as React.ComponentType)
+const EditorPage = () => import("@docs/pages/editor").then((m) => m.EditorPage as React.ComponentType)
+const ShowcasePage = () => import("@docs/pages/showcase").then((m) => m.ShowcasePage as React.ComponentType)
 import { SETS, setOf } from "@docs/sets"
 
 /* The one sidebar, in this order: getting started, guides named for what
@@ -67,7 +67,9 @@ import { SETS, setOf } from "@docs/sets"
 export type Page = {
   id: string
   title: string
-  render: () => React.ReactNode
+  /** Loads the page's component. Each page is its own file of code, fetched when it is first opened, so no page
+      pays for the others. */
+  load: () => Promise<React.ComponentType>
   /** The name in the sidebar, Previous and Next, and search, where it differs from the page's own title. */
   label?: string
   /** Joined the released list since the last release: a New marker shows beside it in the sidebar and on the
@@ -80,79 +82,79 @@ export type Page = {
 /** The name a page goes by in the sidebar. */
 export const labelOf = (p: Page) => p.label ?? p.title
 const parts: Page[] = [
-  { id: "blank", title: "Blank", render: BlankPage },
-  { id: "button", title: "Button", render: ButtonPage },
-  { id: "case", title: "Case", render: CasePage },
-  { id: "dial", title: "Dial", render: DialPage },
-  { id: "disc-player", title: "DiscPlayer", render: DiscPlayerPage },
-  { id: "display", title: "Display", render: DisplayPage },
-  { id: "encoder", title: "Encoder", render: EncoderPage },
-  { id: "fader", title: "Fader", render: FaderPage },
-  { id: "gauge", title: "Gauge", render: GaugePage, isNew: true },
-  { id: "grille", title: "Grille", render: GrillePage },
-  { id: "jack", title: "Jack", render: JackPage },
-  { id: "key", title: "Key", render: KeyPage },
-  { id: "keybed", title: "Keybed", render: KeybedPage },
-  { id: "lamp", title: "Lamp", render: LampPage },
-  { id: "meter", title: "Meter", render: MeterPage },
-  { id: "pad", title: "Pad", render: PadPage },
-  { id: "print", title: "Print", render: PrintPage },
-  { id: "record-player", title: "RecordPlayer", render: RecordPlayerPage },
-  { id: "ribbon", title: "Ribbon", render: RibbonPage },
-  { id: "roller", title: "Roller", render: RollerPage },
-  { id: "screw", title: "Screw", render: ScrewPage },
-  { id: "segmented", title: "Segmented", render: SegmentedPage },
-  { id: "selector", title: "Selector", render: SelectorPage },
-  { id: "slide-rule", title: "SlideRule", render: SlideRulePage },
-  { id: "slide-switch", title: "SlideSwitch", render: SlideSwitchPage },
-  { id: "stage", title: "Stage", render: StagePage },
-  { id: "stick", title: "Stick", render: StickPage },
-  { id: "switch", title: "Switch", render: SwitchPage },
-  { id: "toggle", title: "Toggle", render: TogglePage },
-  { id: "wheel", title: "Wheel", render: WheelPage },
+  { id: "blank", title: "Blank", load: BlankPage },
+  { id: "button", title: "Button", load: ButtonPage },
+  { id: "case", title: "Case", load: CasePage },
+  { id: "dial", title: "Dial", load: DialPage },
+  { id: "disc-player", title: "DiscPlayer", load: DiscPlayerPage },
+  { id: "display", title: "Display", load: DisplayPage },
+  { id: "encoder", title: "Encoder", load: EncoderPage },
+  { id: "fader", title: "Fader", load: FaderPage },
+  { id: "gauge", title: "Gauge", load: GaugePage, isNew: true },
+  { id: "grille", title: "Grille", load: GrillePage },
+  { id: "jack", title: "Jack", load: JackPage },
+  { id: "key", title: "Key", load: KeyPage },
+  { id: "keybed", title: "Keybed", load: KeybedPage },
+  { id: "lamp", title: "Lamp", load: LampPage },
+  { id: "meter", title: "Meter", load: MeterPage },
+  { id: "pad", title: "Pad", load: PadPage },
+  { id: "print", title: "Print", load: PrintPage },
+  { id: "record-player", title: "RecordPlayer", load: RecordPlayerPage },
+  { id: "ribbon", title: "Ribbon", load: RibbonPage },
+  { id: "roller", title: "Roller", load: RollerPage },
+  { id: "screw", title: "Screw", load: ScrewPage },
+  { id: "segmented", title: "Segmented", load: SegmentedPage },
+  { id: "selector", title: "Selector", load: SelectorPage },
+  { id: "slide-rule", title: "SlideRule", load: SlideRulePage },
+  { id: "slide-switch", title: "SlideSwitch", load: SlideSwitchPage },
+  { id: "stage", title: "Stage", load: StagePage },
+  { id: "stick", title: "Stick", load: StickPage },
+  { id: "switch", title: "Switch", load: SwitchPage },
+  { id: "toggle", title: "Toggle", load: TogglePage },
+  { id: "wheel", title: "Wheel", load: WheelPage },
 ]
 /** The Components overview, first in its group above the parts. */
-const overview: Page = { id: "components", title: "Components", label: "Overview", render: ComponentsOverview }
+const overview: Page = { id: "components", title: "Components", label: "Overview", load: ComponentsOverview }
 export type Group = { group: string; pages: Page[]; sets?: [string, Page[]][]; first?: Page }
 export const NAV: Group[] = [
   { group: "Get started", pages: [
-    { id: "introduction", title: "Introduction", render: Introduction },
-    { id: "installation", title: "Installation", render: Installation },
-    { id: "quick-start", title: "Quick start", render: QuickStart },
+    { id: "introduction", title: "Introduction", load: Introduction },
+    { id: "installation", title: "Installation", load: Installation },
+    { id: "quick-start", title: "Quick start", load: QuickStart },
   ] },
   { group: "Guides", pages: [
-    { id: "building", title: "Building an instrument", render: Building },
-    { id: "materials", title: "Materials and colour", render: Materials },
-    { id: "sun", title: "Sunlight", render: Sunlight },
-    { id: "state", title: "State and tone", render: State },
-    { id: "behaviour", title: "Behaviour and accessibility", render: Behaviour },
-    { id: "with-shadcn", title: "With shadcn", render: WithShadcn, isNew: true },
+    { id: "building", title: "Building an instrument", load: Building },
+    { id: "materials", title: "Materials and colour", load: Materials },
+    { id: "sun", title: "Sunlight", load: Sunlight },
+    { id: "state", title: "State and tone", load: State },
+    { id: "behaviour", title: "Behaviour and accessibility", load: Behaviour },
+    { id: "with-shadcn", title: "With shadcn", load: WithShadcn, isNew: true },
   ] },
   { group: "Reference", pages: [
-    { id: "tokens", title: "Tokens", render: Tokens },
-    { id: "shared-props", title: "Shared props", render: SharedProps },
-    { id: "palette", title: "Palette", render: Palette },
-    { id: "glyphs", title: "Glyphs", render: Glyphs },
-    { id: "glossary", title: "Glossary", render: Glossary },
+    { id: "tokens", title: "Tokens", load: Tokens },
+    { id: "shared-props", title: "Shared props", load: SharedProps },
+    { id: "palette", title: "Palette", load: Palette },
+    { id: "glyphs", title: "Glyphs", load: Glyphs },
+    { id: "glossary", title: "Glossary", load: Glossary },
   ] },
   { group: "Components", first: overview, pages: parts, sets: SETS.map((set) => [set, parts.filter((p) => setOf(p.id) === set)]) },
   { group: "Blocks", pages: [
-    { id: "keyboard", title: "Keyboard", render: KeyboardPage },
-    { id: "keypad", title: "Keypad", render: KeypadPage },
-    { id: "pad-bank", title: "Pad bank", render: PadBankPage },
-    { id: "step-grid", title: "Step grid", render: StepGridPage, isNew: true },
+    { id: "keyboard", title: "Keyboard", load: KeyboardPage },
+    { id: "keypad", title: "Keypad", load: KeypadPage },
+    { id: "pad-bank", title: "Pad bank", load: PadBankPage },
+    { id: "step-grid", title: "Step grid", load: StepGridPage, isNew: true },
   ] },
   { group: "Kits", pages: [
-    { id: "in-4", title: "IN-4 Synth", render: SynthPage },
-    { id: "in-1", title: "IN-1 Recorder", render: RecorderPage },
-    { id: "in-2", title: "IN-2 Groovebox", render: GrooveboxPage, isNew: true },
-    { id: "in-5", title: "IN-5 Rubber synth", render: RubberSynthPage, isNew: true },
+    { id: "in-4", title: "IN-4 Synth", load: SynthPage },
+    { id: "in-1", title: "IN-1 Recorder", load: RecorderPage },
+    { id: "in-2", title: "IN-2 Groovebox", load: GrooveboxPage, isNew: true },
+    { id: "in-5", title: "IN-5 Rubber synth", load: RubberSynthPage, isNew: true },
   ] },
   { group: "Audio", pages: [
-    { id: "basics", title: "Audio basics", label: "Basics", render: AudioBasics },
-    { id: "engines", title: "Engines", render: Engines },
-    { id: "midi", title: "MIDI", render: Midi },
-    { id: "plugins-and-hardware", title: "Plugins and hardware", render: PluginsAndHardware },
+    { id: "basics", title: "Audio basics", label: "Basics", load: AudioBasics },
+    { id: "engines", title: "Engines", load: Engines },
+    { id: "midi", title: "MIDI", load: Midi },
+    { id: "plugins-and-hardware", title: "Plugins and hardware", load: PluginsAndHardware },
   ] },
 ]
 /** What a group lists, in order: its first page, then its pages. The parts are A to Z, as the sidebar lists them; their
@@ -162,8 +164,8 @@ export const listed = (g: Group) => [...(g.first ? [g.first] : []), ...g.pages]
 export const PAGES = NAV.flatMap(listed)
 /** Pages outside the sidebar: the Editor and Showcase, full width. */
 export const FULL: Page[] = [
-  { id: "editor", title: "Editor", render: EditorPage },
-  { id: "showcase", title: "Showcase", render: ShowcasePage, image: { src: `/images/showcase/${SHOWCASE.entries[0].id}-share.jpg`, alt: `${SHOWCASE.entries[0].name}, ${SHOWCASE.entries[0].kind.toLowerCase()} built with SynthKit, seen from above.` } },
+  { id: "editor", title: "Editor", load: EditorPage },
+  { id: "showcase", title: "Showcase", load: ShowcasePage, image: { src: `/images/showcase/${SHOWCASE.entries[0].id}-share.jpg`, alt: `${SHOWCASE.entries[0].name}, ${SHOWCASE.entries[0].kind.toLowerCase()} built with SynthKit, seen from above.` } },
 ]
 /** Every page with an address. */
 export const ALL = [...PAGES, ...FULL]

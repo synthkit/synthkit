@@ -2,7 +2,7 @@
    and relight, how to build with an agent, every part by name in a band, and the footer. Every part on it is live. */
 import * as React from "react"
 import { Maximize2 } from "lucide-react"
-import { Modal, barBtn } from "@docs/page"
+import { Modal, barBtn } from "@docs/modal"
 import { SynthKit, COLORS, FINISHES, audioContext, shadeOf, type Color, type Finish, type Material } from "@/lib/synthkit"
 import { Glyph } from "@/lib/glyphs"
 import { Case } from "@/components/synthkit/case"
@@ -246,6 +246,11 @@ function Demo() {
           <Fit pad={40} max={big ? 1.7 : 1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit>
         </div>
         <div className="dm-panel">
+          {/* the three settings, and on the far right the docs' own expand; in the modal the close button takes its place */}
+          <div className="dm-bar">
+            <SettingTabs value={setting} onChange={setSetting} />
+            {!big && <button ref={expand} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Expand" title="Expand" className={`dm-x ${barBtn}`}><Maximize2 size={15} strokeWidth={1.75} aria-hidden /></button>}
+          </div>
           <p className="dm-text"><b>{SETTINGS[setting].name}.</b> {SETTINGS[setting].text}</p>
           <a className="dm-doc" href={SETTINGS[setting].to}>{SETTINGS[setting].doc}<Chev /></a>
           <div className="dm-opts">
@@ -264,20 +269,18 @@ function Demo() {
               <code className="dm-code">{SUN_NAMES[aimed] ? `<SynthKit sun="${SUN_NAMES[aimed]}">` : `<SynthKit sun={${aimed}}>`}</code>
             </>}
           </div>
-          <SettingTabs value={setting} onChange={setSetting} />
         </div>
     </>
   )
   return (
     <section className="dm-sec" id="demo">
       <div className="dt-head"><h2><b>Colour, finish and light.</b> Three settings change every part at once. Pick one and try it.</h2></div>
-      {/* the container, and the docs' own expand: the same stage and settings, opened in the modal the docs' demos use */}
+      {/* the container. Expanded, the same stage and settings open in the modal the docs' demos use */}
       <div className="dm" ref={frame} data-away={open || undefined}>
         {!open && body(false)}
-        <button ref={expand} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Expand" title="Expand" className={`dm-x ${barBtn}`}><Maximize2 size={15} strokeWidth={1.75} aria-hidden /></button>
       </div>
       {open && (
-        <Modal name="Colour, finish and light" from={frame} onClosed={() => { setOpen(false); expand.current?.focus() }} head={<span className="flex items-center px-2 text-[13.5px] font-medium text-[var(--ink2)]">Colour, finish and light</span>} actions={null}>
+        <Modal name="Colour, finish and light" from={frame} onClosed={() => { setOpen(false); requestAnimationFrame(() => expand.current?.focus()) }} head={<span className="flex items-center px-2 text-[13.5px] font-medium text-[var(--ink2)]">Colour, finish and light</span>} actions={null}>
           <div className="ch-page dm-full" data-page="home"><div className="dm">{body(true)}</div></div>
         </Modal>
       )}

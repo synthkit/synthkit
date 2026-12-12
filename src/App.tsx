@@ -2,7 +2,6 @@ import * as React from "react"
 import { SynthKit } from "@/lib/synthkit"
 import { Moon, Sun } from "lucide-react"
 import { ALL, PAGES, FULL, HOME, MOVED, PATHS, href, labelOf, pageAt, navigate } from "./docs/nav"
-import { HomePage } from "./docs/pages/home"
 import { Search } from "./docs/search"
 import { Sections, Sidebar, Footer, NotFound, GitHubMark } from "./docs/shell"
 
@@ -19,35 +18,60 @@ function upgrade() {
   const id = MOVED[raw] ?? raw
   history.replaceState(null, "", `${PATHS[id] ?? "/"}${location.search}${section ? `#${section}` : ""}`)
 }
+/* Each page is its own file of code, fetched the first time it is opened and kept. A link is followed once its page
+   has loaded, so the page before stays up until the next is ready, and nothing flashes empty in between. Pointing at a
+   link starts the fetch early. */
+const VIEWS = new Map<string, React.ComponentType>()
+const loaderOf = (id: string) => (id === HOME ? () => import("./docs/pages/home").then((m) => m.HomePage as React.ComponentType) : ALL.find((p) => p.id === id)?.load)
+function ensure(id: string | undefined): Promise<void> {
+  const load = id && !VIEWS.has(id) ? loaderOf(id) : undefined
+  return load ? load().then((C) => { VIEWS.set(id!, C) }) : Promise.resolve()
+}
 function useRoute() {
   const read = () => {
     upgrade()
     const id = pageAt(location.pathname)
     if (id && PATHS[id] !== location.pathname && location.pathname !== "/") history.replaceState(null, "", PATHS[id] + location.search + location.hash)
-    return { id, section: decodeURIComponent(location.hash.slice(1)) || undefined, at: Date.now() }
+    return { id, section: decodeURIComponent(location.hash.slice(1)) || undefined, at: Date.now(), ready: !id || VIEWS.has(id) || !loaderOf(id) }
   }
   const [route, setRoute] = React.useState(read)
   React.useEffect(() => {
-    const on = () => setRoute(read())
-    const click = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    let turn = 0
+    /* show the page at the address now, once its code is here. A newer move wins over one still loading. If the code
+       can't be fetched (a new release replaced it), load the address afresh. */
+    const go = (first: boolean) => {
+      const mine = ++turn, r = read()
+      ensure(r.id).then(() => { if (mine === turn) setRoute({ ...r, at: Date.now(), ready: true }) }, () => { if (!first) location.reload(); else if (mine === turn) setRoute({ ...r, ready: true }) })
+    }
+    const on = () => go(false)
+    const linkOf = (e: Event) => {
       const a = (e.target as Element).closest?.("a")
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return
       const url = new URL(a.href, location.href)
-      if (url.origin !== location.origin || !pageAt(url.pathname)) return
+      return url.origin === location.origin && pageAt(url.pathname) ? url : undefined
+    }
+    const click = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const url = linkOf(e)
+      if (!url) return
       e.preventDefault()
       if (url.href !== location.href) navigate(url.pathname + url.search + url.hash)
     }
+    const warm = (e: Event) => { const url = linkOf(e); if (url) ensure(pageAt(url.pathname)).catch(() => {}) }
+    go(true)
     addEventListener("popstate", on)
     document.addEventListener("click", click)
-    return () => { removeEventListener("popstate", on); document.removeEventListener("click", click) }
+    document.addEventListener("pointerover", warm, { passive: true })
+    document.addEventListener("focusin", warm)
+    return () => { removeEventListener("popstate", on); document.removeEventListener("click", click); document.removeEventListener("pointerover", warm); document.removeEventListener("focusin", warm) }
   }, [])
   React.useEffect(() => {
+    if (!route.ready) return
     if (!route.section) { window.scrollTo({ top: 0 }); return }
     const t = setTimeout(() => document.getElementById(route.section!)?.scrollIntoView({ block: "start" }), 30)
     return () => clearTimeout(t)
   }, [route])
-  return route.id
+  return route
 }
 
 /** Light or dark for the docs site. The parts keep their own materials either way. */
@@ -89,7 +113,7 @@ function Toc({ id }: { id: string }) {
 }
 
 export function App() {
-  const id = useRoute()
+  const { id, ready } = useRoute()
   const page = id ? ALL.find((p) => p.id === id) : undefined
   const full = !page || FULL.includes(page)
   const [menu, setMenu] = React.useState(false)
@@ -99,7 +123,7 @@ export function App() {
      the tab never shows the title of the page before. */
   React.useLayoutEffect(() => { document.title = location.pathname === "/" ? "SynthKit" : `${page ? page.title : "Page not found"} · SynthKit` }, [page])
   const i = page ? PAGES.indexOf(page) : -1, prev = i < 0 ? undefined : PAGES[i - 1], next = i < 0 ? undefined : PAGES[i + 1]
-  const PageView = page?.render as React.ComponentType | undefined
+  const PageView = ready && id ? VIEWS.get(id) : undefined
   const here = page?.id ?? ""
   const home = id === HOME
 
@@ -147,9 +171,12 @@ export function App() {
         </div>
       )}
 
-      {home ? (
+      {!ready ? (
+        /* the first page's code is on its way: the header stands, and the page follows */
+        <main className="flex-1" />
+      ) : home ? (
         /* the home page is full bleed and brings its own footer */
-        <main className="flex-1"><HomePage /></main>
+        <main className="flex-1">{PageView && <PageView />}</main>
       ) : full ? (
         <>
           <main className="flex-1 px-4 sm:px-6">

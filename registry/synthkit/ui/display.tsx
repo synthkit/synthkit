@@ -18,10 +18,15 @@ import * as React from "react"
 import { GLYPHS, type GlyphName } from "@/lib/glyphs"
 import { cn, usePart, type PartProps, type Tone, type Material, DEFAULT_SPANS } from "@/lib/synthkit"
 import { MonoScene, SCENES, SCENE_INFO, type Scene } from "@/components/synthkit/display-scenes"
-import { VectorScene as VectorScenes } from "@/components/synthkit/display-scenes-vector"
-import { SegmentScene } from "@/components/synthkit/display-scenes-segment"
-import { GlassScene } from "@/components/synthkit/display-scenes-glass"
-import { GlassEdge, type GlassTint } from "@/components/synthkit/display-glass-edge"
+import type { GlassTint } from "@/components/synthkit/display-glass-edge"
+
+/* The scenes of the vector, vfd, lcd and glass faces, and the glass face's moving ground, are fetched the first time a
+   screen with that face needs them, so a project pays only for the faces it uses. Until a set arrives the glass is
+   dark, as a screen is before it lights. The paths are relative because the files install side by side. */
+const VectorScenes = React.lazy(() => import("./display-scenes-vector").then((m) => ({ default: m.VectorScene })))
+const SegmentScene = React.lazy(() => import("./display-scenes-segment").then((m) => ({ default: m.SegmentScene })))
+const GlassScene = React.lazy(() => import("./display-scenes-glass").then((m) => ({ default: m.GlassScene })))
+const GlassEdge = React.lazy(() => import("./display-glass-edge").then((m) => ({ default: m.GlassEdge })))
 
 /** One of the twelve views a Display can show in place of a readout. */
 export type DisplayScene = Scene
@@ -45,7 +50,8 @@ export type DisplayProps = PartProps & {
   /** Shows one of our moving scenes in place of a readout. The practical ones are transport, browser, levels,
    *  sequencer, sampler and tuner. The playful ones are solar, scope, radar, terrain, spell and potion. A scene
    *  moves calmly on its own and takes no content. For your own values, use label, value, unit and status. Each face
-   *  draws all twelve in its own way. Default: none. */
+   *  draws all twelve in its own way. The vector, vfd, lcd and glass faces fetch their scenes the first time one is
+   *  shown, and the glass is dark until they arrive. Default: none. */
   scene?: DisplayScene
   /** Prints small type at the top left. */
   label?: React.ReactNode
@@ -121,9 +127,9 @@ export function Display<F extends DisplayFace = "mono">({ scene, label, value, u
   }
   const empty = label == null && value == null && !status?.length && children == null && !fields?.length
   if (scene && empty && face === "mono" && SCENES.includes(scene)) return shell(<MonoScene scene={scene} cols={part.cols} rows={part.rows} />, "Display")
-  if (scene && empty && face === "vector" && SCENES.includes(scene)) return shell(<VectorScenes scene={scene} cols={part.cols} rows={part.rows} />, "Display", { "data-face": "vector" })
-  if (scene && empty && (face === "vfd" || face === "lcd") && SCENES.includes(scene)) return shell(<SegmentScene face={face} scene={scene} cols={part.cols} rows={part.rows} />, "Display", { "data-face": face })
-  if (scene && empty && face === "glass" && SCENES.includes(scene)) return shell(<><GlassEdge tint={t as GlassTint} /><GlassScene scene={scene} cols={part.cols} rows={part.rows} /></>, "Display", { "data-face": "glass", "data-tint": t })
+  if (scene && empty && face === "vector" && SCENES.includes(scene)) return shell(<React.Suspense fallback={null}><VectorScenes scene={scene} cols={part.cols} rows={part.rows} /></React.Suspense>, "Display", { "data-face": "vector" })
+  if (scene && empty && (face === "vfd" || face === "lcd") && SCENES.includes(scene)) return shell(<React.Suspense fallback={null}><SegmentScene face={face} scene={scene} cols={part.cols} rows={part.rows} /></React.Suspense>, "Display", { "data-face": face })
+  if (scene && empty && face === "glass" && SCENES.includes(scene)) return shell(<React.Suspense fallback={null}><GlassEdge tint={t as GlassTint} /><GlassScene scene={scene} cols={part.cols} rows={part.rows} /></React.Suspense>, "Display", { "data-face": "glass", "data-tint": t })
   if (empty && (face === "vfd" || face === "lcd" || face === "glass")) return shell(null, "Display, off", { "data-face": face })
   if (scene && !empty) warnOnce("a Display shows a readout or a scene, not both; with label, value or status it shows the readout.")
   if (face === "glass") {
@@ -131,7 +137,7 @@ export function Display<F extends DisplayFace = "mono">({ scene, label, value, u
     return (
       <div className={cn("sk sk-display", className)} {...part.attrs} data-face="glass" data-tint={t} data-tone={tone} data-flush={flush ? "" : undefined} data-lens={lens ? "" : undefined} style={{ ...part.style, ...style }}>
         <div className="sk-well"><div className="sk-body"><div className="sk-glass" role="group" aria-label={said || "Display"}>
-          <GlassEdge tint={t as GlassTint} />
+          <React.Suspense fallback={null}><GlassEdge tint={t as GlassTint} /></React.Suspense>
           <GlassScreen cols={part.cols} rows={part.rows} label={label} value={value} unit={unit} status={status} />
         </div></div></div>
       </div>

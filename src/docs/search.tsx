@@ -8,10 +8,9 @@ import { NAV, FULL, href, labelOf, listed, navigate } from "@docs/nav"
 type DocsIndex = Record<string, { lede: string; items: [string, string, string][] }>
 type Entry = { page: string; title: string; group: string; label: string; anchor?: string; kind: "page" | "section" | "option" | "prop" | "term"; text: string }
 
-import INDEX from "virtual:docs-index"
 const ORDER: Record<Entry["kind"], number> = { page: 0, term: 1, section: 2, option: 3, prop: 4 }
 
-function buildIndex(): Entry[] {
+function buildIndex(INDEX: unknown): Entry[] {
   const out: Entry[] = []
   const pages = [...NAV.flatMap((g) => listed(g).map((p) => [g.group, p] as const)), ...FULL.map((p) => [p.title, p] as const)]
   for (const [group, p] of pages) {
@@ -35,8 +34,10 @@ function score(e: Entry, q: string) {
 /** The search button, across the top of the sidebar, and its dialog. `shortcut` listens for ⌘K and / (off in a second
     copy, such as the Menu's, so one key opens one dialog). */
 export function Search({ shortcut = true }: { shortcut?: boolean }) {
-  const index = React.useMemo(buildIndex, [])
+  /* the index is fetched the first time search is opened, so pages that are never searched don't carry it */
+  const [index, setIndex] = React.useState<Entry[]>([])
   const [open, setOpen] = React.useState(false)
+  React.useEffect(() => { if (open && !index.length) import("virtual:docs-index").then((m) => setIndex(buildIndex(m.default))) }, [open, index.length])
   const [q, setQ] = React.useState("")
   const [i, setI] = React.useState(0)
   const trigger = React.useRef<HTMLButtonElement>(null)

@@ -22,14 +22,7 @@
 /* the page runs under the fixed header, which is glass over its first screen */
 .ch-page{margin-top:-56px;font:16px/1.4 Archivo,system-ui,sans-serif;background:var(--hp-bg);color:var(--hp-ink)}
 :where(.ch-page) a{color:inherit}
-
-/* the sun pad: site chrome, not a part */
-:where(.ch-page) .pad{position:relative;width:196px;height:196px;border-radius:16px;background:var(--hp-tile);cursor:crosshair;touch-action:none;
-  background-image:radial-gradient(color-mix(in srgb,var(--hp-ink) 16%,transparent) 1.25px,transparent 1.5px);background-size:24.5px 24.5px;background-position:12.25px 12.25px}
-:where(.ch-page) .pad::before{content:"";position:absolute;inset:37px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--hp-ink) 14%,transparent)}
-:where(.ch-page) .pad::after{content:"+";position:absolute;left:50%;top:50%;translate:-50% -54%;font:300 20px/1 Archivo,sans-serif;color:color-mix(in srgb,var(--hp-ink) 50%,transparent)}
-:where(.ch-page) .pad i{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;background:var(--hp-ink);box-shadow:0 0 0 4px rgba(0,0,0,.6);pointer-events:none}
-:where(.ch-page) button:focus-visible,:where(.ch-page) .pad:focus-visible,:where(.ch-page) a:focus-visible{outline:2px solid var(--hp-ink);outline-offset:2px}
+:where(.ch-page) button:focus-visible,:where(.ch-page) a:focus-visible{outline:2px solid var(--hp-ink);outline-offset:2px}
 
 /* the page's gutter: 96px on the 1440 design, the content never wider than 1248 */
 [data-page=home]{--gut:max(40px,calc((100vw - 1248px)/2))}
@@ -171,7 +164,6 @@
 }
 /* samples of the real surface */
 :where(.ch-page) .dt-chip{display:block;line-height:0;zoom:.5;border-radius:26px;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
-
 
 /* ── the demo container: a dark stage, and a panel with text, options and three toggles ── */
 :where(.ch-page) .dm-sec{padding:130px var(--gut) 40px;scroll-margin-top:24px}
@@ -378,9 +370,6 @@
 :where(.ch-page) .dm-sun>div:first-child{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
 :where(.ch-page) .dm-sun b{font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--hp-ink)}
 :where(.ch-page) .dm-sun span{font:500 12px/1 "Azeret Mono",monospace;letter-spacing:.1em;color:var(--hp-ink2)}
-:where(.ch-page) .dm-sun .pad{width:236px;height:236px;background-color:var(--hp-bg);border-radius:16px;background-image:radial-gradient(color-mix(in srgb,var(--hp-ink) 16%,transparent) 1px,transparent 1.4px);background-size:24px 24px;background-position:center}
-:where(.ch-page) .dm-sun .pad::before{inset:57px}
-:where(.ch-page) .dm-sun .pad i{translate:20px 20px;box-shadow:0 0 0 4px color-mix(in srgb,var(--hp-bg) 80%,transparent)}
 .ch-page .dm-opts{margin-top:40px}
 /* the footer stands apart from the section above it: a full-width keyline, then room */
 .ch-page .ag{padding-bottom:var(--sy-sec)}
@@ -388,7 +377,7 @@
 .ch-page .fa-top{padding-top:176px}
 .ch-page .fa-links{margin-top:112px;padding-top:40px}
 .ch-page .fa-name{margin-top:136px}
-@media (max-width:760px){.ch-page .fa-top{padding-top:96px}.ch-page .fa-links{margin-top:64px}.ch-page .fa-name{margin-top:72px}:where(.ch-page) .dm-sun .pad{width:196px;height:196px}:where(.ch-page) .dm-sun .pad::before{inset:37px}:where(.ch-page) .dm-sun .pad i{translate:0 0}}
+@media (max-width:760px){.ch-page .fa-top{padding-top:96px}.ch-page .fa-links{margin-top:64px}.ch-page .fa-name{margin-top:72px}}
 
 /* the colour swatches are samples of the real surface, as on the docs' materials page */
 :where(.ch-page) .dm-swatches button{background:none}
@@ -488,10 +477,19 @@
 @media (prefers-reduced-motion:reduce){:where(.ch-page) .bd{overflow-x:hidden}}
 /* the prompt wraps as prose, in a slightly smaller size */
 .ch-page .ag-prompt pre{font-size:14.5px;line-height:1.75;max-width:78em}
-/* expand: the docs' icon button in the container's top right corner, and the same container filling the docs' modal */
-.ch-page .dm{position:relative}
-.ch-page .dm-x{position:absolute;top:14px;right:14px;z-index:2}
+/* the panel's top row: the three settings on the left, the docs' expand button in line on the far right */
+.ch-page .dm{position:relative;height:640px}
+/* the sun's pad at one size everywhere, so the Light setting fits the shorter container */
+.ch-page .dm-ring{--r:80px;width:196px;height:196px}
+.ch-page .dm-panel{padding:36px 40px 40px}
+.ch-page .dm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.ch-page .dm-toggles{margin-top:0}
+.ch-page .dm-opts{margin-top:32px}
 .ch-page .dm[data-away]{min-height:460px}
+/* expanded: the same container fills the docs' modal */
 .ch-page.dm-full{margin:0;height:100%;overflow:auto}
 .ch-page.dm-full .dm{margin:0;height:100%;border:0;border-radius:0}
-@media (max-width:1160px){.ch-page.dm-full .dm{height:auto;min-height:100%}}
+@media (max-width:1160px){.ch-page .dm{height:auto}.ch-page.dm-full .dm{height:auto;min-height:100%}}
+@media (max-width:760px){.ch-page .dm-panel{padding:22px 22px 28px;min-height:0}.ch-page .dm-bar{margin-bottom:24px}.ch-page .dm-opts{margin-top:24px}}
+/* small labels are never under 12px */
+.ch-page .dm-opts>small,.ch-page .fa-links small,.ch-page .ag-prompt small,.ch-page .ag-copy,.ch-page .fa-note{font-size:12px}
