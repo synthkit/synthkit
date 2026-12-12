@@ -174,7 +174,7 @@ export const MOVED: Record<string, string> = {
 }
 
 /** Where each page lives. A group's pages sit in its folder, by id; a page with a place of its own is named in
-    PLACE. `/` shows the first page, and a folder on its own shows its group's first page. This is the one map from
+    PLACE. `/` is the home page, and a folder on its own shows its group's first page. This is the one map from
     page id to path: links, search and the router all read it. */
 const FOLDER: Record<string, string> = {
   "Get started": "/docs", Guides: "/docs/guides", Components: "/components", Blocks: "/components/blocks", Kits: "/kits", Audio: "/audio", Reference: "/docs/reference",
@@ -216,10 +216,12 @@ export function href(id: string, section?: string) {
   return section ? `${path}#${section}` : path
 }
 
+/** The home page. It has an address, `/`, but it is not a docs page: it is in no list, and App renders it itself. */
+export const HOME = "home"
 /** The page at a path, or undefined for a path that isn't a page. */
 export function pageAt(pathname: string): string | undefined {
   const p = pathname.replace(/\/+$/, "") || "/"
-  if (p === "/") return PAGES[0].id
+  if (p === "/") return HOME
   return Object.keys(PATHS).find((id) => PATHS[id] === p) ?? FOLDER_PAGE[p]
 }
 

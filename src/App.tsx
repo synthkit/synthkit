@@ -1,7 +1,8 @@
 import * as React from "react"
 import { SynthKit } from "@/lib/synthkit"
 import { Moon, Sun } from "lucide-react"
-import { ALL, PAGES, FULL, MOVED, PATHS, href, labelOf, pageAt, navigate } from "./docs/nav"
+import { ALL, PAGES, FULL, HOME, MOVED, PATHS, href, labelOf, pageAt, navigate } from "./docs/nav"
+import { HomePage } from "./docs/pages/home"
 import { Search } from "./docs/search"
 import { Sections, Sidebar, Footer, NotFound, GitHubMark } from "./docs/shell"
 
@@ -100,12 +101,13 @@ export function App() {
   const i = page ? PAGES.indexOf(page) : -1, prev = i < 0 ? undefined : PAGES[i - 1], next = i < 0 ? undefined : PAGES[i + 1]
   const PageView = page?.render as React.ComponentType | undefined
   const here = page?.id ?? ""
+  const home = id === HOME
 
   return (
     /* The header and the sidebar are both fixed to the window, and the page makes room for them with padding. At the
        top and bottom of the scroll, where the browser lets the page bounce, neither moves: only the page under them
        does. */
-    <div className="flex min-h-screen flex-col pt-14">
+    <div className="flex min-h-screen flex-col pt-14" data-page={home ? "home" : undefined}>
       <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg),transparent_40%)] backdrop-blur-[22px] backdrop-saturate-150">
         <div className="h-full pr-4 sm:pr-6 flex items-center">
           {/* The same header on every page. The logo's box is as wide as the sidebar and pinned to the left edge, so
@@ -145,7 +147,10 @@ export function App() {
         </div>
       )}
 
-      {full ? (
+      {home ? (
+        /* the home page is full bleed and brings its own footer */
+        <main className="flex-1"><HomePage /></main>
+      ) : full ? (
         <>
           <main className="flex-1 px-4 sm:px-6">
             {PageView ? <PageView /> : <NotFound path={location.pathname} />}
