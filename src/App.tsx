@@ -142,8 +142,8 @@ export function App() {
               <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub" className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]"><GitHubMark size={16} /></a>
             </div>
           </div>
-          {!full && <div className="mb-6"><Search shortcut={false} /></div>}
-          <Sidebar id={here} follow={false} onNavigate={() => setMenu(false)} />
+          {/* the sidebar's pages are listed only on the pages that have a sidebar */}
+          {!full && <><div className="mb-6"><Search shortcut={false} /></div><Sidebar id={here} follow={false} onNavigate={() => setMenu(false)} /></>}
         </div>
       )}
 

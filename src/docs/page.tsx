@@ -59,7 +59,7 @@ const ICON_BTN = "size-8 rounded-md [&_svg]:!size-[15px] [&_svg]:[stroke-width:1
 const BOX = "rounded-2xl border border-[var(--line)]"
 const BAR = "flex h-11 shrink-0 items-stretch justify-between border-b border-[var(--line)] bg-[var(--card)] px-2"
 const barTab = (on: boolean) => `relative flex items-center gap-1.5 px-2 font-medium transition-colors after:absolute after:inset-x-2 after:-bottom-px after:h-[2px] after:bg-[var(--ink)] after:transition-opacity focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--sk-active)] ${on ? "text-[var(--ink)] after:opacity-100" : "text-[var(--ink2)] hover:text-[var(--ink)] after:opacity-0"}`
-const barBtn = `${ICON_BTN} grid place-items-center text-[var(--ink2)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--sk-active)]`
+export const barBtn = `${ICON_BTN} grid place-items-center text-[var(--ink2)] hover:bg-[color-mix(in_oklab,var(--ink)_6%,transparent)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--sk-active)]`
 
 /** Code longer than this many lines has line numbers. */
 const NUMBERED_PAST = 5
@@ -316,7 +316,7 @@ function Stage({ host, minH, dark, style, fill, bleed, density, sun }: {
 /** The modal: a rounded window inset from the page's edges, over the page dimmed and softly blurred, so you keep your
     place. It grows out of the demo it came from and shrinks back into it. Escape, the close button or a click outside
     closes it; Tab stays inside it; the page under it doesn't scroll. */
-function Modal({ name, from, onClosed, head, actions, children }: {
+export function Modal({ name, from, onClosed, head, actions, children }: {
   name: string; from: React.RefObject<HTMLElement | null>; onClosed: () => void; head: React.ReactNode; actions: React.ReactNode; children: React.ReactNode
 }) {
   const box = React.useRef<HTMLDivElement>(null), dim = React.useRef<HTMLDivElement>(null)

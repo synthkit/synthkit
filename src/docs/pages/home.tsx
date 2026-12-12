@@ -1,6 +1,8 @@
 /* The home page: the claim and the IN-5 to play, a grid of the parts running, one instrument to recolour, refinish
    and relight, how to build with an agent, every part by name in a band, and the footer. Every part on it is live. */
 import * as React from "react"
+import { Maximize2 } from "lucide-react"
+import { Modal, barBtn } from "@docs/page"
 import { SynthKit, COLORS, FINISHES, audioContext, shadeOf, type Color, type Finish, type Material } from "@/lib/synthkit"
 import { Glyph } from "@/lib/glyphs"
 import { Case } from "@/components/synthkit/case"
@@ -234,13 +236,14 @@ function Demo() {
   const [finish, setFinish] = React.useState<Finish>("matte")
   const [sun, aim] = useSprungSun(315)
   const [aimed, setAimed] = React.useState(315)   // where the pad's sun sits; the light follows it on the spring
-  return (
-    <section className="dm-sec" id="demo">
-      <div className="dt-head"><h2><b>Colour, finish and light.</b> Three settings change every part at once. Pick one and try it.</h2></div>
-      <div className="dm">
+  const [open, setOpen] = React.useState(false)
+  const frame = React.useRef<HTMLDivElement>(null), expand = React.useRef<HTMLButtonElement>(null)
+  /* the stage and the settings, drawn in the page or, expanded, in the modal: one state, so a choice carries across */
+  const body = (big: boolean) => (
+    <>
         <div className="dm-stage">
           <StageShader tint={COLORS[color].hex} />
-          <Fit pad={40} max={1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit>
+          <Fit pad={40} max={big ? 1.7 : 1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit>
         </div>
         <div className="dm-panel">
           <p className="dm-text"><b>{SETTINGS[setting].name}.</b> {SETTINGS[setting].text}</p>
@@ -263,7 +266,21 @@ function Demo() {
           </div>
           <SettingTabs value={setting} onChange={setSetting} />
         </div>
+    </>
+  )
+  return (
+    <section className="dm-sec" id="demo">
+      <div className="dt-head"><h2><b>Colour, finish and light.</b> Three settings change every part at once. Pick one and try it.</h2></div>
+      {/* the container, and the docs' own expand: the same stage and settings, opened in the modal the docs' demos use */}
+      <div className="dm" ref={frame} data-away={open || undefined}>
+        {!open && body(false)}
+        <button ref={expand} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Expand" title="Expand" className={`dm-x ${barBtn}`}><Maximize2 size={15} strokeWidth={1.75} aria-hidden /></button>
       </div>
+      {open && (
+        <Modal name="Colour, finish and light" from={frame} onClosed={() => { setOpen(false); expand.current?.focus() }} head={<span className="flex items-center px-2 text-[13.5px] font-medium text-[var(--ink2)]">Colour, finish and light</span>} actions={null}>
+          <div className="ch-page dm-full" data-page="home"><div className="dm">{body(true)}</div></div>
+        </Modal>
+      )}
     </section>
   )
 }

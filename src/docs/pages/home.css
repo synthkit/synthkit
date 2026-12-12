@@ -10,10 +10,10 @@
   color-scheme:dark;
 }
 :root[data-theme=light] [data-page=home]{
-  --hp-bg:#ffffff; --hp-ink:#111111; --hp-ink1:#2b2b29; --hp-ink2:#5f5f5b; --hp-ink3:#767672;
-  --hp-tile:#f3f2ef; --hp-tile2:#ffffff; --hp-tile3:#e9e8e4;
+  --hp-bg:#e7e4df; --hp-ink:#1a1a1a; --hp-ink1:#2f2e2b; --hp-ink2:#4a4944; --hp-ink3:#66645f;
+  --hp-tile:#efede9; --hp-tile2:#f7f5f2; --hp-tile3:#dcd8d1;
   --hp-stage:#101011; --hp-on-stage:#f4f2ec; --hp-on-stage2:#a09d96;
-  --hp-accent:#c2370a; --hp-brand:#f74807; --hp-sun:#de9a16; --hp-name-rest:#eeedea;
+  --hp-accent:#c2370a; --hp-brand:#f74807; --hp-sun:#de9a16; --hp-name-rest:#dcd8d1;
   --hp-line:color-mix(in srgb,var(--hp-ink) 13%,transparent);
   color-scheme:light;
 }
@@ -23,7 +23,7 @@
 .ch-page{margin-top:-56px;font:16px/1.4 Archivo,system-ui,sans-serif;background:var(--hp-bg);color:var(--hp-ink)}
 :where(.ch-page) a{color:inherit}
 
-/* a floating control: site chrome with some weight, level at rest */
+/* the sun pad: site chrome, not a part */
 :where(.ch-page) .pad{position:relative;width:196px;height:196px;border-radius:16px;background:var(--hp-tile);cursor:crosshair;touch-action:none;
   background-image:radial-gradient(color-mix(in srgb,var(--hp-ink) 16%,transparent) 1.25px,transparent 1.5px);background-size:24.5px 24.5px;background-position:12.25px 12.25px}
 :where(.ch-page) .pad::before{content:"";position:absolute;inset:37px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--hp-ink) 14%,transparent)}
@@ -34,7 +34,7 @@
 /* the page's gutter: 96px on the 1440 design, the content never wider than 1248 */
 [data-page=home]{--gut:max(40px,calc((100vw - 1248px)/2))}
 
-/* ── G · the grid ───────────────────────────────────────────────────────────────────────────────────────────── */
+/* ── what holds a part: it is scaled to fit its box ── */
 :where(.ch-page) .g{--line:color-mix(in srgb,var(--hp-ink) 13%,transparent);container-type:inline-size;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:calc(100cqw/24);border-top:1px solid var(--line)}
 :where(.ch-page) .g .c{position:relative;box-sizing:border-box;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:calc(100cqw/72);overflow:clip;
   color:inherit;text-decoration:none;font:inherit;text-align:left;background:none;border-top:0;border-left:0;border-radius:0;display:flex;flex-direction:column;justify-content:space-between}
@@ -42,13 +42,13 @@
 :where(.ch-page) .g button.c,:where(.ch-page) .g a.c{cursor:pointer;transition:background .15s,color .15s}
 :where(.ch-page) .g-fit{position:absolute;inset:0}
 
-/* the review pass: the nav stays put, inline links are underlined, focus shows inside the cell */
+/* inline links are underlined, and focus shows inside the cell */
 :where(.ch-page) .g [id]{scroll-margin-top:calc(100cqw/24)}
 :where(.ch-page) .g p a{color:var(--hp-ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--hp-ink) 40%,transparent);text-underline-offset:3px}
 :where(.ch-page) .g p a:hover{text-decoration-color:var(--hp-ink)}
 :where(.ch-page) .g .c:focus-visible{outline:2px solid var(--hp-ink);outline-offset:-4px}
 
-/* ── H · chapters ───────────────────────────────────────────────────────────────────────────────────────────── */
+/* ── the hero and the sections under it ── */
 :where(.ch-page) .ch-hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:168px 40px 0}
 :where(.ch-page) .ch-hero h1{margin:0;font-weight:600;font-size:min(9.4vw,144px);line-height:.92;letter-spacing:-.05em}
 :where(.ch-page) .ch-hero p{margin:34px 0 0;max-width:560px;font-size:20px;line-height:1.45;color:var(--hp-ink2)}
@@ -57,18 +57,18 @@
 :where(.ch-page) .ch-hero-kit{position:relative;width:min(1248px,100% - 80px);height:44vh;min-height:340px;margin-top:56px}
 :where(.ch-page) .ch-hero-kit::before{content:"";position:absolute;inset:-30% -10%;background:radial-gradient(closest-side,rgba(247,72,7,.34),transparent);pointer-events:none}
 
-/* a chapter: the same two columns every time */
+/* a section's two columns */
 :where(.ch-page) .ch{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center;padding:96px var(--gut);scroll-margin-top:24px}
 :where(.ch-page) .ch-hero+.ch{padding-top:150px}
 :where(.ch-page) .ch small{font:500 11px/1.3 "Azeret Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--hp-ink2)}
 
-/* the proofs */
+/* what a section shows */
 :where(.ch-page) .ch-hero>h1,:where(.ch-page) .ch-hero>p,:where(.ch-page) .ch-go{position:relative;z-index:1}
 
-/* keen-eye fixes: no sideways scroll from the hero glow, finger-sized swatches, a visible focus line */
+/* no sideways scroll from the hero's glow, finger-sized swatches, a visible focus line */
 :where(.ch-page) .ch-hero{overflow-x:clip}
 :where(.ch-page) .ch-hero a:focus-visible,:where(.ch-page) .ch a:focus-visible,:where(.ch-page) .ch button:focus-visible{outline:2px solid var(--hp-ink);outline-offset:4px;border-radius:4px}
-/* narrower screens: one column, the proof under its claim */
+/* narrower screens: one column */
 @media (max-width:1160px){
   :where(.ch-page) .ch{grid-template-columns:1fr;gap:40px;padding:72px var(--gut)}
   :where(.ch-page) .ch-hero+.ch{padding-top:110px}
@@ -102,7 +102,7 @@
 :where(.ch-page) .ch-cell>a::before{content:"";position:absolute;inset:-10px -14px}
 :where(.ch-page) .ch-parts+.ch{padding-top:120px}
 
-/* the close */
+/* the closing line */
 :where(.ch-page) .ch-parts a:focus-visible{outline:2px solid var(--hp-ink);outline-offset:4px;border-radius:4px}
 
 @media (max-width:1160px){
@@ -131,7 +131,7 @@
 :where(.ch-page) .ch-parts{overflow-x:clip}
 :where(.ch-page) .ch-grid{margin-right:-1px;grid-auto-flow:dense}
 
-/* the header stays at the top of the screen, as glass over the page */
+/* room for the fixed header over the page */
 :where(.ch-page) .ch-parts{scroll-margin-top:0}
 .ch-page [id]{scroll-margin-top:24px}
 /* the whole box is its link; the part sits above it and keeps its own presses */
@@ -153,10 +153,10 @@
 /* a quieter hover: the glow comes up only a little */
 :where(.ch-page) .ch-cell::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--tone,transparent) 14%,transparent),transparent 90%)}
 
-/* the header and footer are real links now */
+/* links in the footer */
 .ch-page#top{scroll-margin-top:0}
 
-/* the details: a heading that carries its own explanation, then numbered live specimens with a caption under each */
+/* a section heading carries its own explanation: a lead in ink that runs on in grey */
 :where(.ch-page) .dt-head h2{margin:0;max-width:19em;font-weight:600;font-size:clamp(32px,3.5vw,52px);line-height:1.06;letter-spacing:-.035em;color:var(--hp-ink3)}
 :where(.ch-page) .dt-head h2 b{font-weight:600;color:var(--hp-ink)}
 :where(.ch-page) .dt{margin:0;min-width:0}
@@ -199,7 +199,7 @@
 :where(.ch-page) .dm-toggles button:hover{color:var(--hp-ink);background:var(--hp-tile3)}
 :where(.ch-page) .dm-toggles button[aria-pressed=true]{color:var(--hp-bg);background:var(--hp-ink)}
 :where(.ch-page) .dm button:focus-visible{outline:2px solid var(--hp-ink);outline-offset:4px}
-/* ── Footer A1 ── */
+/* ── the footer ── */
 :where(.ch-page) .fa{overflow:clip;border-top:1px solid color-mix(in srgb,var(--hp-ink) 8%,transparent);margin-top:60px}
 :where(.ch-page) .fa-top{padding:110px var(--gut) 0;scroll-margin-top:40px}
 :where(.ch-page) .fa-top h2{margin:0;font-weight:600;font-size:clamp(40px,4.7vw,68px);line-height:1;letter-spacing:-.04em}
@@ -235,16 +235,16 @@
   :where(.ch-page) .fa-links{grid-template-columns:repeat(2,minmax(0,1fr));margin:44px 20px 0}
 }
 
-/* a hovered letter lifts and lightens towards white, keeping its hue */
+/* a hovered letter */
 :where(.ch-page) .fa-name button{transition:transform .45s cubic-bezier(.2,1.3,.4,1),color .25s}
 :where(.ch-page) .fa-name button:hover,:where(.ch-page) .fa-name button:focus-visible{filter:none;color:color-mix(in srgb,currentColor 62%,var(--hp-ink))}
 
-/* ── after the move to tokens: the few things that are not simply ink on ground ── */
+/* ── the few things that are not simply ink on ground ── */
 :where(.ch-page) .dm-swatches button{box-shadow:0 0 0 1px color-mix(in srgb,var(--hp-ink) 16%,transparent)}
 :where(.ch-page) .dm-swatches button[aria-pressed=true]{box-shadow:0 0 0 2px var(--hp-tile),0 0 0 4px var(--hp-ink)}
 /* phone: a wide part has a row to itself, so it needs a height of its own */
 @media (max-width:760px){:where(.ch-page) .ch-cell[data-wide]{aspect-ratio:2/1}}
-/* footer: the name is quiet at rest; a hovered letter lifts, takes the chosen colour and plays */
+/* footer: the name is quiet at rest; a hovered letter lifts, turns Signal and plays */
 :where(.ch-page) .fa-name{color:var(--hp-name-rest)}
 :where(.ch-page) .fa-name button{transition:transform .45s cubic-bezier(.2,1.3,.4,1),color .2s}
 :where(.ch-page) .fa-name button:hover,:where(.ch-page) .fa-name button:focus-visible{filter:none;color:var(--name)}
@@ -266,8 +266,8 @@
 @media (max-width:1000px){:where(.ch-page) .ag-cards{grid-template-columns:1fr;gap:14px}}
 @media (max-width:760px){:where(.ch-page) .ag{padding:72px 20px 30px}:where(.ch-page) .ag-cards{margin-top:36px}:where(.ch-page) .ag-prompt{padding:22px 20px}:where(.ch-page) .ag-prompt pre{font-size:14px}}
 
-/* ════ The system. One set of rules for type, buttons, toggles, containers and spacing; everything above that
-   disagrees is overruled here. ═══════════════════════════════════════════════════════════════════════════════ */
+/* ════ The system. One set of rules for type, buttons, toggles, containers and spacing. These come last, so where a
+   rule above differs, these win. ════ */
 [data-page=home]{--sy-sec:128px; --sy-gap:56px}
 /* type: display (hero only), section heading, lead, body, small, label */
 .ch-page .dt-head h2{margin:0;max-width:19em;font-weight:600;font-size:clamp(34px,3.6vw,52px);line-height:1.06;letter-spacing:-.035em;color:var(--hp-ink3)}
@@ -296,7 +296,7 @@
 .ch-page .dm-toggles button{height:36px;padding:0 18px;font:500 15px/1 Archivo,sans-serif;color:var(--hp-ink2);background:none;border-radius:999px}
 .ch-page .dm-toggles button:hover{color:var(--hp-ink);background:none}
 .ch-page .dm-toggles button[aria-pressed=true]{color:var(--hp-bg);background:var(--hp-ink)}
-/* containers: the keyline of the parts grid, everywhere. Square corners, hairlines, edge to edge. */
+/* containers share the keyline of the parts grid */
 .ch-page .ch-grid{--line:var(--hp-line)}
 .ch-page .dm{margin:var(--sy-gap) calc(var(--gut) * -1) 0;grid-template-columns:1fr 1fr;height:680px;border-radius:0;background:none;border-top:1px solid var(--hp-line);border-bottom:1px solid var(--hp-line)}
 .ch-page .dm-stage{background:var(--hp-stage)}
@@ -339,7 +339,7 @@
   .ch-page .fa-links{margin-left:var(--gut);margin-right:var(--gut)}
 }
 
-/* ── containers keep their own layouts; what they share with the parts grid is the keyline ── */
+/* ── each container keeps its own rounded layout inside that keyline ── */
 .ch-page .dm{margin:var(--sy-gap) 0 0;grid-template-columns:55fr 45fr;height:720px;border-radius:32px;border:1px solid var(--hp-line);background:none;overflow:clip}
 .ch-page .dm-stage{position:relative;background:none}
 :where(.ch-page) .dm-shader{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -373,7 +373,7 @@
 :where(.ch-page) .dm-doc{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:500;font-size:15px;line-height:1.4;color:var(--hp-ink);text-decoration:none}
 :where(.ch-page) .dm-doc .ch-chev{color:var(--hp-ink3);transition:transform .15s,color .15s}
 :where(.ch-page) .dm-doc:hover .ch-chev{color:var(--hp-ink)}
-/* light: the sun pad in a card, with its angle and reach read out above it */
+/* light: the sun pad in a card, with its angle read out above it */
 :where(.ch-page) .dm-sun{align-self:flex-start;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:24px;background:var(--hp-tile);border:1px solid var(--hp-line)}
 :where(.ch-page) .dm-sun>div:first-child{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
 :where(.ch-page) .dm-sun b{font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--hp-ink)}
@@ -462,7 +462,7 @@
 @media (prefers-reduced-motion:reduce){:where(.ch-page) .bd{overflow-x:auto}:where(.ch-page) .bd-track{animation:none}}
 .ch-page .ag{padding-bottom:var(--sy-sec)}
 .ch-page .fa{border-top:1px solid var(--hp-line)}
-/* the footer: five short columns again */
+/* the footer: five short columns */
 .ch-page .fa-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 28px}
 .ch-page .fa-links>.fa-col{display:flex;flex-direction:column;gap:9px;min-width:0}
 .ch-page .fa-links>.fa-col>small{margin-bottom:13px}
@@ -480,21 +480,18 @@
 :where(.ch-page) .bd-track{animation-duration:200s}
 @media (max-width:760px){:where(.ch-page) .bd-item{gap:14px}:where(.ch-page) .bd-run{gap:36px;padding-right:36px}:where(.ch-page) .bd-part{zoom:.3}}
 
-/* the band is moved by script now: it drifts, and it can be dragged */
+/* the band is moved by script: it drifts, and it can be dragged */
 :where(.ch-page) .bd-track{animation:none;will-change:transform}
 :where(.ch-page) .bd{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 :where(.ch-page) .bd[data-dragging]{cursor:grabbing}
 :where(.ch-page) .bd[data-dragging] a{pointer-events:none}
 @media (prefers-reduced-motion:reduce){:where(.ch-page) .bd{overflow-x:hidden}}
-/* the prompt is longer now: it wraps as prose, in a slightly smaller size */
+/* the prompt wraps as prose, in a slightly smaller size */
 .ch-page .ag-prompt pre{font-size:14.5px;line-height:1.75;max-width:78em}
-
-/* ── the one site header: 56px, logo pinned left in a sidebar-wide box, sections after it */
-:where(.ch-page) .sh{position:fixed;inset:0 0 auto;z-index:45;box-sizing:border-box;height:56px;display:flex;align-items:center;padding:0 24px 0 0;
-  background:linear-gradient(color-mix(in srgb,var(--hp-ink) 2.5%,transparent),color-mix(in srgb,var(--hp-ink) 1%,transparent)),color-mix(in srgb,var(--hp-bg) 50%,transparent);
-  backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 -1px 0 var(--hp-line)}
-:where(.ch-page) .sh a{text-decoration:none}
-:where(.ch-page) .sh a:focus-visible,:where(.ch-page) .sh button:focus-visible{outline:2px solid var(--hp-ink);outline-offset:3px;border-radius:6px}
-@media (max-width:1000px){
-  :where(.ch-page) .sh{padding-right:20px}
-}
+/* expand: the docs' icon button in the container's top right corner, and the same container filling the docs' modal */
+.ch-page .dm{position:relative}
+.ch-page .dm-x{position:absolute;top:14px;right:14px;z-index:2}
+.ch-page .dm[data-away]{min-height:460px}
+.ch-page.dm-full{margin:0;height:100%;overflow:auto}
+.ch-page.dm-full .dm{margin:0;height:100%;border:0;border-radius:0}
+@media (max-width:1160px){.ch-page.dm-full .dm{height:auto;min-height:100%}}
