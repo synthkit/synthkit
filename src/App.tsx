@@ -109,14 +109,15 @@ export function App() {
       <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg),transparent_40%)] backdrop-blur-[22px] backdrop-saturate-150">
         <div className="h-full pr-4 sm:pr-6 flex items-center">
           {/* The same header on every page. The logo's box is as wide as the sidebar and pinned to the left edge, so
-              the logo never moves between pages; where there is a sidebar, the box's edge continues it and the
-              sections start just past it. On a full-width page the sections sit in the centre of the header. Theme,
+              the logo never moves between pages; where there is a sidebar, the box's edge continues it. The sections
+              sit in the centre of the header on every page; beside a sidebar, in a window too narrow for that, they
+              stop at the box's edge. Theme,
               GitHub and Get started sit at the right edge. Get started is left off the
               pages that share the sidebar, which are the docs themselves. */}
           <div className={`flex h-full items-center gap-3 pl-4 sm:pl-6 lg:w-[264px] lg:shrink-0 ${full ? "" : "lg:border-r lg:border-[var(--line)]"}`}>
             <a href="/" className="flex items-center gap-2.5 whitespace-nowrap text-[17px] font-bold tracking-tight no-underline text-[var(--ink)]"><img src="/favicon.svg" alt="" width={24} height={24} className="size-[24px]" />SynthKit</a>
           </div>
-          <div className={`hidden lg:block ${full ? "absolute inset-y-0 left-1/2 -translate-x-1/2" : "self-stretch pl-[9px]"}`}><Sections id={here} /></div>
+          <div className={`hidden lg:block absolute inset-y-0 -translate-x-1/2 ${full ? "left-1/2" : "left-[max(50%,538px)]"}`}><Sections id={here} /></div>
           <div className="ml-auto flex items-center gap-2 text-[13px]">
             {Feedback && page && <React.Suspense fallback={null}><Feedback page={page.id} /></React.Suspense>}
             <span className="hidden lg:contents">
