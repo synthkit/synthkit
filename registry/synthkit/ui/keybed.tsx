@@ -93,11 +93,11 @@ export type KeybedProps = Omit<PartProps, "span" | "material"> & {
   /** Lights notes held elsewhere, by name ("C3", "F♯4") or MIDI number. The keys still spring back. Default: none. */
   held?: (string | number)[]
   /** Sets the indicator's form. pip is a small light on each held key. bar is a light pipe set in every key:
-   *  centred, or over a legend at the key's foot; a dark lens in its own tone when off, and lit in its tone while the key is down
+   *  centred, or over a legend at the key's foot; an unlit socket when off, and lit in its tone while the key is down
    *  or held. bar is drawn on rubber keybeds; on the others it shows as the pip. Default: pip. */
   indicator?: "pip" | "bar"
   /** Sets the colour the keys light in, as on Key: pick it for what the light means, such as plain for a white light
-   *  that only shows a key is down. An unlit bar is a dark lens in this tone, so plain's is grey. Default: active. */
+   *  that only shows a key is down. Pick one that stands apart from the keys' colour: active hardly shows on Signal. Default: active. */
   tone?: Tone
   /** Lets the computer keyboard play it, on the keys from A to ; starting at the first C. */
   shortcuts?: boolean
@@ -169,7 +169,7 @@ export function Keybed({ profile = "piano", from = "C3", keys = 8, rows, width: 
   if (indicator === "bar" && !bar) warnOnce(`bar-${profile}`, `indicator="bar" is drawn on a rubber Keybed; a ${profile} Keybed shows the pip.`)
   if (blanks && profile !== "pill") warnOnce(`blanks-${profile}`, `blanks is for a pill Keybed; a ${profile} Keybed has no tiles to fill.`)
   const part = usePart({ material, finish, color, span: `${keys * w}x${tall}`, at, silent })
-  warnPlain(tone, part.shade, "Keybed")
+  warnPlain(tone, part.color, "Keybed")
   /* each key's reach, by MIDI number */
   const reachOf = React.useMemo(() => {
     const m = new Map<number, Reach>()

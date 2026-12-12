@@ -13,7 +13,7 @@ const TONES: [Tone, string, string][] = [
   ["attention", "#ffc61a", "Something that needs a look soon."],
   ["alert", "#e5202b", "Recording, an error or danger."],
   ["mode", "#2f6bff", "Showing which mode or track is chosen."],
-  ["plain", "#f3f2ee", "Lit, with nothing more to say, such as a key that is down. White, for a dark body: on a light one it hardly shows."],
+  ["plain", "#f3f2ee", "Lit, with nothing more to say, such as a key that is down. White, for any body but a pale one, where it hardly shows."],
 ]
 /* Each landmark colour beside the tone nearest to it in hue. */
 const LANDMARKS: [Color, Tone][] = [["ochre", "attention"], ["brick", "alert"], ["fern", "ok"], ["cobalt", "mode"]]

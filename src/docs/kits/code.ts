@@ -128,7 +128,7 @@ useSteps({ playing: power && (beat || arpRunning), tempo: bpm, onStep: (i, time,
       </Pocket>
       <Switch at="15.25,1" flush cap="cream" label="Power" labelAt="bottom" checked={power} onCheckedChange={setPower} />
 
-      <Keybed at="3.25,2.25" keys={13} from={\`C\${octave}\`} profile="rubber" indicator="bar" shortcuts held={sounding} disabled={!power}
+      <Keybed at="3.25,2.25" keys={13} from={\`C\${octave}\`} profile="rubber" indicator="bar" tone="plain" shortcuts held={sounding} disabled={!power}
         onNoteChange={(note, down, midi) => play(midi, down)} />
     </Case>
   </SynthKit>

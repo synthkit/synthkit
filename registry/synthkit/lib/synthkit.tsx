@@ -27,7 +27,7 @@ export const SUNS = { "top-left": 315, top: 0, "top-right": 45, right: 90, "bott
 export type Sun = keyof typeof SUNS | number
 /** A sun as degrees, the unit of --sk-sun. */
 export const sunAngle = (sun: Sun) => (typeof sun === "number" ? sun : SUNS[sun])
-/** The light tones, named for what a light means. plain lights white, for dark bodies. */
+/** The light tones, named for what a light means. plain lights white, for any body but a pale one. */
 export type Tone = "active" | "alert" | "attention" | "mode" | "ok" | "plain"
 /** How far a key's body reaches past its own cells, on each side, in cells (quarter cells allowed). */
 export type Reach = { left?: number; right?: number; top?: number; bottom?: number }
@@ -290,10 +290,11 @@ export function caps(text: React.ReactNode): React.ReactNode {
   return text.split(/([µμ])/).map((t, i) => (i % 2 ? <span key={i} className="sk-nocaps">{t}</span> : t))
 }
 export function warnOnce(msg: string) { if (!warnedOnce.has(msg)) { warnedOnce.add(msg); console.warn(`SynthKit: ${msg}`) } }
-/** A plain light is white, so on a light body it hardly shows: lit, it reads as a ring, fainter than the dark socket
-    of an unlit one. Say so, rather than change its colour. */
-export function warnPlain(tone: Tone | undefined, shade: string | undefined, name: string) {
-  if (tone === "plain" && shade === "light") warnOnce(`a plain light on a light ${name} hardly shows: white on white reads as a ring. Use plain on a dark body, or another tone.`)
+/** A plain light is white, so on a pale body (lightness 0.7 and up: Sky, Steel and everything lighter) it hardly shows:
+    lit, it reads as a ring, fainter than the dark socket of an unlit one. Say so, rather than change its colour. On
+    Signal and Pewter, just under that, it is clear. */
+export function warnPlain(tone: Tone | undefined, color: Color, name: string) {
+  if (tone === "plain" && COLORS[color].l >= 0.7) warnOnce(`a plain light on a pale ${name} hardly shows: white on white reads as a ring. Use plain on a darker colour, or another tone.`)
 }
 
 /* ---------- printed text cut off by its part ----------

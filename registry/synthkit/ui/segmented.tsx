@@ -49,7 +49,7 @@ function SegKey({ value, label, tone, on, surface, silent, frame, cols, rows, ar
 export function Segmented({ options, value, defaultValue, onValueChange, tone = "active", frame, disabled, material, finish, color, span, at, silent, className, style, ...props }: SegmentedProps) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o } : { label: o.value, ...o }))
   const part = usePart({ material, finish, color, span, at, silent }, `${opts.length}x1`, false, false, { name: "Segmented", min: `${opts.length}x1` })
-  warnPlain(tone, part.shade, "Segmented")
+  warnPlain(tone, part.color, "Segmented")
   const [v, setV] = useControlled(value, defaultValue ?? opts[0]?.value, onValueChange)
   /* the row's legends share one size: the word size if any option is a word, so "Off" and "On" match */
   const word = opts.some((o) => isWord(o.label))

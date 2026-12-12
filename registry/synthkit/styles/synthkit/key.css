@@ -226,14 +226,10 @@
 .sk-key[data-profile=flat][data-indicator=ring][data-lit] .sk-face{
   background:linear-gradient(var(--sk-sun),rgba(0,0,0,.07),transparent 50%,rgba(255,255,255,.07)),color-mix(in oklab,var(--sk-core),var(--_pc) 6%);
   box-shadow:inset 0 0 0 calc(var(--_KU) * .022) color-mix(in oklab,var(--_pc),#fff 18%),inset 0 0 calc(var(--_KU) * .07) calc(var(--_KU) * .02) color-mix(in oklab,var(--_pc) 55%,transparent)}
-/* window: the cap is painted, with a frosted strip left clear across its top: smoked when off, lit in the tone when on.
-   The legend moves down below it. */
-.sk-window{position:absolute;z-index:1;left:calc(var(--_KU) * .14);right:calc(var(--_KU) * .14);top:calc(var(--_KU) * .12);
-  height:max(3px,calc(var(--_KU) * .07));border-radius:max(1px,calc(var(--_KU) * .02));pointer-events:none;
-  background:color-mix(in oklab,color-mix(in oklab,var(--_pc),#000 70%),var(--sk-core) 30%);
-  box-shadow:inset 0 1px 1.5px rgba(0,0,0,.55),0 .6px 0 color-mix(in oklab,var(--sk-glint) calc(var(--sk-rim) * 55%),transparent)}
-.sk-window[data-on]{background:var(--_pc);
-  box-shadow:inset 0 0 0 .75px color-mix(in oklab,var(--_pc),#fff 30%),0 0 calc(var(--_KU) * .05) color-mix(in oklab,var(--_pc) 40%,transparent)}
+/* window: the cap is painted, with a strip left clear across its top: a pip drawn wide. Only its shape and place are its
+   own: its light, its unlit socket and its locked state are the pip's. The legend moves down below it. */
+.sk-key[data-profile] .sk-window{left:calc(var(--_KU) * .14);right:calc(var(--_KU) * .14);top:calc(var(--_KU) * .12);bottom:auto;translate:none;
+  width:auto;height:max(4px,calc(var(--_KU) * .085));aspect-ratio:auto;border-radius:max(1px,calc(var(--_KU) * .02));pointer-events:none}
 .sk-key[data-indicator=window]:not([data-legend-at]) .sk-face{padding-top:calc(var(--_KU) * .3)}
 /* legend: the legend is the light, printed in a clear ink with the light behind it. Off, the ink is frosted, the key's
    own ink faded, so the key still reads; on, it shows the tone, a little lifted, with a tight spill round the letters

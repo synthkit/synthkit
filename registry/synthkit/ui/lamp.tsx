@@ -33,7 +33,7 @@ const warnOnce = (msg: string) => { if (!warned.has(msg)) { warned.add(msg); con
 
 export function Lamp({ tone = "active", on, label, count = 1, level = 0, peak = 0, orientation = "vertical", shape = "round", material, finish, color, span, at, className, style }: LampProps) {
   const part = usePart({ material, finish, color, span, at }, "0.25x0.25", false, true, { name: "Lamp", min: "0.25x0.25" })
-  warnPlain(tone, part.shade, "Lamp")
+  warnPlain(tone, part.color, "Lamp")
   const n = Math.max(1, Math.round(count))
   if (n > 1 && on) warnOnce("a Lamp with a count of more than 1 is a ladder; it lights by level, not on.")
   if (level > n) warnOnce(`a Lamp ladder of ${n} can't light ${level}; it lights all ${n}.`)

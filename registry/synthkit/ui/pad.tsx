@@ -43,7 +43,7 @@ const force = (e: React.PointerEvent) => (e.pointerType === "mouse" || !e.pressu
 export function Pad({ legend, tone = "active", indicator = "cap", lit, onPressedChange, onPressureChange, shortcut, disabled, material, finish, color, span, at, silent, className, style, ...props }: PadProps) {
   /* rubber: matte graphite unless given its own material, finish or colour */
   const part = usePart({ material, finish: finish ?? (material ? undefined : "matte"), color: color ?? (material ? undefined : "graphite"), span, at, silent }, "1x1", false, false, { name: "Pad", min: "0.5x0.5" })
-  warnPlain(tone, part.shade, "Pad")
+  warnPlain(tone, part.color, "Pad")
   const ref = React.useRef<HTMLButtonElement>(null)
   const { down, press, release, handlers } = usePress({ silent: part.silent, disabled, sound: ["padDown", "padUp"] })
   useShortcut(shortcut, ref, press, release)

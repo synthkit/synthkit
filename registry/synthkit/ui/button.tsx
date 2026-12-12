@@ -23,7 +23,7 @@ export type ButtonProps = Omit<PartProps, "span" | "at"> &
 
 export function Button({ tone, active, flush, shortcut, material, finish, color, silent, className, style, children, ...props }: ButtonProps) {
   const part = usePart({ material, finish, color, silent })
-  warnPlain(tone, part.shade, "Button")
+  warnPlain(tone, part.color, "Button")
   const ref = React.useRef<HTMLButtonElement>(null)
   const { down, press, release, handlers, early, fireNow } = usePress({ silent: part.silent, disabled: props.disabled, trigger: "up" })
   useShortcut(shortcut, ref, press, release, early ? fireNow : undefined)

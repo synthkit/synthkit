@@ -123,8 +123,8 @@ export function KeyFace({ legend, tone, lit, shortcut, insert, word, indicator }
       <span className="sk-skirt" />
       <span className="sk-face">
         {tone && !indicator && <span className="sk-pip" data-tone={tone} data-on={lit ? "" : undefined} />}
-        {tone && indicator === "window" && <span className="sk-window" data-tone={tone} data-on={lit ? "" : undefined} />}
-        {tone && indicator === "bar" && <span className="sk-bar" data-tone={tone} data-on={lit ? "" : undefined} />}
+        {tone && indicator === "window" && <span className="sk-pip sk-window" data-tone={tone} data-on={lit ? "" : undefined} />}
+        {tone && indicator === "bar" && <span className="sk-pip sk-bar" data-tone={tone} data-on={lit ? "" : undefined} />}
         {insert ? <span className="sk-insert">{legendEl}</span> : legendEl}
       </span>
       </span>
@@ -167,7 +167,7 @@ export function Key({ legend, tone, shortcut, frame, flush, cap, caption, reach,
   const rub = rubberOf(profile, indicator, material, finish, legend, legendColor, "Key")
   const bar = React.useContext(KeybedBar)
   const part = usePart({ material, finish: rub.finish, color: dome ? color : cap ?? color, span, at, silent }, "1x1", false, !!flush, { name: "Key", min: "0.5x0.5", tile: !frame })
-  warnPlain(tone, part.shade, "Key")
+  warnPlain(tone, part.color, "Key")
   const ref = React.useRef<HTMLButtonElement>(null)
   const capId = React.useId()
   const { down, press, release, handlers, early, fireNow } = usePress({ silent: part.silent, disabled: props.disabled, trigger: "down", sound: rub.sound })
@@ -221,7 +221,7 @@ export function Toggle({ legend, tone = "active", shortcut, frame, flush, cap, c
   const capped = capAttrs(dome ? cap : undefined, "body")
   const rub = rubberOf(profile, indicator, material, finish, legend, legendColor, "Toggle")
   const part = usePart({ material, finish: rub.finish, color: dome ? color : cap ?? color, span, at, silent }, "1x1", false, !!flush, { name: "Toggle", min: "0.5x0.5", tile: !frame })
-  warnPlain(tone, part.shade, "Toggle")
+  warnPlain(tone, part.color, "Toggle")
   const ref = React.useRef<HTMLButtonElement>(null)
   const capId = React.useId()
   const [on, setOn] = useControlled(pressed, defaultPressed, onPressedChange)

@@ -148,7 +148,7 @@ export function RubberSynth({ scene = "paper", sun, material, finish, color, bed
         </Pocket>
         <Switch at="15.25,1" flush cap="cream" label="Power" labelAt="bottom" checked={power} onCheckedChange={setPowered} />
 
-        <Keybed key={octave} at="3.25,2.25" keys={13} from={`C${octave}`} profile="rubber" disabled={!power} indicator="bar" shortcuts={shortcuts} aria-label="IN-5 keys"
+        <Keybed key={octave} at="3.25,2.25" keys={13} from={`C${octave}`} profile="rubber" disabled={!power} indicator="bar" tone="plain" shortcuts={shortcuts} aria-label="IN-5 keys"
           held={lit} onNoteChange={(_, isDown, midi) => onNote(midi, isDown)} />
       </Case>
     </SynthKit>
