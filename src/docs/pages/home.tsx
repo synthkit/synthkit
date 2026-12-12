@@ -100,7 +100,7 @@ const Chev = ({ down }: { down?: boolean }) => <svg className="ch-chev" data-dow
    right chevron means the link leaves the page and a down chevron means it jumps. Each comes large or small. */
 const Btn = ({ href, down, small, children }: { href: string; down?: boolean; small?: boolean; children: React.ReactNode }) => <a className={`bt bt-line${small ? " bt-s" : ""}`} href={href}>{children}<Chev down={down} /></a>
 const Go = ({ small }: { small?: boolean }) => <a className={`bt bt-fill${small ? " bt-s" : ""}`} href="/docs/installation">Get started</a>
-const SHAPE = { ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "15px" }
+export const SHAPE = { ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "15px" }
 const ALL_COLORS = Object.keys(COLORS) as Color[], ALL_FINISHES = Object.keys(FINISHES) as Finish[]
 
 /* a sample of the real surface, small: a bare case in that colour and finish */
@@ -344,7 +344,8 @@ const MORE: Record<string, React.ReactNode> = {
   print: <Unit m="studio" bare cols={3} rows={1}><Print at="1,1" span="3x1" size="name" text="IN-5" subtitle="Filter" /></Unit>,
   blank: <Unit m="field"><Blank at="1,1" span="2x2" screws /></Unit>,
 }
-const specimen = (id: string) => MORE[id] ?? PARTS.find((p) => p.id === id)?.live
+/** A part's specimen by its id, as the band shows it. The share image is built from these too. */
+export const specimen = (id: string) => MORE[id] ?? PARTS.find((p) => p.id === id)?.live
 function Band() {
   const box = React.useRef<HTMLDivElement>(null), track = React.useRef<HTMLDivElement>(null)
   /* the band drifts on its own. Drag it and it follows the pointer, keeps the speed it was let go at, then eases back

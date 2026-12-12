@@ -2,10 +2,10 @@
    are tokens, --hp-*, dark first and light under [data-theme=light]; the page sets them on the site's wrapper
    ([data-page=home]) so the header over it takes the same ground. */
 [data-page=home]{
-  --hp-bg:#0b0b0c; --hp-ink:#f4f2ec; --hp-ink1:#d6d3cb; --hp-ink2:#a09d96; --hp-ink3:#8a8780;
-  --hp-tile:#171718; --hp-tile2:#262627; --hp-tile3:#303031;
+  --hp-bg:#18181a; --hp-ink:#ecebe7; --hp-ink1:#d0cec7; --hp-ink2:#b4b2ab; --hp-ink3:#8f8d87;
+  --hp-tile:#212123; --hp-tile2:#2c2c2e; --hp-tile3:#363638;
   --hp-stage:#000000; --hp-on-stage:#f4f2ec; --hp-on-stage2:#a09d96;
-  --hp-accent:#f74807; --hp-brand:#f74807; --hp-sun:#de9a16; --hp-name-rest:#1b1b1d;
+  --hp-accent:#f74807; --hp-brand:#f74807; --hp-sun:#de9a16; --hp-name-rest:#252527;
   --hp-line:color-mix(in srgb,var(--hp-ink) 13%,transparent);
   color-scheme:dark;
 }
