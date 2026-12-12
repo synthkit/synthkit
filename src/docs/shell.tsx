@@ -44,17 +44,16 @@ export function Sections({ id, stacked, onNavigate }: { id: string; stacked?: bo
   const current = sectionOf(id)?.name
   return (
     <nav aria-label="Sections" className={stacked ? undefined : "h-full"}>
-      <ul className={`m-0 list-none p-0 ${stacked ? "grid gap-1 text-[16px]" : "flex h-full items-stretch text-[14px]"}`}>
+      <ul className={`m-0 list-none p-0 ${stacked ? "grid text-[24px]" : "flex h-full items-stretch text-[15px]"}`}>
         {SECTIONS.map((s) => {
           const on = s.name === current
-          const Icon = ICON[s.name]
           return (
             <li key={s.name}>
               <a href={href(s.to)} onClick={onNavigate} aria-current={on ? "page" : undefined}
                 className={stacked
-                  ? `flex items-center gap-2 whitespace-nowrap rounded-[6px] px-2 py-1.5 font-medium no-underline transition-colors duration-100 ${ease} ${on ? "bg-[color-mix(in_oklab,var(--ink)_8%,transparent)] text-[var(--ink)]" : "text-[var(--ink2)] hover:text-[var(--ink)] hover:bg-[color-mix(in_oklab,var(--ink)_4%,transparent)]"} ${focus}`
-                  : `relative flex h-full items-center gap-1.5 whitespace-nowrap px-2.5 font-medium no-underline transition-colors duration-[180ms] ${ease} after:absolute after:inset-x-2.5 after:-bottom-px after:h-[2px] after:bg-[var(--ink)] after:transition-opacity after:duration-[180ms] ${on ? "text-[var(--ink)] after:opacity-100" : "text-[var(--ink2)] hover:text-[var(--ink)] after:opacity-0"} ${focus}`}>
-                {Icon && <Icon size={15} strokeWidth={1.75} aria-hidden className="shrink-0" />}<Steady>{s.name}</Steady>{s.soon && <Mark>Soon</Mark>}
+                  ? `flex items-center gap-3 whitespace-nowrap border-b border-[var(--line)] py-3.5 font-semibold tracking-[-.02em] no-underline text-[var(--ink)] ${focus}`
+                  : `relative flex h-full items-center gap-[7px] whitespace-nowrap px-[15px] font-medium no-underline transition-colors duration-[180ms] ${ease} after:absolute after:inset-x-[15px] after:-bottom-px after:h-[2px] after:bg-[var(--ink)] after:transition-opacity after:duration-[180ms] ${on ? "text-[var(--ink)] after:opacity-100" : "text-[var(--ink2)] hover:text-[var(--ink)] after:opacity-0"} ${focus}`}>
+                {stacked ? s.name : <Steady>{s.name}</Steady>}{s.soon && <Mark>Soon</Mark>}
               </a>
             </li>
           )

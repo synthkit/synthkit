@@ -60,8 +60,8 @@ function ThemeToggle() {
   }
   return (
     <button type="button" onClick={flip} aria-pressed={dark} aria-label="Dark theme"
-      className="grid size-[30px] place-items-center rounded-lg border border-[var(--line)] bg-[var(--card)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
-      {dark ? <Sun size={15} aria-hidden /> : <Moon size={15} aria-hidden />}
+      className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
+      {dark ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
     </button>
   )
 }
@@ -106,30 +106,39 @@ export function App() {
        top and bottom of the scroll, where the browser lets the page bounce, neither moves: only the page under them
        does. */
     <div className="flex min-h-screen flex-col pt-14">
-      <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg),transparent_6%)] backdrop-blur">
+      <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg),transparent_40%)] backdrop-blur-[22px] backdrop-saturate-150">
         <div className="h-full pr-4 sm:pr-6 flex items-center">
-          {/* The logo's box is as wide as the sidebar, pinned to the left edge as it is, and its edge continues the
-              sidebar's. The sections start just past it; theme and GitHub sit at the right edge. */}
-          <div className="flex h-full items-center gap-3 pl-4 sm:pl-6 lg:w-[264px] lg:shrink-0 lg:border-r lg:border-[var(--line)]">
-            <button type="button" className="lg:hidden -ml-1 rounded-lg px-2 py-1.5 text-[14px] border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu((m) => !m)}>{menu ? "Close" : "Menu"}</button>
+          {/* The same header on every page. The logo's box is as wide as the sidebar and pinned to the left edge, so
+              the logo never moves between pages; where there is a sidebar, the box's edge continues it and the
+              sections start just past it. On a full-width page the sections sit in the centre of the header. Theme,
+              GitHub and Get started sit at the right edge. Get started is left off the
+              pages that share the sidebar, which are the docs themselves. */}
+          <div className={`flex h-full items-center gap-3 pl-4 sm:pl-6 lg:w-[264px] lg:shrink-0 ${full ? "" : "lg:border-r lg:border-[var(--line)]"}`}>
             <a href="/" className="flex items-center gap-2.5 whitespace-nowrap text-[17px] font-bold tracking-tight no-underline text-[var(--ink)]"><img src="/favicon.svg" alt="" width={24} height={24} className="size-[24px]" />SynthKit</a>
-            <span className="hidden sm:inline font-mono text-[11px] text-[var(--ink2)] border border-[var(--line)] rounded-md px-1.5 py-0.5">v0.2</span>
           </div>
-          <div className="hidden lg:block self-stretch pl-2"><Sections id={here} /></div>
+          <div className={`hidden lg:block ${full ? "absolute inset-y-0 left-1/2 -translate-x-1/2" : "self-stretch pl-[9px]"}`}><Sections id={here} /></div>
           <div className="ml-auto flex items-center gap-2 text-[13px]">
             {Feedback && page && <React.Suspense fallback={null}><Feedback page={page.id} /></React.Suspense>}
-            <ThemeToggle />
-            <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub"
-              className="grid size-[30px] place-items-center rounded-lg border border-[var(--line)] bg-[var(--card)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
-              <GitHubMark size={15} />
-            </a>
+            <span className="hidden lg:contents">
+              <ThemeToggle />
+              <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub"
+                className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
+                <GitHubMark size={16} />
+              </a>
+            </span>
+            <button type="button" className="lg:hidden h-[34px] rounded-[10px] px-3 text-[14px] font-medium border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu((m) => !m)}>{menu ? "Close" : "Menu"}</button>
+            {full && <a href={href("installation")} data-umami-event="Get started" className="ml-1 grid h-10 place-items-center whitespace-nowrap rounded-full bg-[var(--ink)] px-[17px] text-[15px] font-medium text-[var(--bg)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]">Get started</a>}
           </div>
         </div>
       </header>
 
       {menu && (
         <div id="mnav" className="lg:hidden fixed inset-0 top-14 z-20 overflow-y-auto overscroll-contain bg-[var(--bg)] px-4 py-6">
-          <div className="mb-6 border-b border-[var(--line)] pb-5"><Sections id={here} stacked onNavigate={() => setMenu(false)} /></div>
+          <div className="mb-6"><Sections id={here} stacked onNavigate={() => setMenu(false)} />
+            <div className="mt-4 flex items-center gap-2"><ThemeToggle />
+              <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub" className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]"><GitHubMark size={16} /></a>
+            </div>
+          </div>
           {!full && <div className="mb-6"><Search shortcut={false} /></div>}
           <Sidebar id={here} follow={false} onNavigate={() => setMenu(false)} />
         </div>

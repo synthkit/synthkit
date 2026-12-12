@@ -1,6 +1,8 @@
 /* llms.txt and llms-full.txt: SynthKit for AI tools, in plain Markdown (https://llmstxt.org). Nothing here is written
    twice. The pages and their order come from the sidebar (src/docs/nav.tsx), each page's summary from its lede, the
-   props from the comments above each prop (scripts/props.mjs), and what installs what from registry.json. The build
+   props from the comments above each prop (scripts/props.mjs), what installs what from registry.json, the values of
+   each shared type and what the sound hooks return from the registry's own source, and the worked example from the
+   quick start's last step. The build
    writes both files to the site's root (vite.config.ts, llms()).
    llms.txt is the index: what SynthKit is, how to install it, and one line per page.
    llms-full.txt adds every part's props, every block and kit, and the sounds, so a tool can build without the site. */
@@ -27,6 +29,17 @@ const PAGE_FILE = { "in-4": "synth", "in-1": "recorder", "in-2": "groovebox", "i
 export const ledeFor = (id) => ledeOf(PAGE_FILE[id] ?? id)
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ")
 const table = (rows) => ["| Prop | Type | Default | Description |", "| --- | --- | --- | --- |", ...rows.map((r) => `| \`${r[0]}\` | \`${cell(r[1])}\` | ${r[2] === "—" ? "—" : /\s/.test(r[2]) && !/^["'`]/.test(r[2]) ? cell(r[2]) : `\`${cell(r[2])}\``} | ${cell(r[3])} |`)].join("\n")
+
+/** The values of a string union type in a source file, in source order: `union(src, "Finish")` is its four names. */
+function union(src, name) {
+  const m = new RegExp(`export type ${name} =([^\\n]*(?:\\n\\s*\\|[^\\n]*)*)`).exec(src)
+  return [...(m?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((x) => x[1])
+}
+/** The members of an object type, each with the comment above it: what a sound hook returns. */
+function members(src, name) {
+  const body = new RegExp(`export type ${name} = \\{\\n([\\s\\S]*?)\\n\\}`).exec(src)?.[1] ?? ""
+  return [...body.matchAll(/\/\*\*([\s\S]*?)\*\/\n\s*(\w+): ([^\n]+)/g)].map((m) => [m[2], m[3], m[1].replace(/\n\s*\*?\s*/g, " ").trim()])
+}
 
 /**
  * @param {{ nav: { group: string; pages: { id: string; title: string; label?: string }[]; first?: { id: string; title: string } }[]; paths: Record<string, string> }} site
@@ -96,6 +109,24 @@ export function buildLlms({ nav, paths }) {
   const full = ["# SynthKit: full reference", "", summary, "", about, "", install]
   const shared = tables.Part?.props ?? []
   full.push("## Shared props", "", `Every part takes these as well as its own, unless its section says otherwise. More: ${url("shared-props")}`, "", table(shared), "")
+  /* the values of the types the props tables name, so a tool never has to guess one */
+  const lib = read("registry/synthkit/lib/synthkit.tsx")
+  const list = (name) => union(lib, name).map((v) => `\`${v}\``).join(", ")
+  const materials = [...lib.matchAll(/^  (\w+): \{ name: "[^"]+", finish: "([^"]+)", color: "([^"]+)" \},$/gm)].map((m) => `\`${m[1]}\` (${m[2]}, ${m[3]})`).join(", ")
+  const suns = Object.keys(JSON.parse(/export const SUNS = (\{[^}]+\})/.exec(lib)[1].replace(/([{,]\s*)([a-z]+):/g, '$1"$2":'))).map((v) => `\`${v}\``).join(", ")
+  full.push("## Values", "", "The values of the types the tables below name.", "",
+    `- \`Material\`, a finish in a colour, light to dark: ${materials}.`,
+    `- \`Finish\`: ${list("Finish")}.`,
+    `- \`Color\`: ${list("Color")}.`,
+    `- \`Tone\`, the colour of a light: ${list("Tone")}.`,
+    `- \`Density\`: ${list("Density")}.`,
+    `- \`Sun\`: ${suns}, or degrees.`,
+    `- \`Knob\`: ${list("Knob")}.`, "")
+  /* one whole instrument: the quick start's last step, as it runs on that page */
+  const step = /function Step6\(\) \{\n[\s\S]*?\n\}\n/.exec(read("src/docs/pages/quick-start.tsx"))?.[0]
+  if (step) full.push("## A worked example", "", `A display, two keys and a knob in a case, playing a note. From the quick start: ${url("quick-start")}`, "", "```tsx",
+    'import * as React from "react"', 'import { Case } from "@/components/synthkit/case"', 'import { Display } from "@/components/synthkit/display"', 'import { Key } from "@/components/synthkit/key"', 'import { Dial } from "@/components/synthkit/dial"', 'import { useSynth } from "@/lib/sounds"', "",
+    step.replace("function Step6()", "export function Player()").trimEnd(), "```", "")
   full.push("## <SynthKit>", "", "Sets defaults for the parts inside it. A prop set on a part still wins.", "", "```tsx", 'import { SynthKit } from "@/lib/synthkit"', "```", "", table(tables.SynthKit.props), "")
 
   const comps = nav.find((g) => g.group === "Components")
@@ -135,7 +166,17 @@ export function buildLlms({ nav, paths }) {
   }
 
   full.push("## Sounds", "", lede("basics"), "", `Docs: ${url("basics")}`, "", "```", add("sounds"), "```", "", "```tsx", 'import { useSynth, useDrums, useSteps } from "@/lib/sounds"', "```", "")
-  for (const [n, title] of [["Synth", "useSynth"], ["Drums", "useDrums"], ["Steps", "useSteps"]]) if (tables[n]) full.push(`### ${title}`, "", table(tables[n].props), "")
+  /* each hook's settings, then what it returns: the methods a key or pad calls */
+  const sounds = read("registry/synthkit/lib/sounds.ts")
+  const returns = (name) => ["| Returns | Type | Description |", "| --- | --- | --- |", ...members(sounds, name).map((m) => `| \`${m[0]}\` | \`${cell(m[1])}\` | ${cell(m[2])} |`)].join("\n")
+  const drums = /export const DRUMS = \[([^\]]+)\]/.exec(sounds)?.[1].replace(/"/g, "`")
+  for (const [n, title, back] of [["Synth", "useSynth", "Synth"], ["Drums", "useDrums", "Drums"], ["Steps", "useSteps"]]) {
+    if (!tables[n]) continue
+    full.push(`### ${title}`, "", table(tables[n].props), "")
+    if (back) full.push(returns(back), "")
+    if (n === "Drums" && drums) full.push(`The drums: ${drums}.`, "")
+    if (n === "Steps") full.push("Returns the step that sounds now, or −1 when stopped.", "")
+  }
 
   return { index: index.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n", full: full.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n" }
 }

@@ -1,34 +1,23 @@
-/* The SynthKit icon: an ochre knob seen from straight above, its spun-metal top lit by the default sun (top
-   left), with a black pointer. Writes public/favicon.svg (also the header logo) and the PNGs browsers and phones ask
-   for. Run: node scripts/icon.mjs */
+/* The SynthKit icon: a fluted knob seen from straight above, drawn flat. One Signal shape with fourteen rounded
+   flutes, and a dark dot for its pointer. Writes public/favicon.svg (also the header logo) and the PNGs browsers and
+   phones ask for. Run: node scripts/icon.mjs */
 import fs from "node:fs"
 import path from "node:path"
 import { chromium } from "playwright"
 
-const OCHRE = [0xde, 0x9a, 0x16], HI = [0xf6, 0xcf, 0x6e], LO = [0xa8, 0x6c, 0x08]
-const SUN = 315, CX = 50, CY = 50, R = 46, N = 96
-const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))
-const hex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("")
-const rad = (deg) => ((deg - 90) * Math.PI) / 180
-const pt = (deg, r) => `${(CX + r * Math.cos(rad(deg))).toFixed(2)} ${(CY + r * Math.sin(rad(deg))).toFixed(2)}`
-
-/* spun metal: light streaks toward the sun and, fainter, away from it; dark across */
-const tone = (deg) => {
-  const d = ((deg - SUN) * Math.PI) / 180, v = 0.5 * Math.cos(2 * d) + 0.28 * Math.cos(d)
-  return v >= 0 ? mix(OCHRE, HI, Math.min(1, v)) : mix(OCHRE, LO, Math.min(1, -v * 1.1))
-}
-let wedges = ""
+const SIGNAL = "#f74807", DOT = "#1c1c1e"
+const CX = 50, CY = 50, R = 46, FLUTES = 14, DEPTH = 0.11, N = 360
+/* the outline: the radius dips by DEPTH between flutes, each flute a rounded lobe */
+let d = ""
 for (let i = 0; i < N; i++) {
-  const a0 = (i / N) * 360, a1 = ((i + 1) / N) * 360 + 1.5
-  wedges += `<path d="M${CX} ${CY}L${pt(a0, R)}A${R} ${R} 0 0 1 ${pt(a1, R)}Z" fill="${hex(tone((a0 + a1) / 2))}"/>`
+  const t = (2 * Math.PI * i) / N, r = R * (1 - DEPTH + DEPTH * Math.pow(Math.abs(Math.cos((FLUTES * t) / 2)), 0.55))
+  d += `${i ? "L" : "M"}${(CX + r * Math.sin(t)).toFixed(1)} ${(CY - r * Math.cos(t)).toFixed(1)}`
 }
-const pointer = 14
+/* the pointer dot sits toward the top right, at 42 degrees */
+const A = (42 * Math.PI) / 180, PR = 22
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<defs><clipPath id="k"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath>
-<radialGradient id="e" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a3800" stop-opacity=".45"/></radialGradient></defs>
-<g clip-path="url(#k)">${wedges}<circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#e)"/></g>
-<circle cx="${CX}" cy="${CY}" r="${R - 0.6}" fill="none" stroke="#6b4300" stroke-opacity=".55" stroke-width="1.2"/>
-<line x1="${pt(pointer, 9).replace(" ", '" y1="')}" x2="${pt(pointer, R - 9).replace(" ", '" y2="')}" stroke="#141414" stroke-width="8.5" stroke-linecap="round"/>
+<path d="${d}Z" fill="${SIGNAL}"/>
+<circle cx="${(CX + PR * Math.sin(A)).toFixed(1)}" cy="${(CY - PR * Math.cos(A)).toFixed(1)}" r="6.4" fill="${DOT}"/>
 </svg>
 `
 const root = path.resolve(import.meta.dirname, ".."), out = path.join(root, "public")

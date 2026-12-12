@@ -252,6 +252,7 @@
       "registryDependencies": [
         "@synthkit/synthkit",
         "@synthkit/key",
+        "@synthkit/blank",
         "@synthkit/case"
       ],
       "files": [
