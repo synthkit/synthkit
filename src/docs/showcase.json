@@ -1,14 +1,61 @@
 {
-  "$comment": "The Showcase: instruments people build with SynthKit, newest first. Each entry is shown on /showcase (src/docs/pages/showcase.tsx), and scripts/showcase-shots.mjs captures its picture from url (always a full URL: on synthkit.dev for builds we host, else the maker's own site) into public/images/showcase/<id>.jpg (a card, 16:10) and <id>-share.jpg (1200×630, the card a link unfurls to). parts are part page ids, as SynthKit's own pages name them.",
+  "$comment": "The Showcase: instruments people build with SynthKit, newest first. Each entry is shown on /showcase (src/docs/pages/showcase.tsx), and scripts/showcase-shots.mjs captures its pictures from url (always a full URL: on synthkit.dev for builds we host, else the maker's own site) into public/images/showcase: <id>.jpg (a card, 16:10), <id>-share.jpg (1200×630, the card a link to /showcase unfurls to) and <id>-card.jpg (1200×630, the card a link to the build's own page unfurls to: the logo, its name, its line and the instrument). line is that card's one sentence. sound.url may be empty, for a build's own engine. parts are part page ids, as SynthKit's own pages name them.",
   "entries": [
+    {
+      "id": "fm-1",
+      "name": "FM-1",
+      "kind": "Pocket FM synth",
+      "line": "A pocket FM synth.",
+      "summary": "A pocket FM synth with six operators and 32 algorithms. Pick a preset, shape it with the four knobs, and play the rubber keys or your own keyboard. Twelve voices run through six effects, with an arpeggiator.",
+      "by": {
+        "name": "Cory Williams",
+        "url": "https://github.com/corywww"
+      },
+      "sound": {
+        "name": "Its own FM engine",
+        "about": "six operators, built for it",
+        "url": ""
+      },
+      "parts": [
+        "case",
+        "keybed",
+        "key",
+        "toggle",
+        "dial",
+        "encoder",
+        "display",
+        "print",
+        "stage"
+      ],
+      "url": "https://synthkit.dev/showcase/fm-1/",
+      "added": "2026-12-13"
+    },
     {
       "id": "ch-01",
       "name": "CH-01",
       "kind": "Singing keyboard",
+      "line": "A keyboard that sings.",
       "summary": "A keyboard that sings using the CHIMERA voice by Jameson Hodge. Choose a song, then either play the keys or hit Sing to play it automatically. The display shows the upcoming words.",
-      "by": { "name": "Cory Williams", "url": "https://github.com/corywww" },
-      "sound": { "name": "CHIMERA", "about": "physically modelled voice", "url": "https://www.chimera.audio" },
-      "parts": ["case", "keybed", "key", "dial", "display", "slide-switch", "lamp", "grille", "stage"],
+      "by": {
+        "name": "Cory Williams",
+        "url": "https://github.com/corywww"
+      },
+      "sound": {
+        "name": "CHIMERA",
+        "about": "physically modelled voice",
+        "url": "https://www.chimera.audio"
+      },
+      "parts": [
+        "case",
+        "keybed",
+        "key",
+        "dial",
+        "display",
+        "slide-switch",
+        "lamp",
+        "grille",
+        "stage"
+      ],
       "url": "https://synthkit.dev/showcase/ch-01/",
       "added": "2026-12-07"
     }

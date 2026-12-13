@@ -40,7 +40,7 @@ function About({ e, large }: { e: Entry; large?: boolean }) {
       <p className={`mt-4 mb-0 text-[var(--body)] ${large ? "text-[17px] leading-relaxed" : "text-[15px] leading-relaxed"}`}>{e.summary}</p>
       <dl className="mt-5 mb-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[14px]">
         <dt className="text-[var(--ink2)]">Sound</dt>
-        <dd className="m-0 text-[var(--body)]"><a href={e.sound.url} target="_blank" rel="noreferrer" className="text-[var(--ink)]">{e.sound.name}</a>, {e.sound.about}</dd>
+        <dd className="m-0 text-[var(--body)]">{e.sound.url ? <a href={e.sound.url} target="_blank" rel="noreferrer" className="text-[var(--ink)]">{e.sound.name}</a> : <span className="text-[var(--ink)]">{e.sound.name}</span>}, {e.sound.about}</dd>
         <dt className="text-[var(--ink2)]">Parts</dt>
         <dd className="m-0 flex flex-wrap gap-1.5">
           {e.parts.map((id) => (
