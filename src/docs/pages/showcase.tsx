@@ -57,30 +57,26 @@ function About({ e, large }: { e: Entry; large?: boolean }) {
 }
 
 export function ShowcasePage() {
-  const [first, ...rest] = SHOWCASE.entries
   return (
-    <div className="mx-auto max-w-[1120px] px-6 py-[9vh]">
+    /* as wide as the footer under it, so the page's edges line up with its columns. The margins make up the footer's
+       gutter with the padding the page already has round it. */
+    <div className="mx-1 py-[9vh] sm:-mx-1 md:mx-[max(16px,calc((100vw-1248px)/2-24px))]">
       <h1 className="m-0 text-[clamp(32px,4vw,44px)] font-semibold leading-[1.05] tracking-[-.03em] text-[var(--ink)]">{PAGE.title}</h1>
       <p className="mt-4 mb-0 max-w-[620px] text-[19px] leading-relaxed text-[var(--body)]">{PAGE.lede}</p>
 
-      {first && (
-        <article className="mt-12 grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <Picture e={first} eager />
-          <About e={first} large />
-        </article>
-      )}
+      {/* every entry the same way: its picture beside what it is, newest first, a keyline between */}
+      <div className="mt-12">
+        {SHOWCASE.entries.map((e, i) => (
+          <article key={e.id} className={`grid items-center gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] ${i ? "mt-16 border-t border-[var(--line)] pt-16" : ""}`}>
+            <Picture e={e} eager={i === 0} />
+            <About e={e} large />
+          </article>
+        ))}
+      </div>
 
-      {rest.length > 0 && (
-        <div className="mt-20 grid gap-x-10 gap-y-16 md:grid-cols-2">
-          {rest.map((e) => (
-            <article key={e.id} className="flex flex-col gap-6"><Picture e={e} /><About e={e} /></article>
-          ))}
-        </div>
-      )}
-
-      <section className="mt-24 max-w-[620px] border-t border-[var(--line)] pt-10">
+      <section className="mt-16 border-t border-[var(--line)] pt-16">
         <h2 className="m-0 text-[22px] font-semibold tracking-[-.02em] text-[var(--ink)]">Built something?</h2>
-        <p className="mt-3 mb-0 text-[16px] leading-relaxed text-[var(--body)]">
+        <p className="mt-3 mb-0 max-w-[620px] text-[16px] leading-relaxed text-[var(--body)]">
           Send a link to <Contact className="text-[var(--ink)]" />. We're after playable instruments of your own design. Want a head start? Install one of the <a href={href("in-4")} className="text-[var(--ink)]">kits</a> and rework it.
         </p>
       </section>
