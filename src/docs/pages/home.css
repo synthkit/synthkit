@@ -462,9 +462,8 @@
 :where(.ch-page) .bd-item{position:relative;flex:none;display:flex;align-items:center;gap:22px}
 :where(.ch-page) .bd-run{gap:64px;padding-right:64px}
 :where(.ch-page) .bd-item a::after{content:"";position:absolute;inset:-18px -14px;border-radius:16px}
-:where(.ch-page) .bd-part{zoom:.4;opacity:.78;transition:opacity .2s;pointer-events:none}
+:where(.ch-page) .bd-part{zoom:.4;pointer-events:none}
 :where(.ch-page) .bd-item:hover a,:where(.ch-page) .bd-item a:focus-visible{color:var(--hp-ink)}
-:where(.ch-page) .bd-item:hover .bd-part,:where(.ch-page) .bd-item:focus-within .bd-part{opacity:1}
 :where(.ch-page) .bd-item a:focus-visible::after{outline:2px solid var(--hp-ink);outline-offset:0}
 :where(.ch-page) .bd-track{animation-duration:200s}
 @media (max-width:760px){:where(.ch-page) .bd-item{gap:14px}:where(.ch-page) .bd-run{gap:36px;padding-right:36px}:where(.ch-page) .bd-part{zoom:.3}}
@@ -510,3 +509,7 @@
 .ch-page .dm-light[data-neutral]{--k:30%}
 :root[data-theme=light] .ch-page .dm-light{--a:#d2cec7;--b:#e6e3dd;--k:80%;--pool:color-mix(in srgb,var(--light) 45%,#fff);--shade:rgb(70 60 48/.14)}
 :root[data-theme=light] .ch-page .dm-light[data-neutral]{--k:85%;--pool:#fffdf8}
+/* a footer letter's target is a layer of its own, from where the letter starts down to its foot, so the letter itself is
+   never clipped */
+.ch-page .fa-name button{position:relative;pointer-events:none}
+.ch-page .fa-name button::before{content:"";position:absolute;inset:var(--top,0) 0 0;pointer-events:auto}

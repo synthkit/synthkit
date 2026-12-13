@@ -38,7 +38,8 @@ export const SCENE_INFO: Record<Scene, { name: string; shows: string }> = {
 
 export const REDUCED = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 /* One clock for every scene on the page: a single animation frame loop, which stops when no scene is listening. A
-   screen out of view stops listening, so a page of many scenes only draws the ones you can see. */
+   screen out of view stops listening, so a page of many scenes only draws the ones you can see, and a page with no
+   scene in view runs no loop at all. */
 const listeners = new Set<() => void>()
 let clockNow = 0, clockStart = 0, clockFrame = 0
 const tickClock = (ms: number) => { clockNow = (ms - clockStart) / 1000; listeners.forEach((f) => f()); clockFrame = listeners.size ? requestAnimationFrame(tickClock) : 0 }
@@ -48,11 +49,14 @@ export function useSceneTime(ref: React.RefObject<Element | null>, hz: number) {
   React.useEffect(() => {
     const el = ref.current
     if (REDUCED || !el) return
-    let seen = false, last = -1
-    const listen = () => { if (!seen) return; const q = Math.floor(clockNow * hz); if (q !== last) { last = q; setT(clockNow) } }
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting })
-    io.observe(el); listeners.add(listen)
-    if (!clockFrame) { if (!clockStart) clockStart = performance.now(); clockFrame = requestAnimationFrame(tickClock) }
+    let last = -1
+    const listen = () => { const q = Math.floor(clockNow * hz); if (q !== last) { last = q; setT(clockNow) } }
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { listeners.delete(listen); return }
+      listeners.add(listen)
+      if (!clockFrame) { if (!clockStart) clockStart = performance.now(); clockFrame = requestAnimationFrame(tickClock) }
+    })
+    io.observe(el)
     return () => { io.disconnect(); listeners.delete(listen) }
   }, [hz])
   return t

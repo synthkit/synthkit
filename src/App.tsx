@@ -1,7 +1,7 @@
 import * as React from "react"
 import { SynthKit } from "@/lib/synthkit"
 import { Moon, Sun } from "lucide-react"
-import { ALL, PAGES, FULL, HOME, MOVED, PATHS, href, labelOf, pageAt, navigate } from "./docs/nav"
+import { ALL, PAGES, FULL, HOME, MOVED, PATHS, href, labelOf, pageAt, navigate, titleAt } from "./docs/nav"
 import { Search } from "./docs/search"
 import { Sections, Sidebar, Footer, NotFound, GitHubMark } from "./docs/shell"
 
@@ -121,7 +121,7 @@ export function App() {
   React.useEffect(() => setMenu(false), [id])
   /* The tab title: the page's own title, then the product. The home page is the product alone. Set before paint, so
      the tab never shows the title of the page before. */
-  React.useLayoutEffect(() => { document.title = location.pathname === "/" ? "SynthKit" : `${page ? page.title : "Page not found"} · SynthKit` }, [page])
+  React.useLayoutEffect(() => { document.title = titleAt(location.pathname) }, [page, id])
   const i = page ? PAGES.indexOf(page) : -1, prev = i < 0 ? undefined : PAGES[i - 1], next = i < 0 ? undefined : PAGES[i + 1]
   const PageView = ready && id ? VIEWS.get(id) : undefined
   const here = page?.id ?? ""
@@ -154,7 +154,7 @@ export function App() {
               </a>
             </span>
             <button type="button" className="lg:hidden h-[34px] rounded-[10px] px-3 text-[14px] font-medium border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu((m) => !m)}>{menu ? "Close" : "Menu"}</button>
-            {full && <a href={href("installation")} data-umami-event="Get started" className="ml-1 grid h-10 place-items-center whitespace-nowrap rounded-full bg-[var(--ink)] px-[17px] text-[15px] font-medium text-[var(--bg)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]">Get started</a>}
+            {full && <a href={href("installation")} data-umami-event="Get started" data-umami-event-at="header" className="ml-1 grid h-10 place-items-center whitespace-nowrap rounded-full bg-[var(--ink)] px-[17px] text-[15px] font-medium text-[var(--bg)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]">Get started</a>}
           </div>
         </div>
       </header>

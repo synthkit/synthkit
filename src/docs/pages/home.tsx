@@ -47,13 +47,24 @@ const GREEN = "#3fae5a", OCHRE = "#de9a16", SIGNAL = "#f0551f", BLUE = "#4f8df0"
    so the Gauge and the Meter move together. It holds still for reduced motion. */
 const AMPS = [1, 0.45, 0.8, 0.6, 0.95, 0.4, 0.7, 0.85]
 const levelAt = (t: number) => { const n = Math.floor(t / 480), into = t % 480; return 0.18 + 0.74 * AMPS[n % AMPS.length] * Math.exp(-into / 210) + 0.04 * Math.sin(t / 130) }
+/* Whether the stretch of page a moving specimen sits in is on screen. Off screen, the made-up level holds still, so the
+   page does no work for what nobody can see. Only pictures pause: nothing that makes a sound listens to this. */
+const InView = React.createContext(true)
+/** A block that tells the moving specimens inside it whether it is on screen. */
+function Seen({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [on, setOn] = React.useState(false)
+  React.useEffect(() => { const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: "200px" }); io.observe(ref.current!); return () => io.disconnect() }, [])
+  return <div ref={ref} {...props}><InView.Provider value={on}>{children}</InView.Provider></div>
+}
 function useLevel() {
+  const on = React.useContext(InView)
   const [v, setV] = React.useState(0.5)
   React.useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = setInterval(() => setV(levelAt(performance.now())), 50)
     return () => clearInterval(id)
-  }, [])
+  }, [on])
   return v
 }
 const LiveGauge = () => { const v = useLevel(); return <Gauge at="1,1" span="2x2" value={-16 + v * 19} peak={v > 0.86} label="VU" aria-label="Level" valueText="moving with the beat" /> }
@@ -99,7 +110,8 @@ const Chev = ({ down }: { down?: boolean }) => <svg className="ch-chev" data-dow
 /* the two buttons: filled for the one main action, which carries no chevron, and outlined for the rest, where a
    right chevron means the link leaves the page and a down chevron means it jumps. Each comes large or small. */
 const Btn = ({ href, down, small, children }: { href: string; down?: boolean; small?: boolean; children: React.ReactNode }) => <a className={`bt bt-line${small ? " bt-s" : ""}`} href={href}>{children}<Chev down={down} /></a>
-const Go = ({ small }: { small?: boolean }) => <a className={`bt bt-fill${small ? " bt-s" : ""}`} href="/docs/installation">Get started</a>
+/* `at` says which one was pressed, for the page's click counts */
+const Go = ({ small, at }: { small?: boolean; at: string }) => <a className={`bt bt-fill${small ? " bt-s" : ""}`} href="/docs/installation" data-umami-event="Get started" data-umami-event-at={at}>Get started</a>
 export const SHAPE = { ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "15px" }
 const ALL_COLORS = Object.keys(COLORS) as Color[], ALL_FINISHES = Object.keys(FINISHES) as Finish[]
 
@@ -272,7 +284,10 @@ function organ(midi: number, level = 0.045) {
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6); g.connect(input)
   for (const [mult, amp] of [[0.5, 0.45], [1, 1], [2, 0.5], [3, 0.2], [4, 0.1]]) { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = "sine"; o.frequency.value = f * mult; og.gain.value = amp; o.connect(og).connect(g); o.start(t); o.stop(t + 1.7) }
 }
-const NAME: [string, number][] = [["S", 50], ["y", 57], ["n", 62], ["t", 65], ["h", 69], ["K", 72], ["i", 74], ["t", 77]]
+/* each letter, the note it plays, and how far down its box the letter itself starts, in ems: its target starts
+   there, so a short letter (y, n) is not set off from the empty space over it. Only the target is trimmed; the letter
+   is drawn whole. */
+const NAME: [string, number, number][] = [["S", 50, 0.045], ["y", 57, 0.215], ["n", 62, 0.205], ["t", 65, 0.065], ["h", 69, 0.02], ["K", 72, 0.055], ["i", 74, 0.02], ["t", 77, 0.065]]
 const LAYERS: [string, [string, string][]][] = [
   ["Blocks", [["Keyboard", "/components/blocks/keyboard"], ["Keypad", "/components/blocks/keypad"], ["Pad bank", "/components/blocks/pad-bank"], ["Step grid", "/components/blocks/step-grid"]]],
   ["Kits", [["IN-1 Recorder", "/kits/in-1"], ["IN-2 Groovebox", "/kits/in-2"], ["IN-4 Synth", "/kits/in-4"], ["IN-5 Rubber synth", "/kits/in-5"]]],
@@ -311,6 +326,7 @@ const MORE: Record<string, React.ReactNode> = {
 export const specimen = (id: string) => MORE[id] ?? PARTS.find((p) => p.id === id)?.live
 function Band() {
   const box = React.useRef<HTMLDivElement>(null), track = React.useRef<HTMLDivElement>(null)
+  const [on, setOn] = React.useState(false)
   /* the band drifts on its own. Drag it and it follows the pointer, keeps the speed it was let go at, then eases back
      to its drift. It rests under the pointer, a sideways swipe on a trackpad moves it, and a drag never fires a link. */
   const st = React.useRef({ x: 0, v: 0, down: false, dragging: false, hover: false, px: 0, pt: 0, moved: 0, swallow: false })
@@ -327,7 +343,7 @@ function Band() {
       el.style.transform = `translate3d(${s.x.toFixed(2)}px,0,0)`
       raf = seen ? requestAnimationFrame(tick) : 0
     }
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick) } })
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; setOn(seen); if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick) } })
     io.observe(wrap)
     const wheel = (e: WheelEvent) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); s.x -= e.deltaX; s.v = -e.deltaX * 12 } }
     wrap.addEventListener("wheel", wheel, { passive: false })
@@ -357,7 +373,7 @@ function Band() {
     <div className="bd" role="group" aria-label="Every part" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") st.current.hover = true }} onPointerLeave={() => { st.current.hover = false }}
       onClickCapture={(e) => { if (st.current.swallow) { e.preventDefault(); e.stopPropagation() } }}>
-      <div className="bd-track" ref={track}>{run(false)}{run(true)}</div>
+      <div className="bd-track" ref={track}><InView.Provider value={on}>{run(false)}{run(true)}</InView.Provider></div>
     </div>
   )
 }
@@ -366,14 +382,14 @@ function HomeFooter() {
     <footer className="fa">
       <div className="fa-top">
         <div className="dt-head"><h2><b>Build your own instrument.</b> Installs with shadcn. The code is yours.</h2></div>
-        <div className="ch-go"><Go /><Btn href="/components">Browse the parts</Btn></div>
+        <div className="ch-go"><Go at="footer" /><Btn href="/components">Browse the parts</Btn></div>
       </div>
       <div className="fa-links">
         {FIVE.map(([h, items]) => <div key={h} className="fa-col"><small>{h}</small>{items.map(([i, path]) => <a key={i} href={path}>{i}</a>)}</div>)}
         <small className="fa-note">Free under MIT</small>
       </div>
       <div className="fa-name" role="group" aria-label="SynthKit. Each letter plays a note." style={{ ["--name" as string]: COLORS.signal.hex }}>
-        {NAME.map(([ch, midi], i) => <button key={i} type="button" aria-label={`${ch}, plays a note`} onPointerEnter={(e) => { if (e.pointerType === "mouse") organ(midi) }} onClick={() => organ(midi, 0.07)}>{ch}</button>)}
+        {NAME.map(([ch, midi, top], i) => <button key={i} type="button" style={{ ["--top" as string]: `${top}em` }} aria-label={`${ch}, plays a note`} onPointerEnter={(e) => { if (e.pointerType === "mouse") organ(midi) }} onClick={() => organ(midi, 0.07)}>{ch}</button>)}
       </div>
     </footer>
   )
@@ -381,7 +397,7 @@ function HomeFooter() {
 
 function AgCopy({ text }: { text: string }) {
   const [done, setDone] = React.useState(false)
-  return <button className="ag-copy" type="button" onClick={() => { navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1400) }}>{done ? "Copied" : "Copy"}</button>
+  return <button className="ag-copy" type="button" data-umami-event="Copy prompt" onClick={() => { navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1400) }}>{done ? "Copied" : "Copy"}</button>
 }
 export function HomePage() {
   const sun = 315
@@ -392,21 +408,21 @@ export function HomePage() {
       <header className="ch-hero">
         <h1>Synth controls for<br />your next project.</h1>
         <p>Keys, knobs, faders, pads and displays that look, move and feel like real hardware. Built for React.</p>
-        <div className="ch-go"><Go /><Btn href="#agent" down>Build with an agent</Btn></div>
+        <div className="ch-go"><Go at="hero" /><a className="bt bt-line" href="#agent" data-umami-event="Build with an agent">Build with an agent<Chev down /></a></div>
         <div className="ch-hero-kit"><Fit pad={0} max={1.12}><div style={{ ["--sk-canvas" as string]: "var(--hp-bg)" }}><SynthKit sun={sun}><Hero scene={null} shortcuts={false} sun={sun} /></SynthKit></div></Fit></div>
       </header>
 
       {/* the parts, from the grid: six squares to a row, hairlines between, each named and linked */}
       <section className="ch-parts" id="parts">
         <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b> Each one below is the real component, running. Press, turn and slide them.</h2><Btn href="/components" small>See all the parts</Btn></div>
-        <div className="ch-grid" style={shape}>
+        <Seen className="ch-grid" style={shape}>
           {PARTS.map((p) => (
             <div key={p.id} className="ch-cell" data-wide={p.wide || undefined} style={{ ["--tone" as string]: p.tone }}>
               <Fit pad={p.id === "keybed" ? 30 : 22} max={1.3}><SynthKit sun={sun}>{p.live}</SynthKit></Fit>
               <a href={`/components/${p.id}`}>{p.name}<Chev /></a>
             </div>
           ))}
-        </div>
+        </Seen>
       </section>
 
       <Demo />

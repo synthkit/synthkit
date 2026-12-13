@@ -228,7 +228,15 @@ export function pageAt(pathname: string): string | undefined {
 }
 
 /** Go to a page without reloading: the router (App.tsx) hears the popstate and renders it. */
+/** The tab title for a path: the page's own title, then the product. The home page is the product alone. */
+export function titleAt(pathname: string) {
+  const id = pageAt(pathname), page = ALL.find((p) => p.id === id)
+  return id === HOME ? "SynthKit" : `${page ? page.title : "Page not found"} · SynthKit`
+}
+/* The title is set with the address, before the page's code arrives, so a page view counted at the move carries the
+   new page's title and not the last one's. */
 export function navigate(to: string) {
   history.pushState(null, "", to)
+  document.title = titleAt(location.pathname)
   dispatchEvent(new PopStateEvent("popstate"))
 }
