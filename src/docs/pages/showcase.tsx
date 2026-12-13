@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Contact } from "@docs/contact"
 import { ALL, href } from "@docs/nav"
 import SHOWCASE from "@docs/showcase.json"
 
@@ -10,7 +11,6 @@ import SHOWCASE from "@docs/showcase.json"
    enough entries to need it, filters by those are a change to this page only. */
 type Entry = (typeof SHOWCASE.entries)[number]
 const PAGE = { title: "Showcase", lede: "Instruments people have built with SynthKit." }
-const EMAIL = "hello@synthkit.dev"
 const title = (id: string) => ALL.find((p) => p.id === id)?.title ?? id
 /* An entry's url is always a full URL. One we host lives under synthkit.dev/showcase and opens in place; one on the
    maker's own site opens in a new tab, and its link names that site. */
@@ -81,7 +81,7 @@ export function ShowcasePage() {
       <section className="mt-24 max-w-[620px] border-t border-[var(--line)] pt-10">
         <h2 className="m-0 text-[22px] font-semibold tracking-[-.02em] text-[var(--ink)]">Built something?</h2>
         <p className="mt-3 mb-0 text-[16px] leading-relaxed text-[var(--body)]">
-          Send a link to <a href={`mailto:${EMAIL}`} className="text-[var(--ink)]">{EMAIL}</a>. We're after playable instruments of your own design. Want a head start? Install one of the <a href={href("in-4")} className="text-[var(--ink)]">kits</a> and rework it.
+          Send a link to <Contact className="text-[var(--ink)]" />. We're after playable instruments of your own design. Want a head start? Install one of the <a href={href("in-4")} className="text-[var(--ink)]">kits</a> and rework it.
         </p>
       </section>
     </div>

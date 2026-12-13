@@ -3,12 +3,12 @@ import { AudioWaveform, Blocks, BookOpen, Boxes, ChevronRight, SlidersVertical, 
 import { NAV, SECTIONS, href, labelOf, listed, sectionOf, type Page } from "@docs/nav"
 import { Mark } from "@docs/mark"
 import { Full } from "@docs/full"
+import { Contact } from "@docs/contact"
 
 /* The site's frame: the header's sections, the shared sidebar, the footer and the 404. The pages themselves are in
    pages/; App.tsx routes between them. */
 
 const GITHUB = "https://github.com/synthkit/synthkit"
-const EMAIL = "hello@synthkit.dev"
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]"
 /* The sidebar's rows draw their focus ring inside the row: a group's rows sit in a box that clips what spills out of
    it (it slides open and shut), which cut an outside ring down to its top edge. */
@@ -178,31 +178,34 @@ export function Sidebar({ id, onNavigate, follow = true }: { id: string; onNavig
   )
 }
 
-/* The footer, on the full-width pages only (Home, the Editor, Showcase, the 404): four columns of links, quiet, in the
-   docs' own tokens. The docs pages, with the sidebar, have none. */
+/* The footer's links: six short columns that say what SynthKit holds, then the licence and where to write. One list
+   for every page that has a footer (Home, the Editor, Showcase, the 404); the docs pages, with the sidebar, have none.
+   The home page sets its closing line above these and its name below. */
 const COLUMNS: [string, [string, string][]][] = [
-  ["Library", [["Parts", href("components")], ["Blocks", href("keyboard")], ["Kits", href("in-4")], ["Audio", href("basics")], ["Editor", href("editor")], ["Showcase", href("showcase")]]],
-  ["Docs", [["Get started", href("introduction")], ["Guides", href("building")], ["Reference", href("tokens")], ["Glossary", href("glossary")]]],
-  ["For agents", [["Registry", href("installation", "registry")], ["llms.txt", "/llms.txt"], ["llms-full.txt", "/llms-full.txt"]]],
-  ["SynthKit", [["GitHub", GITHUB], [EMAIL, `mailto:${EMAIL}`]]],
+  ["Parts", [["Controls", href("components", "controls")], ["Readouts", href("components", "readouts")], ["Building pieces", href("components", "building-pieces")], ["All parts", href("components")]]],
+  ["Blocks", [["Keyboard", href("keyboard")], ["Keypad", href("keypad")], ["Pad bank", href("pad-bank")], ["Step grid", href("step-grid")]]],
+  ["Kits", [["IN-1 Recorder", href("in-1")], ["IN-2 Groovebox", href("in-2")], ["IN-4 Synth", href("in-4")], ["IN-5 Rubber synth", href("in-5")]]],
+  ["Audio", [["Basics", href("basics")], ["Engines", href("engines")], ["MIDI", href("midi")], ["Plugins and hardware", href("plugins-and-hardware")]]],
+  ["Docs", [["Get started", href("introduction")], ["Guides", href("building")], ["Reference", href("tokens")], ["GitHub", GITHUB]]],
+  ["More", [["Showcase", href("showcase")], ["Editor", href("editor")], ["llms.txt", "/llms.txt"], ["llms-full.txt", "/llms-full.txt"]]],
 ]
-export function Footer() {
+const LABEL = "font-['Azeret_Mono',monospace] text-[12px] font-medium uppercase leading-[1.3] tracking-[.1em] text-[var(--ink2)]"
+const LINK = `rounded-sm text-[15px] leading-[1.4] text-[var(--body)] no-underline transition-colors duration-150 hover:text-[var(--ink)] ${focus}`
+export function FooterLinks() {
   return (
-    <footer className="border-t border-[var(--line)]">
-      <div className="mx-auto grid max-w-[1584px] grid-cols-2 gap-x-6 gap-y-8 px-4 py-12 sm:px-6 md:grid-cols-4">
-        {COLUMNS.map(([head, links]) => (
-          <div key={head}>
-            <h2 className="m-0 mb-3 font-mono text-[11px] font-medium uppercase tracking-[.12em] text-[var(--ink2)]">{head}</h2>
-            <ul className="m-0 list-none space-y-2 p-0 text-[14px]">
-              {links.map(([name, to]) => (
-                <li key={name}><a href={to} className={`rounded-sm text-[var(--body)] no-underline hover:text-[var(--ink)] ${focus}`}>{name}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </footer>
+    <div className="mx-5 grid grid-cols-2 gap-x-7 gap-y-9 border-t border-[var(--line)] pt-10 md:mx-[max(40px,calc((100vw-1248px)/2))] md:grid-cols-3 lg:grid-cols-6">
+      {COLUMNS.map(([head, links]) => (
+        <div key={head} className="flex min-w-0 flex-col gap-[9px]">
+          <h2 className={`m-0 mb-[13px] ${LABEL}`}>{head}</h2>
+          {links.map(([name, to]) => <a key={name} href={to} className={LINK}>{name}</a>)}
+        </div>
+      ))}
+      <p className={`col-span-full m-0 mt-11 ${LABEL}`}>Free under MIT<span aria-hidden className="mx-3">·</span><Contact className={`rounded-sm text-inherit no-underline transition-colors duration-150 hover:text-[var(--ink)] ${focus}`} /></p>
+    </div>
   )
+}
+export function Footer() {
+  return <footer className="mt-24 pb-16"><FooterLinks /></footer>
 }
 
 /** The page for a path that isn't one. */

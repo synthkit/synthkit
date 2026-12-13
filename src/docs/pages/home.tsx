@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Maximize2 } from "lucide-react"
 import { Modal } from "@docs/modal"
+import { FooterLinks } from "@docs/shell"
 import { SynthKit, COLORS, FINISHES, audioContext, shadeOf, type Color, type Finish, type Material } from "@/lib/synthkit"
 import { Glyph } from "@/lib/glyphs"
 import { Case } from "@/components/synthkit/case"
@@ -93,7 +94,6 @@ const PARTS: Part[] = [
 const SETUP = `Read https://synthkit.dev/llms-full.txt and follow its install steps. Then build this with SynthKit parts, make it play, and fix any SynthKit warnings in the console:
 
 `
-const GITHUB = "https://github.com/synthkit/synthkit"
 /* scales what it holds to fit its cell, so every part sits in its cell with the same margin */
 function Fit({ pad = 40, max = 1.25, children }: { pad?: number; max?: number; children: React.ReactNode }) {
   const box = React.useRef<HTMLDivElement>(null), inner = React.useRef<HTMLDivElement>(null)
@@ -288,14 +288,6 @@ function organ(midi: number, level = 0.045) {
    there, so a short letter (y, n) is not set off from the empty space over it. Only the target is trimmed; the letter
    is drawn whole. */
 const NAME: [string, number, number][] = [["S", 50, 0.045], ["y", 57, 0.215], ["n", 62, 0.205], ["t", 65, 0.065], ["h", 69, 0.02], ["K", 72, 0.055], ["i", 74, 0.02], ["t", 77, 0.065]]
-const LAYERS: [string, [string, string][]][] = [
-  ["Blocks", [["Keyboard", "/components/blocks/keyboard"], ["Keypad", "/components/blocks/keypad"], ["Pad bank", "/components/blocks/pad-bank"], ["Step grid", "/components/blocks/step-grid"]]],
-  ["Kits", [["IN-1 Recorder", "/kits/in-1"], ["IN-2 Groovebox", "/kits/in-2"], ["IN-4 Synth", "/kits/in-4"], ["IN-5 Rubber synth", "/kits/in-5"]]],
-  ["Audio", [["Basics", "/audio"], ["Engines", "/audio/engines"], ["MIDI", "/audio/midi"], ["Plugins and hardware", "/audio/plugins-and-hardware"]]],
-  ["Docs", [["Get started", "/docs"], ["Guides", "/docs/guides"], ["Reference", "/docs/reference"], ["GitHub", GITHUB]]],
-]
-const FIVE: [string, [string, string][]][] = [["Parts", [["Controls", "/components#controls"], ["Readouts", "/components#readouts"], ["Building pieces", "/components#building-pieces"], ["All parts", "/components"]]], ...LAYERS]
-
 /* ── The band: every part by name in one slow line across the page, with a small live part after some of them. It sits
    between the agent section and the footer, pauses under the pointer, and holds still for reduced motion. ── */
 const BAND: [string, string, boolean?][] = [
@@ -384,10 +376,7 @@ function HomeFooter() {
         <div className="dt-head"><h2><b>Build your own instrument.</b> Installs with shadcn. The code is yours.</h2></div>
         <div className="ch-go"><Go at="footer" /><Btn href="/components">Browse the parts</Btn></div>
       </div>
-      <div className="fa-links">
-        {FIVE.map(([h, items]) => <div key={h} className="fa-col"><small>{h}</small>{items.map(([i, path]) => <a key={i} href={path}>{i}</a>)}</div>)}
-        <small className="fa-note">Free under MIT</small>
-      </div>
+      <div className="fa-foot"><FooterLinks /></div>
       <div className="fa-name" role="group" aria-label="SynthKit. Each letter plays a note." style={{ ["--name" as string]: COLORS.signal.hex }}>
         {NAME.map(([ch, midi, top], i) => <button key={i} type="button" style={{ ["--top" as string]: `${top}em` }} aria-label={`${ch}, plays a note`} onPointerEnter={(e) => { if (e.pointerType === "mouse") organ(midi) }} onClick={() => organ(midi, 0.07)}>{ch}</button>)}
       </div>

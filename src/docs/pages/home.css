@@ -18,7 +18,7 @@
   color-scheme:light;
 }
 /* the site's own tokens take the page's colours while it is open, so the header over it sits on the same ground */
-[data-page=home]{--bg:var(--hp-bg);--ink:var(--hp-ink);--ink2:var(--hp-ink2);--line:var(--hp-line);background:var(--hp-bg)}
+[data-page=home]{--bg:var(--hp-bg);--ink:var(--hp-ink);--ink2:var(--hp-ink3);--body:var(--hp-ink2);--line:var(--hp-line);background:var(--hp-bg)}
 /* the page runs under the fixed header, which is glass over its first screen */
 .ch-page{margin-top:-56px;font:16px/1.4 Archivo,system-ui,sans-serif;background:var(--hp-bg);color:var(--hp-ink)}
 :where(.ch-page) a{color:inherit}
@@ -197,11 +197,6 @@
 :where(.ch-page) .fa-top h2{margin:0;font-weight:600;font-size:clamp(40px,4.7vw,68px);line-height:1;letter-spacing:-.04em}
 :where(.ch-page) .fa-top p{margin:22px 0 0;font-size:20px;color:var(--hp-ink2)}
 :where(.ch-page) .fa-top .ch-go{margin-top:34px;justify-content:flex-start}
-:where(.ch-page) .fa-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:32px;margin:64px var(--gut) 0;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--hp-ink) 10%,transparent)}
-:where(.ch-page) .fa-links>div{display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--hp-ink2)}
-:where(.ch-page) .fa-links small{font:500 11px/1.3 "Azeret Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--hp-ink3);margin-bottom:6px}
-:where(.ch-page) .fa-links a{color:inherit;text-decoration:none;transition:color .15s}
-:where(.ch-page) .fa-links a:hover{color:var(--hp-ink)}
 /* the name: the whole word fits the width, and the page edge crops its foot */
 :where(.ch-page) .fa-name{display:flex;justify-content:center;height:19.6vw;margin-top:1vw;font:700 25.6vw/.82 Archivo,sans-serif;letter-spacing:-.055em;white-space:nowrap;transition:color .35s;user-select:none}
 :where(.ch-page) .fa-name button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.3,.4,1),filter .25s}
@@ -224,7 +219,6 @@
   :where(.ch-page) .dm-swatches button{width:38px;height:38px}
   :where(.ch-page) .dm-toggles button{font-size:16px;padding:15px 20px}
   :where(.ch-page) .fa-top{padding:72px 20px 0}
-  :where(.ch-page) .fa-links{grid-template-columns:repeat(2,minmax(0,1fr));margin:44px 20px 0}
 }
 
 /* a hovered letter */
@@ -270,7 +264,6 @@
 .ch-page .ag-cards p{font-weight:400;font-size:17px;line-height:1.5;color:var(--hp-ink2)}
 .ch-page .ag-cards b{font-weight:500;color:var(--hp-ink)}
 .ch-page .ch-cell>a{font-weight:500;font-size:15px;line-height:1.4}
-.ch-page .fa-links a{font-weight:400;font-size:15px;line-height:1.4}
 .ch-page .ag-prompt pre{font-size:16px;line-height:1.7}
 /* buttons: filled and outlined, large and small */
 :where(.ch-page) .bt{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:52px;padding:0 24px;border-radius:999px;font:500 16px/1 Archivo,sans-serif;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,box-shadow .15s,color .15s}
@@ -301,7 +294,6 @@
 .ch-page .ag-cards p:last-child{border-right:0;padding-right:var(--gut)}
 .ch-page .ag-prompt{margin:0 calc(var(--gut) * -1);padding:32px var(--gut) 40px;border-radius:0}
 .ch-page .fa{margin-top:0;border-top:0}
-.ch-page .fa-links{border-top:1px solid var(--hp-line)}
 /* spacing: one section padding, one gap from heading to content, one gutter */
 .ch-page .ch-hero{padding:168px var(--gut) 0}
 .ch-page .ch-hero-kit{width:100%}
@@ -310,7 +302,6 @@
 .ch-page .sy-pad{padding:0 var(--gut)}
 .ch-page .dm-sec,.ch-page .ag{padding:var(--sy-sec) var(--gut) 0}
 .ch-page .fa-top{padding:var(--sy-sec) var(--gut) 0}
-.ch-page .fa-links{margin-top:var(--sy-gap)}
 /* accent: Signal is the brand colour; gold is only the sun */
 @media (max-width:1160px){
   .ch-page .dm{grid-template-columns:1fr;height:auto}
@@ -328,7 +319,6 @@
   .ch-page .dm-panel{padding:28px var(--gut) 32px;min-height:460px}
   .ch-page .ch-go{flex-wrap:wrap}
   .ch-page .ag-prompt pre{font-size:14px}
-  .ch-page .fa-links{margin-left:var(--gut);margin-right:var(--gut)}
 }
 
 /* ── each container keeps its own rounded layout inside that keyline ── */
@@ -375,9 +365,8 @@
 .ch-page .ag{padding-bottom:var(--sy-sec)}
 .ch-page .fa{border-top:1px solid var(--hp-line)}
 .ch-page .fa-top{padding-top:176px}
-.ch-page .fa-links{margin-top:112px;padding-top:40px}
 .ch-page .fa-name{margin-top:136px}
-@media (max-width:760px){.ch-page .fa-top{padding-top:96px}.ch-page .fa-links{margin-top:64px}.ch-page .fa-name{margin-top:72px}}
+@media (max-width:760px){.ch-page .fa-top{padding-top:96px}.ch-page .fa-name{margin-top:72px}}
 
 /* the colour swatches are samples of the real surface, as on the docs' materials page */
 :where(.ch-page) .dm-swatches button{background:none}
@@ -427,17 +416,6 @@
 @media (prefers-reduced-motion:reduce){:where(.ch-page) .dm-thumb{transition:none}}
 
 /* the footer's contents: the parts list on the left, then the other layers, a keyline between */
-.ch-page .fa-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:0;margin:112px var(--gut) 0;padding-top:40px;border-top:1px solid var(--hp-line)}
-.ch-page .fa-links small{font:500 11px/1.3 "Azeret Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--hp-ink3);margin:0}
-.ch-page .fa-links a{font-weight:400;font-size:15px;line-height:1.4;color:var(--hp-ink2);text-decoration:none;transition:color .15s}
-.ch-page .fa-links a:hover{color:var(--hp-ink)}
-.ch-page .fa-links .fa-note{grid-column:1/-1;margin-top:44px}
-@media (max-width:1160px){
-  .ch-page .fa-links{grid-template-columns:1fr}
-}
-@media (max-width:760px){
-  .ch-page .fa-links{margin:64px var(--gut) 0}
-}
 
 /* ── the band of part names ── */
 :where(.ch-page) .bd{overflow:hidden;border-top:1px solid var(--hp-line);padding:44px 0}
@@ -452,11 +430,7 @@
 .ch-page .ag{padding-bottom:var(--sy-sec)}
 .ch-page .fa{border-top:1px solid var(--hp-line)}
 /* the footer: five short columns */
-.ch-page .fa-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 28px}
-.ch-page .fa-links>.fa-col{display:flex;flex-direction:column;gap:9px;min-width:0}
-.ch-page .fa-links>.fa-col>small{margin-bottom:13px}
-@media (max-width:1000px){.ch-page .fa-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.ch-page .fa-links{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.ch-page) .bd{padding:28px 0}:where(.ch-page) .bd-run{gap:28px;padding-right:28px}:where(.ch-page) .bd-part{zoom:.3}}
+@media (max-width:760px){:where(.ch-page) .bd{padding:28px 0}:where(.ch-page) .bd-run{gap:28px;padding-right:28px}:where(.ch-page) .bd-part{zoom:.3}}
 
 /* each item in the band is one target: the name, and its image beside it */
 :where(.ch-page) .bd-item{position:relative;flex:none;display:flex;align-items:center;gap:22px}
@@ -491,7 +465,7 @@
 @media (max-width:1160px){.ch-page .dm{height:auto}.ch-page.dm-full .dm{height:auto;min-height:100%}}
 @media (max-width:760px){.ch-page .dm-panel{padding:22px 22px 28px;min-height:0}.ch-page .dm-bar{margin-bottom:24px}.ch-page .dm-opts{margin-top:24px}}
 /* small labels are never under 12px */
-.ch-page .dm-opts>small,.ch-page .fa-links small,.ch-page .ag-prompt small,.ch-page .ag-copy,.ch-page .fa-note{font-size:12px}
+.ch-page .dm-opts>small,.ch-page .ag-prompt small,.ch-page .ag-copy{font-size:12px}
 /* the expand button is a round twin of the switch beside it: the same height and ground, and it fills as the chosen
    setting does when pointed at */
 .ch-page .dm-x{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--hp-ink2);background:color-mix(in srgb,var(--hp-ink) 8%,transparent);transition:background .2s,color .2s}
@@ -513,3 +487,11 @@
    never clipped */
 .ch-page .fa-name button{position:relative;pointer-events:none}
 .ch-page .fa-name button::before{content:"";position:absolute;inset:var(--top,0) 0 0;pointer-events:auto}
+/* the shared footer links sit under the closing line, with room above */
+.ch-page .fa-foot{margin-top:112px}
+@media (max-width:760px){.ch-page .fa-foot{margin-top:64px}}
+/* the shared links keep their own colours here: the page's rule that a link takes its parent's colour would lift them */
+.ch-page .fa-foot a{color:var(--body)}
+.ch-page .fa-foot a:hover{color:var(--ink)}
+.ch-page .fa-foot p a{color:inherit}
+.ch-page .fa-foot p a:hover{color:var(--ink)}

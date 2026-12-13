@@ -1,6 +1,6 @@
 /* The SynthKit icon: a fluted knob seen from straight above, drawn flat. One Signal shape with fourteen rounded
-   flutes, and a dark dot for its pointer. Writes public/favicon.svg (also the header logo) and the PNGs browsers and
-   phones ask for. Run: node scripts/icon.mjs */
+   flutes, and a dark dot for its pointer. Writes public/favicon.svg (also the header logo), the PNGs browsers and
+   phones ask for, and favicon.ico. Run: node scripts/icon.mjs */
 import fs from "node:fs"
 import path from "node:path"
 import { chromium } from "playwright"
@@ -33,4 +33,13 @@ for (const [file, size, bg, pad] of [["favicon-32.png", 32, "transparent", 0], [
   await p.screenshot({ path: path.join(out, file), omitBackground: bg === "transparent" })
 }
 await b.close()
-console.log("wrote public/favicon.svg, favicon-32.png, apple-touch-icon.png")
+/* favicon.ico: what a browser asks for at the site's root when a page names no icon of its own, as a Showcase build
+   served from another project does. An .ico may hold a PNG as it is: a six-byte header, one sixteen-byte entry, then
+   the 32px PNG. */
+const png = fs.readFileSync(path.join(out, "favicon-32.png")), head = Buffer.alloc(22)
+head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4)            // an icon file, holding one image
+head.writeUInt8(32, 6); head.writeUInt8(32, 7)                // 32 by 32
+head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12)         // one plane, 32 bits a pixel
+head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18) // the PNG's length, and where it starts
+fs.writeFileSync(path.join(out, "favicon.ico"), Buffer.concat([head, png]))
+console.log("wrote public/favicon.svg, favicon-32.png, apple-touch-icon.png, favicon.ico")
