@@ -4,6 +4,11 @@
   box-sizing:border-box;width:320px;height:100%;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-content:start;
   overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--cm-card);box-shadow:var(--cm-shadow);text-align:left}
 [data-theme=dark] .cm{--cm-card:#232325;--cm-shadow:0 4px 14px rgba(0,0,0,.4)}
+/* in the closed stack, each one further back is fainter and casts no shadow, so the three behind fade out and the
+   front one is the only thing to read. Opened out, they are all whole. */
+.cm{transition:opacity .25s,box-shadow .25s}
+[data-sonner-toast][data-front=false][data-expanded=false] .cm{opacity:calc(.62 - var(--toasts-before) * .2);box-shadow:none;
+  max-height:var(--front-toast-height)}
 .cm>*{transition:opacity .2s}
 [data-sonner-toast][data-front=false][data-expanded=false] .cm>*{opacity:0}
 .cm p{margin:0;font-size:14px;line-height:20px;font-weight:500;color:var(--ink)}
