@@ -1,0 +1,14 @@
+/* A comment's toast (comments.tsx): the comment, who said it, and a cross. It takes the page's own ink and keyline; the
+   card is a step lighter than the ground. It fills the height the stack gives it, so one behind shows only its top edge. */
+.cm{--cm-card:#f7f5f2;--cm-shadow:0 4px 14px rgba(0,0,0,.08);
+  box-sizing:border-box;width:320px;height:100%;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-content:start;
+  overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--cm-card);box-shadow:var(--cm-shadow);text-align:left}
+[data-theme=dark] .cm{--cm-card:#232325;--cm-shadow:0 4px 14px rgba(0,0,0,.4)}
+.cm>*{transition:opacity .2s}
+[data-sonner-toast][data-front=false][data-expanded=false] .cm>*{opacity:0}
+.cm p{margin:0;font-size:14px;line-height:20px;font-weight:500;color:var(--ink)}
+.cm a{grid-column:1;justify-self:start;display:flex;align-items:center;gap:2px;border-radius:4px;font-size:13px;line-height:18px;color:var(--ink2)}
+.cm a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cm-x{display:grid;align-self:start;margin:-5px -7px;padding:8px;border-radius:7px;color:var(--ink2);cursor:pointer}
+.cm-x:hover{color:var(--ink);background:color-mix(in oklab,var(--ink) 8%,transparent)}
+.cm-x:focus-visible,.cm a:focus-visible{outline:2px solid var(--sk-active);outline-offset:-2px}

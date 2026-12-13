@@ -388,11 +388,26 @@ function AgCopy({ text }: { text: string }) {
   const [done, setDone] = React.useState(false)
   return <button className="ag-copy" type="button" data-umami-event="Copy prompt" onClick={() => { navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1400) }}>{done ? "Copied" : "Copy"}</button>
 }
+/* The comments (comments.tsx) are for a desktop only: a wide window with a mouse. Anything else never loads them. */
+const Comments = React.lazy(() => import("@docs/comments"))
+const DESK = "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
+function useDesk() {
+  const [on, set] = React.useState(false)
+  React.useEffect(() => {
+    const m = matchMedia(DESK), f = () => set(m.matches)
+    f(); m.addEventListener("change", f)
+    return () => m.removeEventListener("change", f)
+  }, [])
+  return on
+}
+
 export function HomePage() {
   const sun = 315
   /* every part example on the page: 10px corners in a 15px frame */
   const shape = { ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "15px" }
+  const desk = useDesk()
   return (
+    <>
     <div className="ch-page">
       <header className="ch-hero">
         <h1>Synth controls for<br />your next project.</h1>
@@ -433,6 +448,8 @@ export function HomePage() {
       <Band />
       <HomeFooter />
     </div>
+    {desk && <React.Suspense fallback={null}><Comments /></React.Suspense>}
+    </>
   )
 }
 
