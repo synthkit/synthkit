@@ -16,6 +16,25 @@ const focusIn = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-v
 /* Navigation motion: colours ease in, groups slide open and shut, all on one ease-out. Reduced motion turns it off. */
 const ease = "ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none"
 
+/* The star count is asked for once a page load, and shared by every GitHub link on the page. */
+let asked: Promise<number | undefined> | undefined
+const stars = () => (asked ??= fetch("/api/stars").then((r) => r.json()).then((d: { stargazers_count?: unknown }) => (typeof d.stargazers_count === "number" ? d.stargazers_count : undefined)).catch(() => undefined))
+const short = (n: number) => (n < 1000 ? String(n) : `${(n / 1000).toFixed(n < 10000 ? 1 : 0).replace(/\.0$/, "")}k`)
+
+/** The header's link to the repository: GitHub's mark, and beside it how many stars the repository has. Until the
+    count is known, or if it can't be had, the mark stands alone. */
+export function GitHubLink() {
+  const [n, set] = React.useState<number>()
+  React.useEffect(() => { let on = true; void stars().then((v) => { if (on) set(v) }); return () => { on = false } }, [])
+  return (
+    <a href={GITHUB} aria-label={n === undefined ? "SynthKit on GitHub" : `SynthKit on GitHub, ${n} ${n === 1 ? "star" : "stars"}`} data-umami-event="GitHub"
+      className={`flex h-[34px] min-w-[34px] items-center justify-center gap-1.5 rounded-[10px] border border-[var(--line)] text-[var(--ink2)] no-underline hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)] ${n === undefined ? "" : "px-2.5"}`}>
+      <GitHubMark size={16} />
+      {n !== undefined && <span className="text-[13px] font-medium tabular-nums">{short(n)}</span>}
+    </a>
+  )
+}
+
 export function GitHubMark({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden>

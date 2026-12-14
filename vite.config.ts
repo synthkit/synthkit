@@ -209,4 +209,7 @@ export default defineConfig({
     { find: /^@site\/(.*)$/, replacement: path.resolve(__dirname, "src/$1") },
   ] },
   build: { outDir: "dist", assetsDir: "assets" },
+  /* On the site /api/stars is an edge function (netlify/edge-functions/stars.ts). Here it goes straight to GitHub,
+     which answers with the same field. */
+  server: { proxy: { "/api/stars": { target: "https://api.github.com", changeOrigin: true, rewrite: () => "/repos/synthkit/synthkit" } } },
 })

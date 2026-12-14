@@ -3,7 +3,7 @@ import { SynthKit } from "@/lib/synthkit"
 import { Moon, Sun } from "lucide-react"
 import { ALL, PAGES, FULL, HOME, MOVED, PATHS, href, labelOf, pageAt, navigate, titleAt } from "./docs/nav"
 import { Search } from "./docs/search"
-import { Sections, Sidebar, Footer, NotFound, GitHubMark } from "./docs/shell"
+import { Sections, Sidebar, Footer, NotFound, GitHubLink } from "./docs/shell"
 
 /* feedback pins, on the preview site only: a plain build leaves the whole module out */
 const Feedback = __SK_FEEDBACK__ ? React.lazy(() => import("./docs/feedback").then((m) => ({ default: m.Feedback }))) : null
@@ -148,10 +148,7 @@ export function App() {
             {Feedback && page && <React.Suspense fallback={null}><Feedback page={page.id} /></React.Suspense>}
             <span className="hidden lg:contents">
               <ThemeToggle />
-              <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub"
-                className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
-                <GitHubMark size={16} />
-              </a>
+              <GitHubLink />
             </span>
             <button type="button" className="lg:hidden h-[34px] rounded-[10px] px-3 text-[14px] font-medium border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu((m) => !m)}>{menu ? "Close" : "Menu"}</button>
             {full && <a href={href("installation")} data-umami-event="Get started" data-umami-event-at="header" className="ml-1 grid h-10 place-items-center whitespace-nowrap rounded-full bg-[var(--ink)] px-[17px] text-[15px] font-medium text-[var(--bg)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]">Get started</a>}
@@ -163,7 +160,7 @@ export function App() {
         <div id="mnav" className="lg:hidden fixed inset-0 top-14 z-20 overflow-y-auto overscroll-contain bg-[var(--bg)] px-4 py-6">
           <div className="mb-6"><Sections id={here} stacked onNavigate={() => setMenu(false)} />
             <div className="mt-4 flex items-center gap-2"><ThemeToggle />
-              <a href="https://github.com/synthkit/synthkit" aria-label="SynthKit on GitHub" data-umami-event="GitHub" className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]"><GitHubMark size={16} /></a>
+              <GitHubLink />
             </div>
           </div>
           {/* the sidebar's pages are listed only on the pages that have a sidebar */}
