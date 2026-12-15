@@ -212,14 +212,14 @@ const LABEL = "font-['Azeret_Mono',monospace] text-[12px] font-medium uppercase 
 const LINK = `rounded-sm text-[15px] leading-[1.4] text-[var(--body)] no-underline transition-colors duration-150 hover:text-[var(--ink)] ${focus}`
 export function FooterLinks() {
   return (
-    <div className="mx-5 grid grid-cols-2 gap-x-7 gap-y-9 border-t border-[var(--line)] pt-10 md:mx-[max(40px,calc((100vw-1248px)/2))] md:grid-cols-3 lg:grid-cols-6">
+    <div className="mx-5 grid grid-cols-2 gap-x-7 gap-y-12 border-t border-[var(--line)] pt-14 md:mx-[max(40px,calc((100vw-1248px)/2))] md:grid-cols-3 lg:grid-cols-6">
       {COLUMNS.map(([head, links]) => (
-        <div key={head} className="flex min-w-0 flex-col gap-[9px]">
-          <h2 className={`m-0 mb-[13px] ${LABEL}`}>{head}</h2>
+        <div key={head} className="flex min-w-0 flex-col gap-[14px]">
+          <h2 className={`m-0 mb-[10px] ${LABEL}`}>{head}</h2>
           {links.map(([name, to]) => <a key={name} href={to} className={LINK}>{name}</a>)}
         </div>
       ))}
-      <p className={`col-span-full m-0 mt-11 ${LABEL}`}>Free under MIT<span aria-hidden className="mx-3">·</span><Contact className={`rounded-sm text-inherit no-underline transition-colors duration-150 hover:text-[var(--ink)] ${focus}`} /></p>
+      <p className={`col-span-full m-0 mt-2 ${LABEL}`}>Free under MIT<span aria-hidden className="mx-3">·</span><Contact className={`rounded-sm text-inherit no-underline transition-colors duration-150 hover:text-[var(--ink)] ${focus}`} /></p>
     </div>
   )
 }

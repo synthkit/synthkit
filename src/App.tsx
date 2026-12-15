@@ -166,7 +166,7 @@ export function App() {
               <GitHubLink />
             </span>
             <button type="button" className="lg:hidden h-[34px] rounded-[10px] px-3 text-[14px] font-medium border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu((m) => !m)}>{menu ? "Close" : "Menu"}</button>
-            {full && <a href={href("installation")} data-umami-event="Get started" data-umami-event-at="header" className="ml-1 grid h-10 place-items-center whitespace-nowrap rounded-full bg-[var(--ink)] px-[17px] text-[15px] font-medium text-[var(--bg)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]">Get started</a>}
+            {full && <a href={href("installation")} data-umami-event="Get started" data-umami-event-at="header" className="ml-1 grid h-10 place-items-center whitespace-nowrap rounded-full bg-[var(--ink)] px-4 text-[15px] font-medium text-[var(--bg)] no-underline hover:bg-[color-mix(in_srgb,var(--ink)_86%,var(--bg))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sk-active)]">Get started</a>}
           </div>
         </div>
       </header>

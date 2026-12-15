@@ -193,10 +193,6 @@
 :where(.ch-page) .dm button:focus-visible{outline:2px solid var(--hp-ink);outline-offset:4px}
 /* ── the footer ── */
 :where(.ch-page) .fa{overflow:clip;border-top:1px solid color-mix(in srgb,var(--hp-ink) 8%,transparent);margin-top:60px}
-:where(.ch-page) .fa-top{padding:110px var(--gut) 0;scroll-margin-top:40px}
-:where(.ch-page) .fa-top h2{margin:0;font-weight:600;font-size:clamp(40px,4.7vw,68px);line-height:1;letter-spacing:-.04em}
-:where(.ch-page) .fa-top p{margin:22px 0 0;font-size:20px;color:var(--hp-ink2)}
-:where(.ch-page) .fa-top .ch-go{margin-top:34px;justify-content:flex-start}
 /* the name: the whole word fits the width, and the page edge crops its foot */
 :where(.ch-page) .fa-name{display:flex;justify-content:center;height:19.6vw;margin-top:1vw;font:700 25.6vw/.82 Archivo,sans-serif;letter-spacing:-.055em;white-space:nowrap;transition:color .35s;user-select:none}
 :where(.ch-page) .fa-name button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .45s cubic-bezier(.2,1.3,.4,1),filter .25s}
@@ -218,7 +214,6 @@
   :where(.ch-page) .dm-swatches{grid-template-columns:repeat(6,38px);gap:14px}
   :where(.ch-page) .dm-swatches button{width:38px;height:38px}
   :where(.ch-page) .dm-toggles button{font-size:16px;padding:15px 20px}
-  :where(.ch-page) .fa-top{padding:72px 20px 0}
 }
 
 /* a hovered letter */
@@ -301,7 +296,6 @@
 .ch-page .ch-parts .ch-grid{margin-top:var(--sy-gap)}
 .ch-page .sy-pad{padding:0 var(--gut)}
 .ch-page .dm-sec,.ch-page .ag{padding:var(--sy-sec) var(--gut) 0}
-.ch-page .fa-top{padding:var(--sy-sec) var(--gut) 0}
 /* accent: Signal is the brand colour; gold is only the sun */
 @media (max-width:1160px){
   .ch-page .dm{grid-template-columns:1fr;height:auto}
@@ -364,9 +358,8 @@
 /* the footer stands apart from the section above it: a full-width keyline, then room */
 .ch-page .ag{padding-bottom:var(--sy-sec)}
 .ch-page .fa{border-top:1px solid var(--hp-line)}
-.ch-page .fa-top{padding-top:176px}
 .ch-page .fa-name{margin-top:136px}
-@media (max-width:760px){.ch-page .fa-top{padding-top:96px}.ch-page .fa-name{margin-top:72px}}
+@media (max-width:760px){.ch-page .fa-name{margin-top:72px}}
 
 /* the colour swatches are samples of the real surface, as on the docs' materials page */
 :where(.ch-page) .dm-swatches button{background:none}
@@ -498,3 +491,19 @@
 .ch-page .fa-foot a:hover{color:var(--ink)}
 .ch-page .fa-foot p a{color:inherit}
 .ch-page .fa-foot p a:hover{color:var(--ink)}
+
+/* The page ends on the agent section, then the band of parts between two rules, then the footer links. On this
+   page the band's lower rule closes the page, so the links drop the rule they carry on other pages. */
+.ch-page .bd{border-top:1px solid var(--hp-line);border-bottom:1px solid var(--hp-line)}
+.ch-page .fa-foot>div{border-top:0;padding-top:0}
+.ch-page .ag{padding-bottom:72px}
+.ch-page .fa{border-top:0}
+.ch-page .fa-foot{margin-top:72px}
+@media (max-width:760px){.ch-page .ag{padding-bottom:48px}.ch-page .fa-foot{margin-top:48px}}
+/* On a phone the hero headline balances itself, and the two buttons stack at one width. */
+@media (max-width:760px){
+  .ch-page .ch-hero h1 br{display:none}
+  .ch-page .ch-hero h1{text-wrap:balance}
+  .ch-page .ch-hero .ch-go{flex-direction:column;align-items:center}
+  .ch-page .ch-hero .ch-go .bt{width:min(100%,260px);justify-content:center}
+}

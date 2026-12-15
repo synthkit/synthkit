@@ -272,7 +272,7 @@ function Demo() {
   )
   return (
     <section className="dm-sec" id="demo">
-      <div className="dt-head"><h2><b>Colour, finish and light.</b> Each is one prop, set once for the instrument.</h2></div>
+      <div className="dt-head"><h2><b>Colour, finish and light.</b></h2></div>
       {/* the container. Expanded, the same stage and settings open in the modal the docs' demos use */}
       <div className="dm" ref={frame} data-away={open || undefined}>
         {!open && body(false)}
@@ -401,10 +401,6 @@ function Band() {
 function HomeFooter() {
   return (
     <footer className="fa">
-      <div className="fa-top">
-        <div className="dt-head"><h2><b>Build your own instrument.</b></h2></div>
-        <div className="ch-go"><Go at="footer" /><Btn href="/components">Browse the parts</Btn></div>
-      </div>
       <div className="fa-foot"><FooterLinks /></div>
       <div className="fa-name" aria-hidden style={{ ["--name" as string]: COLORS.signal.hex }}>
         {NAME.map(([ch, midi, top], i) => <button key={i} type="button" style={{ ["--top" as string]: `${top}em` }} tabIndex={-1} onPointerEnter={(e) => { if (e.pointerType === "mouse") organ(midi) }} onClick={() => organ(midi, 0.07)}>{ch}</button>)}
@@ -439,7 +435,7 @@ export function HomePage() {
     <>
     <div className="ch-page">
       <header className="ch-hero">
-        <h1>Synth controls<br />for the web.</h1>
+        <h1>Synth controls for <br />your next project.</h1>
         <p>Keys, knobs, faders, pads and displays that look, move and sound like real hardware. Built for React.</p>
         <div className="ch-go"><Go at="hero" /><a className="bt bt-line" href="#agent" data-umami-event="Build with an agent">Build with an agent<Chev down /></a></div>
         <div className="ch-hero-kit"><Fit pad={0} max={1.12}><div style={{ ["--sk-canvas" as string]: "var(--hp-bg)" }}><SynthKit sun={sun}><Hero scene={null} shortcuts={false} sun={sun} /></SynthKit></div></Fit></div>
@@ -462,7 +458,7 @@ export function HomePage() {
 
       {/* with an agent: three plain facts, then the real prompt to copy */}
       <section className="ag" id="agent">
-        <div className="dt-head"><h2><b>Your agent can build with it.</b></h2></div>
+        <div className="dt-head"><h2><b>Build an instrument with your agent.</b></h2><a className="bt bt-line bt-s" href="/docs/installation#agent" data-umami-event="Set up with your agent">Set up with your agent<Chev /></a></div>
         <div className="ag-cards">
           <p><b>One file to read.</b> <a href="/llms-full.txt">llms-full.txt</a> has every part, prop, block and kit.</p>
           <p><b>Installs by name.</b> Parts come from the @synthkit registry through the shadcn CLI.</p>
