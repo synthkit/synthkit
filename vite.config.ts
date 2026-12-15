@@ -132,7 +132,7 @@ function preview() {
 const BUILD_CACHE = path.resolve(__dirname, "node_modules/.vite-build")
 const FIRST = (process.env.SK_FIRST_REDIRECTS ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 /* Pages that had an address of their own and were merged into another: each old address, and its .md, moves for good
-   to where its content went (decision 233). */
+   to where its content went. */
 const GONE: [string, string][] = [["/docs/quick-start", "/docs/guides/wiring"], ["/docs/guides/sun", "/docs/guides/materials"]]
 const GONE_RULES = GONE.flatMap(([from, to]) => [`${from}  ${to}  301`, `${from}.md  ${to}.md  301`])
 const SITE = "https://synthkit.dev"
