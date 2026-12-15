@@ -29,7 +29,7 @@ export function Introduction() {
       <SynthKit material="studio"><Preview minH={480} code={RECORDER_CASE_CODE}><Recorder scene={null} shortcuts={false} /></Preview></SynthKit>
       <P>The IN-1 Recorder above is a <a href={href("glossary", "kit")}>kit</a>, a finished instrument made only of SynthKit parts. Press Play, the key with the triangle, then mix its four tracks with the faders. More are in <a href={href("in-4")}>Kits</a>.</P>
       <P>SynthKit is free under the MIT licence. Use, change and ship its parts in any project, paid or free. The SynthKit name and logo are not part of the licence.</P>
-      <P>To build your first instrument, start with the <a href={href("quick-start")}>Quick start</a>.</P>
+      <P>To build your own instrument, set SynthKit up on <a href={href("installation")}>Installation</a>, with your coding agent or by hand. Then the <a href={href("quick-start")}>Quick start</a> builds one from parts.</P>
       <H2 id="guides">Guides</H2>
       <dl className="m-0 my-3 grid max-w-[70ch] gap-x-8 gap-y-3 sm:grid-cols-[220px_1fr]">
         {GUIDES.map(([id, d]) => (

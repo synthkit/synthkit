@@ -6,7 +6,13 @@ SynthKit is a [shadcn](https://ui.shadcn.com) registry for React, built on Radix
 
 ## Use it
 
-Add the registry to `components.json`:
+The quickest way in is your coding agent. Give it this prompt, with what you want to build after it:
+
+```
+Read https://synthkit.dev/llms-full.txt and follow its install steps. Then build this with SynthKit parts, make it play, and fix any SynthKit warnings in the console:
+```
+
+By hand, in a React project with Tailwind 4 and shadcn, add the registry to `components.json`:
 
 ```json
 {
@@ -22,7 +28,7 @@ Then add parts:
 npx shadcn@latest add @synthkit/key @synthkit/dial
 ```
 
-[Installation](https://synthkit.dev/docs/installation) covers the stylesheets and fonts.
+The command copies the parts into `components/synthkit/`, installs [`@synthkit/styles`](https://www.npmjs.com/package/@synthkit/styles) from npm, and adds the stylesheet and font imports to your global CSS. There is nothing to add by hand. [Installation](https://synthkit.dev/docs/installation) has every step.
 
 ## Run the docs locally
 
@@ -41,6 +47,7 @@ registry/synthkit/styles/synthkit.css    the base theme: tokens (--sk-*), finish
 registry/synthkit/styles/synthkit/*.css  one stylesheet per part
 registry/synthkit/lib/                   <SynthKit>, the grid, press and springs, and the sounds
 registry/synthkit/ui/                    one file per part
+packages/styles/                         @synthkit/styles on npm: the stylesheets and fonts, built by scripts/styles-package.mjs
 src/                                     the docs site
 ```
 

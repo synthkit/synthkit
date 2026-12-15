@@ -59,24 +59,28 @@ export function buildLlms({ nav, paths }) {
   /* the stylesheets an item imports in the project's CSS: the shadcn command writes these lines itself */
   const cssOf = (name) => Object.keys(items[name]?.css ?? {}).map((k) => /"([^"]+)"/.exec(k)[1])
   const add = (name) => `npx shadcn@latest add @synthkit/${name}`
+  /* the parts that stand on a tile outside a Pocket: each says so in its usePart call (tile: true) */
+  const tileParts = uiFiles.flatMap((u) => [...u.src.matchAll(/name: "(\w+)"[^}]*tile: true/g)].map((m) => m[1]))
 
   const summary = "> Hardware-grade synth controls for React: keys, knobs, faders, pads and screens that look, move and sound like real gear, for building synths, drum machines, samplers and other music machines in the browser. A shadcn registry, built on Radix and Tailwind 4. MIT licence."
   const about = [
     "SynthKit has only controls you could put your finger on. For menus, dialogs, tooltips and tables, use shadcn's own components beside it: `npx shadcn@latest add @synthkit/shadcn-theme` sets their colours, radius and font from SynthKit's tokens.",
-    "Parts sit on the grid of a `Case`, each placed with `at` (column,row from 1) and sized with `span` (such as \"2x1\"), in cells. `<SynthKit>` round a region sets the material, density and sun for the parts inside it. Sound comes from `@synthkit/sounds` (`useSynth`, `useDrums`, `useSteps`).",
+    "Parts sit on the grid of a `Case`, each placed with `at` (column,row from 1) and sized with `span` (such as \"2x1\"), in cells. `<SynthKit>` round a region sets the material, density and sun for the parts inside it. Sound comes from the `@synthkit/sounds` item, added like a part and imported from `@/lib/sounds` (`useSynth`, `useDrums`, `useSteps`).",
+    `${tileParts.join(", ")} have a body of their own and belong in a \`Pocket\`, the dark bed in the case. Written on the bare case they stand on a tile of their own material, and SynthKit warns; give one \`flush\` to set it straight on the case instead.`,
+    "Parts and the sound hooks run in the browser: in Next.js's App Router, a component that uses them needs \"use client\".",
     "Build what you are asked for from parts and blocks. The kits are worked examples of how parts combine into an instrument: read their source for patterns, and install one only when someone asks for that instrument.",
   ].join("\n\n")
   const install = [
     "## Install",
     "",
-    "1. Start from a React project with Tailwind 4. If it doesn't use shadcn yet, run `npx shadcn@latest init`.",
+    "1. Start from a React project with Tailwind 4 and the `@/*` import alias; shadcn's guide for each framework sets up both (https://ui.shadcn.com/docs/installation). If it doesn't use shadcn yet, run `npx shadcn@latest init -d`, which takes the default base and preset without asking. Any base works: the parts bring their own Radix.",
     "2. Add the registry to `components.json`:",
     "",
     "```json",
     JSON.stringify({ registries: { "@synthkit": registryUrl } }, null, 2),
     "```",
     "",
-    `3. Add parts, blocks or kits by name, such as \`npx shadcn@latest add @synthkit/key @synthkit/dial\` or \`${add("in-5")}\`. Parts install to \`components/synthkit/\`; the base theme and shared code (\`@synthkit/synthkit\`) come with the first one.`,
+    `3. Add parts, blocks or kits by name, such as \`npx shadcn@latest add @synthkit/key @synthkit/dial\` or \`${add("in-5")}\`. Parts install to \`components/synthkit/\`; the base theme and shared code (\`@synthkit/synthkit\`) come with the first one. For sound, add \`@synthkit/sounds\` in the same way.`,
     "",
     "That is all. The command also installs `@synthkit/styles` from npm, which holds the stylesheets and fonts, and writes the import lines each part needs into the global CSS. Leave them as they are; there is no stylesheet or font to add by hand:",
     "",

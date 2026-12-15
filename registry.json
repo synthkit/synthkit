@@ -7,11 +7,11 @@
       "name": "synthkit",
       "type": "registry:lib",
       "title": "SynthKit base",
-      "description": "Theme (tokens, 4 finishes, 19 colours, 6 materials, shared anatomy, knobs, shape) and shared behaviour (context, grid placement, springs, press, sound, Pip). Import styles/synthkit.css once, then styles/synthkit/<part>.css for each part you add.",
+      "description": "The base every part needs: the shared code (<SynthKit>, the grid, press, springs and sound) and SynthKit's base theme and fonts, from the @synthkit/styles package. It comes with your first part.",
       "dependencies": [
         "clsx",
         "tailwind-merge",
-        "@synthkit/styles"
+        "@synthkit/styles@^0.1.0"
       ],
       "files": [
         {

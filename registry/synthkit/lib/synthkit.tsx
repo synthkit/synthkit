@@ -363,6 +363,17 @@ function warnFit(fit: Fit, c: number, r: number) {
 /** True inside a Pocket given perRow: its parts are spaced by the pocket, so they take no place of their own. */
 export const SpreadContext = React.createContext(false)
 
+/* Unstyled parts are the likeliest install fault: the stylesheets come from @synthkit/styles, imported in the global
+   CSS by the shadcn command. The base theme always sets --sk-sun on :root, so its absence means it isn't loaded.
+   Checked once, after the first part mounts. */
+let stylesChecked = false
+function checkStyles() {
+  if (stylesChecked || typeof window === "undefined") return
+  stylesChecked = true
+  if (!getComputedStyle(document.documentElement).getPropertyValue("--sk-sun").trim())
+    warnOnce(`the stylesheets aren't loaded, so the parts are unstyled. The shadcn command adds them to your global CSS, after Tailwind: @import "@synthkit/styles/fonts.css", @import "@synthkit/styles/synthkit.css", then one line per part, such as @import "@synthkit/styles/dial.css". If they're missing, add the parts again, or install @synthkit/styles from npm and add the lines.`)
+}
+
 export function usePart(p: PartProps, defSpan: Span = "1x1", square = false, onSurface = false, fit?: Fit) {
   const near = React.useContext(SynthKitContext)
   const kase = React.useContext(CaseMaterialContext)
@@ -378,6 +389,7 @@ export function usePart(p: PartProps, defSpan: Span = "1x1", square = false, onS
   if (square) r = c
   React.useEffect(() => { if (fit) warnFit(fit, c, r) }, [fit?.name, fit?.min, fit?.max, c, r])
   React.useEffect(scheduleCutCheck)
+  React.useEffect(checkStyles, [])
   React.useEffect(() => { if (!silent) armSound() }, [silent])
   const onCase = under?.on === "case"
   React.useEffect(() => {

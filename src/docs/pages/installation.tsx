@@ -11,8 +11,8 @@ export function Installation() {
       <Code lang="text" file="prompt">{SETUP + "<what you want to build>"}</Code>
       <P>The steps below are the ones it follows.</P>
       <H2 id="shadcn" step={1}>Set up shadcn</H2>
-      <P>Start from a React project with Tailwind 4. If it doesn't use shadcn yet, run its init command. For a new project, follow <a href="https://ui.shadcn.com/docs/installation">shadcn's installation</a> for your framework, such as Vite or Next.js.</P>
-      <Code lang="bash">npx shadcn@latest init</Code>
+      <P>Start from a React project with Tailwind 4 and the <code>@/*</code> import alias. For a new project, <a href="https://ui.shadcn.com/docs/installation">shadcn's installation</a> for your framework, such as Vite or Next.js, sets up both. If it doesn't use shadcn yet, run its init command. <code>-d</code> takes the default base and preset; any base works, because the parts bring their own Radix.</P>
+      <Code lang="bash">npx shadcn@latest init -d</Code>
       <H2 id="registry" step={2}>Add the registry</H2>
       <P>Open <code>components.json</code> and add <code>@synthkit</code> under <code>registries</code>. This tells the shadcn command where to find SynthKit's parts.</P>
       <Code lang="json" file="components.json">{`{
@@ -29,7 +29,7 @@ export function Installation() {
 @import "@synthkit/styles/key.css";
 @import "@synthkit/styles/dial.css";
 @import "@synthkit/styles/display.css";`}</Code>
-      <P>Name the parts you want in the same way. Each adds its own stylesheet line. shadcn's own components stay in <code>components/ui/</code>, so the two never clash. <a href={href("glossary", "block")}>Blocks</a>, ready-made groups of parts such as the Keypad, install the same way.</P>
+      <P>Name the parts you want in the same way, and add <code>@synthkit/sounds</code> for sound. Each part adds its own stylesheet line. If those lines go missing, the parts show unstyled and SynthKit says so in the console. shadcn's own components stay in <code>components/ui/</code>, so the two never clash. <a href={href("glossary", "block")}>Blocks</a>, ready-made groups of parts such as the Keypad, install the same way.</P>
       <H2 id="use" step={4}>Use a part</H2>
       <P>Import it from <code>components/synthkit/</code> and render it. The <a href={href("quick-start")}>Quick start</a> takes it from here.</P>
       <Code file="tempo.tsx">{`import * as React from "react"
@@ -47,7 +47,7 @@ export function Tempo() {
       <H2 id="browsers">Browsers</H2>
       <P>SynthKit works in current Chrome, Edge, Safari and Firefox. <a href={href("tokens", "all")}>Corner smoothing</a> uses the CSS property <code>corner-shape</code>. A browser without it draws plain rounded corners at the same radius. Sound plays through Web Audio from the first press.</P>
       <H2 id="next">Next</H2>
-      <P><a href={href("quick-start")}>Quick start</a> puts a Dial in your app and then in a case. To see how parts make a whole instrument, open a <a href={href("in-4")}>kit</a>. For an agent that reads pages one at a time, <a href="/llms.txt">llms.txt</a> lists every page with what it covers.</P>
+      <P><a href={href("quick-start")}>Quick start</a> puts a Dial in your app and then in a case. To see how parts make a whole instrument, open a <a href={href("in-4")}>kit</a>.</P>
     </>
   )
 }

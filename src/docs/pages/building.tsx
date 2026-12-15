@@ -113,6 +113,7 @@ export function Building() {
 
       <H2 id="bed">The bed and groups</H2>
       <P>A Case with no Pocket has one dark <a href={href("glossary", "bed")}>bed</a> across its whole grid. The bed is the dark recess where keys sit. Place a <a href={href("case", "pocket")}>Pocket</a>, and the bed is only where pockets are. The case shows everywhere else. For a case with no bed, holding only flush parts and print, set <code>bed="none"</code>. Parts inside a Pocket flow from the Pocket's own corner, and <code>at</code> on them counts from there.</P>
+      <P>A part with a body of its own, such as a Dial, Fader or Switch, belongs in a pocket. Written on the bare case, it stands on a tile of its own material and SynthKit warns; give it <code>flush</code> to set it straight on the case instead.</P>
       <P>Use pockets to group parts. Parts that belong together share a pocket and touch. Leave a quarter cell between groups, in each Pocket's <code>at</code>, so the case shows between them.</P>
       <Demo minH={300}>
         <SynthKit material="studio">

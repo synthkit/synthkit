@@ -32,11 +32,14 @@ const problems = []
 const CHECK = process.argv.includes("--check")
 /* ---------- the CSS each item adds: @import lines, by package name ---------- */
 const STYLES = "@synthkit/styles"
+/* the package's version, as the base item asks for it: ^0.1.0 takes 0.1.x only, so the parts copied into a project
+   only ever get the stylesheets of the minor version they were written with */
+const STYLES_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, "packages/styles/package.json"), "utf8")).version
 const imports = (...files) => Object.fromEntries(files.map((f) => [`@import "${STYLES}/${f}"`, {}]))
 const sheetOf = (name) => fs.existsSync(path.join(ROOT, "registry/synthkit/styles/synthkit", `${name}.css`))
 const withCss = (item) => {
   const { css: _, ...rest } = item
-  if (item.name === "synthkit") return { ...rest, dependencies: [...new Set([...(item.dependencies ?? []), STYLES])], css: imports("fonts.css", "synthkit.css") }
+  if (item.name === "synthkit") return { ...rest, dependencies: [...(item.dependencies ?? []).filter((d) => !d.startsWith(STYLES)), `${STYLES}@^${STYLES_VERSION}`], css: imports("fonts.css", "synthkit.css") }
   if (item.type === "registry:ui" && sheetOf(item.name)) return { ...rest, css: imports(`${item.name}.css`) }
   return rest
 }
@@ -114,6 +117,8 @@ const theme = {
   meta: { tokens: THEME },
 }
 
+/* the command writes every import itself, so no item's description may tell a reader to import a stylesheet */
+for (const i of registry.items) if (/\.css\b|@import|import (the |its )?(styles|stylesheet)/i.test(i.description ?? "")) problems.push(`${i.name}: its description tells the reader to import CSS, which the shadcn command now does`)
 if (problems.length) { console.error(problems.join("\n")); process.exit(1) }
 /* the parts stay first, in their own order; then the blocks, then the kits */
 const next = { ...registry, items: [...registry.items.filter((i) => !ITEMS.some((x) => x.name === i.name)).map((i) => (i.name === theme.name ? theme : withCss(i))), ...built] }
