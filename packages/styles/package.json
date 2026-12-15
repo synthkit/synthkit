@@ -1,6 +1,6 @@
 {
   "name": "@synthkit/styles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The stylesheets and typefaces of SynthKit's parts. The shadcn command installs it and imports what each part needs.",
   "homepage": "https://synthkit.dev",
   "repository": {

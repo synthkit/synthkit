@@ -11,7 +11,7 @@
       "dependencies": [
         "clsx",
         "tailwind-merge",
-        "@synthkit/styles@^0.1.0"
+        "@synthkit/styles@^0.1.1"
       ],
       "files": [
         {
