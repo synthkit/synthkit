@@ -140,7 +140,7 @@ export function App() {
        does. */
     <div className="flex min-h-screen flex-col pt-14" data-page={home ? "home" : undefined}>
       {/* the first stop for a keyboard: past the header to the page. It shows only while it has focus. */}
-      <a href="#main" onClick={(e) => { e.preventDefault(); const m = document.querySelector("main"); if (m) { m.tabIndex = -1; m.style.outline = "none"; m.focus() } }}
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus() }}
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-2 focus:z-50 focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-[var(--bg)] focus:no-underline focus:outline-2 focus:outline-offset-2 focus:outline-[var(--sk-active)]">Skip to content</a>
       <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg),transparent_40%)] backdrop-blur-[22px] backdrop-saturate-150">
         <div className="h-full pr-4 sm:pr-6 flex items-center">
@@ -180,13 +180,13 @@ export function App() {
 
       {!ready ? (
         /* the first page's code is on its way: the header stands, and the page follows */
-        <main className="flex-1" />
+        <main id="main" tabIndex={-1} className="outline-none flex-1" />
       ) : home ? (
         /* the home page is full bleed and brings its own footer */
-        <main className="flex-1">{PageView && <PageView />}</main>
+        <main id="main" tabIndex={-1} className="outline-none flex-1">{PageView && <PageView />}</main>
       ) : full ? (
         <>
-          <main className="flex-1 px-4 sm:px-6">
+          <main id="main" tabIndex={-1} className="outline-none flex-1 px-4 sm:px-6">
             {PageView ? <PageView /> : <NotFound path={location.pathname} />}
           </main>
           <Footer />
@@ -200,7 +200,7 @@ export function App() {
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6 pl-6 pr-3 [scrollbar-width:thin] [scrollbar-color:color-mix(in_oklab,var(--ink)_18%,transparent)_transparent]"><Sidebar id={here} /></div>
           </aside>
           <div className="flex flex-1 justify-center gap-10 px-4 sm:px-6">
-          <main className="min-w-0 w-full max-w-[880px] py-10 pb-24">
+          <main id="main" tabIndex={-1} className="outline-none min-w-0 w-full max-w-[880px] py-10 pb-24">
             <SynthKit>
               <article key={here}>{PageView && <PageView />}</article>
             </SynthKit>

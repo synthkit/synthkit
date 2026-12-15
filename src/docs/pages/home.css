@@ -240,7 +240,7 @@
 :where(.ch-page) .ag-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:60px}
 :where(.ch-page) .ag-cards p{margin:0;padding:28px 28px 32px;border-radius:24px;background:var(--hp-tile);font-weight:500;font-size:19px;line-height:1.42;color:var(--hp-ink2)}
 :where(.ch-page) .ag-cards b{font-weight:500;color:var(--hp-ink)}
-:where(.ch-page) .ag-cards a{color:var(--hp-ink);text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--hp-ink) 40%,transparent)}
+:where(.ch-page) .ag-cards a{color:var(--hp-ink);text-decoration-line:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--hp-ink) 40%,transparent)}
 :where(.ch-page) .ag-prompt{margin-top:24px;padding:28px 32px 32px;border-radius:24px;background:var(--hp-stage);color:var(--hp-on-stage)}
 :where(.ch-page) .ag-prompt>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 :where(.ch-page) .ag-prompt small{font:500 11px/1.3 "Azeret Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--hp-on-stage2)}
