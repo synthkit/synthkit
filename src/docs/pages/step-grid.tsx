@@ -7,7 +7,7 @@ import { BuiltFrom, Related } from "@docs/related"
 export function StepGridPage() {
   return (
     <>
-      <PageHead title="Step grid" lede="The Step grid is a drum sequencer's steps for four drums at once: a row of 16 rubber keys for each, one key for each sixteenth of a bar. Use it to set a beat and play it round, with the whole pattern in view." />
+      <PageHead title="Step grid" lede="The Step grid is a drum sequencer's steps for four drums. Each has a row of 16 rubber keys, one for each sixteenth of a bar, and the whole pattern stays in view." />
       <Preview base="studio" minH={360} code={jsxOf(SOURCE)}><StepGrid /></Preview>
       <H2 id="try-it">Try it</H2>
       <P>Press Play to run the bar. The lamp over the step that is playing lights amber as it passes. Each step key <a href={href("glossary", "latching")}>latches</a>: press it once and the window along its top lights, and its drum plays on that step; press it again and the light goes out.</P>

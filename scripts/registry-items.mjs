@@ -2,11 +2,12 @@
 /* Writes the blocks and kits, and the shadcn theme (below), into registry.json, so each installs whole by name: `npx shadcn add @synthkit/in-5`.
    Everything an item says is read from somewhere else: its title and description from its docs page's PageHead,
    and the parts and sounds it needs from its own imports. So the registry can't drift from the code or the docs.
-   Each also gets one stylesheet, styles/synthkit/kits/<file>.css, that imports its parts' stylesheets by paths
-   relative to itself, which are the same in any project: a project imports that one line after Tailwind, in place of
-   the base theme and a line a part. A stylesheet imported twice (two kits share parts) is built into the CSS once.
-   Run: node scripts/registry-items.mjs (writes registry.json and the stylesheets), or with --check (fails if either
-   is out of date). */
+   It also writes what each item adds to the project's global CSS (its `css`, which the shadcn command writes as
+   @import lines after Tailwind): the base item the typefaces and the base theme, and a part its own stylesheet if it
+   has one (registry/synthkit/styles/synthkit/<part>.css). They import by package name, from @synthkit/styles
+   (scripts/styles-package.mjs), which resolves the same in every project. A block or kit needs no line of its own:
+   each part it brings adds its own.
+   Run: node scripts/registry-items.mjs (writes registry.json), or with --check (fails if it is out of date). */
 import fs from "node:fs"
 import path from "node:path"
 
@@ -29,14 +30,15 @@ const registry = JSON.parse(fs.readFileSync(FILE, "utf8"))
 const known = new Set(registry.items.map((i) => i.name))
 const problems = []
 const CHECK = process.argv.includes("--check")
-const stale = []
-/* a part's stylesheets: its own, then those of the parts it is built on, each once (as the part pages list them) */
-const cssOf = (name, seen) => {
-  const item = registry.items.find((i) => i.name === name)
-  if (!item || seen.has(name)) return []
-  seen.add(name)
-  const own = item.files.filter((f) => f.target?.endsWith(".css")).map((f) => f.target)
-  return [...own, ...(item.registryDependencies ?? []).map((d) => d.replace("@synthkit/", "")).flatMap((d) => cssOf(d, seen))]
+/* ---------- the CSS each item adds: @import lines, by package name ---------- */
+const STYLES = "@synthkit/styles"
+const imports = (...files) => Object.fromEntries(files.map((f) => [`@import "${STYLES}/${f}"`, {}]))
+const sheetOf = (name) => fs.existsSync(path.join(ROOT, "registry/synthkit/styles/synthkit", `${name}.css`))
+const withCss = (item) => {
+  const { css: _, ...rest } = item
+  if (item.name === "synthkit") return { ...rest, dependencies: [...new Set([...(item.dependencies ?? []), STYLES])], css: imports("fonts.css", "synthkit.css") }
+  if (item.type === "registry:ui" && sheetOf(item.name)) return { ...rest, css: imports(`${item.name}.css`) }
+  return rest
 }
 
 const built = ITEMS.map(({ name, kind, files, page }) => {
@@ -53,24 +55,10 @@ const built = ITEMS.map(({ name, kind, files, page }) => {
     for (const m of src.matchAll(/from "(@docs\/[^"]+|@site\/[^"]+|\.\.\/[^"]+)"/g)) problems.push(`${name}: imports ${m[1]}, which isn't installed with it`)
   }
   for (const d of deps) if (!known.has(d) && !ITEMS.some((i) => i.name === d)) problems.push(`${name}: needs "${d}", which isn't a registry item`)
-  /* its one stylesheet, beside the parts' own in styles/synthkit/ */
-  const stem = files[0].replace(/\.tsx?$/, "")
-  const seen = new Set()
-  const sheets = [...deps].flatMap((d) => cssOf(d, seen))
-  const cssPath = `registry/synthkit/styles/synthkit/${kind}/${stem}.css`
-  /* paths from styles/synthkit/<kind>/: the base theme two folders up, each part's one up */
-  const rel = (f) => (f.startsWith("styles/synthkit/") ? `../${f.slice("styles/synthkit/".length)}` : `../../${f.slice("styles/".length)}`)
-  const css = `/* ${title}: the base theme and the stylesheets of every part it uses. Import this after Tailwind. */\n${sheets.map((f) => `@import "${rel(f)}";`).join("\n")}\n`
-  const abs = path.join(ROOT, cssPath)
-  if (CHECK) { if (!fs.existsSync(abs) || fs.readFileSync(abs, "utf8") !== css) stale.push(cssPath) }
-  else { fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.writeFileSync(abs, css) }
   return {
     name, type: "registry:block", title, description, dependencies: [],
     registryDependencies: [...deps].map((d) => `@synthkit/${d}`),
-    files: [
-      ...files.map((f) => ({ path: `registry/synthkit/${kind}/${f}`, type: "registry:component", target: `components/synthkit/${kind}/${f}` })),
-      { path: cssPath, type: "registry:file", target: `styles/synthkit/${kind}/${stem}.css` },
-    ],
+    files: files.map((f) => ({ path: `registry/synthkit/${kind}/${f}`, type: "registry:component", target: `components/synthkit/${kind}/${f}` })),
   }
 })
 
@@ -128,12 +116,12 @@ const theme = {
 
 if (problems.length) { console.error(problems.join("\n")); process.exit(1) }
 /* the parts stay first, in their own order; then the blocks, then the kits */
-const next = { ...registry, items: [...registry.items.filter((i) => !ITEMS.some((x) => x.name === i.name)).map((i) => (i.name === theme.name ? theme : i)), ...built] }
+const next = { ...registry, items: [...registry.items.filter((i) => !ITEMS.some((x) => x.name === i.name)).map((i) => (i.name === theme.name ? theme : withCss(i))), ...built] }
 const text = JSON.stringify(next, null, 2) + "\n"
 if (CHECK) {
-  if (text !== fs.readFileSync(FILE, "utf8") || stale.length) { console.error(`Out of date with the blocks, kits and shadcn theme: ${stale.length ? stale.join(", ") + " and " : ""}registry.json. Run node scripts/registry-items.mjs`); process.exit(1) }
-  console.log(`registry: ${built.length} blocks and kits and the shadcn theme up to date.`)
+  if (text !== fs.readFileSync(FILE, "utf8")) { console.error("registry.json is out of date with the blocks, kits, stylesheets and shadcn theme. Run node scripts/registry-items.mjs"); process.exit(1) }
+  console.log(`registry: ${built.length} blocks and kits, the stylesheets and the shadcn theme up to date.`)
 } else {
   fs.writeFileSync(FILE, text)
-  console.log(`registry: wrote ${built.length} blocks and kits and the shadcn theme.`)
+  console.log(`registry: wrote ${built.length} blocks and kits, the stylesheets and the shadcn theme.`)
 }

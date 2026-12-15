@@ -18,7 +18,7 @@ export const GrillePage = () => ComponentPage({
     ["Screws", "One at each corner of a square panel, with `screws`."],
   ],
   spans: ["2x2", "1x1 or larger, either way. A round grille is a disc as wide as its shorter side."],
-  title: "Grille", lede: "A Grille is a speaker grille, a panel cut with holes or slots or covered in woven wire. It comes square or round.",
+  title: "Grille", lede: "A Grille is a speaker grille: a panel of holes, slots or woven wire. It comes square or round.",
   install: "grille",
   usage: { file: "speaker.tsx", code: USAGE },
   main: { minH: 260, node: <><Case cols={8.75} rows={2} bed="none" aria-label="Speakers">

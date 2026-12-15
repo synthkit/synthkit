@@ -38,6 +38,7 @@ import { Switch } from "@/components/synthkit/switch"
 import { Meter } from "@/components/synthkit/meter"
 import { RubberSynth } from "@/components/synthkit/kits/rubber-synth"
 import "./home.css"
+import { SETUP, SETUP_EXAMPLE } from "@docs/setup"
 
 /* the hero's instrument: the IN-5, with its scene and its typing shortcuts off so the page stays still and quiet */
 const Hero = RubberSynth as React.ComponentType<{ scene?: null; sun?: number; shortcuts?: boolean }>
@@ -91,9 +92,6 @@ const PARTS: Part[] = [
   { id: "disc-player", name: "Disc player", tone: OCHRE, live: <Unit m="office"><DiscPlayer at="1,1" span="2x2" label="Disc" /></Unit> },
   { id: "ribbon", name: "Ribbon", tone: GREEN, live: <Unit m="field" color="fern" rows={1}><Ribbon at="1,1" span="2x1" label="Mod" defaultValue={60} tone="ok" /></Unit> },
 ]
-const SETUP = `Read https://synthkit.dev/llms-full.txt and follow its install steps. Then build this with SynthKit parts, make it play, and fix any SynthKit warnings in the console:
-
-`
 /* Draws what it holds a little later: when the page next has nothing to do, one at a time, or at once if it comes
    near the window first. The parts further down the page are each a small job; done together as the page opens they
    hold up the first scroll or tap on a slow phone. Until then its place is kept and empty, which is also how it is in
@@ -472,7 +470,7 @@ export function HomePage() {
         </div>
         <div className="ag-prompt">
           <div><small>Setup prompt</small><AgCopy text={SETUP + "<what you want to build>"} /></div>
-          <pre>{SETUP}<i>A four-pad drum machine beside a one-octave bass synth, in a dark case.</i></pre>
+          <pre>{SETUP}<i>{SETUP_EXAMPLE}</i></pre>
         </div>
       </section>
 

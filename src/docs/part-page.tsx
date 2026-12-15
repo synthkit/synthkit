@@ -133,14 +133,13 @@ export function ComponentPage(c: C) {
 }
 
 /* ---------- Installation, read from registry.json ----------
-   What a part's install adds and which stylesheets it needs are facts of its registry item, so the page reads them
-   there rather than restating them. A part built on another (Encoder on Dial) needs that part's stylesheet too. */
+   What a part's install adds, its stylesheet included, are facts of its registry item, so the page reads them there
+   rather than restating them. The command writes the stylesheet's import line itself, so there is nothing to copy. */
 const fileName = (path: string) => path.split("/").pop()!
 function Installs({ name }: { name: string }) {
   const i = ITEMS[name]
   const ui = i.files.filter((f) => f.type === "registry:ui").map((f) => fileName(f.target ?? f.path))
   const css = stylesheets(name)
-  const own = i.files.filter((f) => f.target?.endsWith(".css")).map((f) => fileName(f.target!))
   const parts = depsOf(i).map((d) => ITEMS[d].title)
   const npm = i.dependencies ?? []
   const list = (xs: React.ReactNode[]) => xs.map((x, k) => <React.Fragment key={k}>{k ? (k === xs.length - 1 ? " and " : ", ") : ""}{x}</React.Fragment>)
@@ -148,17 +147,11 @@ function Installs({ name }: { name: string }) {
     <>
       <P>
         This adds <code>{ui[0]}</code>{ui.length > 1 ? ` and ${ui.length - 1} more files` : ""} to <code>components/synthkit/</code>
-        {own.length > 0 && <>, and <code>{own[0]}</code> to <code>styles/synthkit/</code></>}.
-        {parts.length > 0 && <> It also adds {list(parts)}, which it is built on.</>}
+        {css.length > 0 ? <>, and imports its stylesheet, <code>{css[0]}</code>, in your global CSS.</> : parts.length > 0 ? "." : <>. It has no stylesheet of its own: the base theme draws it.</>}
+        {parts.length > 0 && (css.length > 0 ? <> It also adds {list(parts)}, which it is built on.</> : <> It also adds {list(parts)}, which it is built on and whose stylesheet draws it.</>)}
         {npm.length > 0 && <> It installs {list(npm.map((d) => <code key={d}>{d}</code>))} from npm.</>}
       </P>
-      {css.length > 0 ? (
-        <>
-          <P>Import {css.length > 1 ? "these stylesheets" : "its stylesheet"} after the base theme.</P>
-          <Code lang="css" file="globals.css">{["@import \"tailwindcss\";", "@import \"../styles/synthkit.css\";", ...css.map((f) => `@import "../${f}";`)].join("\n")}</Code>
-        </>
-      ) : <P>It has no stylesheet of its own. The base theme draws it.</P>}
-      <P>For a first install, set up the registry on <a href={href("installation", "registry")}>Installation</a>.</P>
+      <P>Your first part also brings the base theme, the fonts and the shared code. <a href={href("installation")}>Installation</a> shows the whole setup.</P>
     </>
   )
 }

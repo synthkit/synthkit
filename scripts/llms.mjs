@@ -52,45 +52,41 @@ export function buildLlms({ nav, paths }) {
   const lede = ledeFor
   const pages = (g) => [...(g.first ? [g.first] : []), ...g.pages]
   const registryUrl = `${registry.homepage}/r/{name}.json`
-  const fonts = /https:\/\/fonts\.googleapis\.com\/css2[^"`]+/.exec(read("src/docs/pages/installation.tsx"))?.[0]
 
   /* each part's file and what it exports, so a page names the item that installs it */
   const uiFiles = registry.items.filter((i) => i.type === "registry:ui").map((i) => ({ name: i.name, file: i.files[0].path, src: read(i.files[0].path) }))
   const itemOf = (Name) => uiFiles.find((u) => new RegExp(`export function ${Name}\\b`).test(u.src))
-  const cssOf = (name, seen = new Set()) => {
-    if (seen.has(name) || !items[name]) return []
-    seen.add(name)
-    const own = items[name].files.filter((f) => f.target?.endsWith(".css")).map((f) => f.target)
-    return [...own, ...(items[name].registryDependencies ?? []).map((d) => d.replace("@synthkit/", "")).filter((d) => d !== "synthkit").flatMap((d) => cssOf(d, seen))]
-  }
+  /* the stylesheets an item imports in the project's CSS: the shadcn command writes these lines itself */
+  const cssOf = (name) => Object.keys(items[name]?.css ?? {}).map((k) => /"([^"]+)"/.exec(k)[1])
   const add = (name) => `npx shadcn@latest add @synthkit/${name}`
 
   const summary = "> Hardware-grade synth controls for React: keys, knobs, faders, pads and screens that look, move and sound like real gear, for building synths, drum machines, samplers and other music machines in the browser. A shadcn registry, built on Radix and Tailwind 4. MIT licence."
   const about = [
     "SynthKit has only controls you could put your finger on. For menus, dialogs, tooltips and tables, use shadcn's own components beside it: `npx shadcn@latest add @synthkit/shadcn-theme` sets their colours, radius and font from SynthKit's tokens.",
     "Parts sit on the grid of a `Case`, each placed with `at` (column,row from 1) and sized with `span` (such as \"2x1\"), in cells. `<SynthKit>` round a region sets the material, density and sun for the parts inside it. Sound comes from `@synthkit/sounds` (`useSynth`, `useDrums`, `useSteps`).",
-    "The quickest start is a kit: install one whole, then change it.",
+    "Build what you are asked for from parts and blocks. The kits are worked examples of how parts combine into an instrument: read their source for patterns, and install one only when someone asks for that instrument.",
   ].join("\n\n")
   const install = [
     "## Install",
     "",
-    "Start from a React project with Tailwind 4 and shadcn set up. Add the registry to `components.json`:",
+    "1. Start from a React project with Tailwind 4. If it doesn't use shadcn yet, run `npx shadcn@latest init`.",
+    "2. Add the registry to `components.json`:",
     "",
     "```json",
     JSON.stringify({ registries: { "@synthkit": registryUrl } }, null, 2),
     "```",
     "",
-    `Then add parts, blocks or kits by name, such as \`${add("in-5")}\` or \`npx shadcn@latest add @synthkit/key @synthkit/dial\`. The base theme and shared code (\`@synthkit/synthkit\`) come with the first one.`,
+    `3. Add parts, blocks or kits by name, such as \`npx shadcn@latest add @synthkit/key @synthkit/dial\` or \`${add("in-5")}\`. Parts install to \`components/synthkit/\`; the base theme and shared code (\`@synthkit/synthkit\`) come with the first one.`,
     "",
-    "A block or kit brings one stylesheet that holds everything it needs: import `../styles/synthkit/kits/<name>.css` after Tailwind. For parts on their own, import the base theme in your global CSS after Tailwind, then one stylesheet per part. Each is named for its part (`styles/synthkit/dial.css`), and the path runs from your CSS file to the `styles` folder the command made:",
+    "That is all. The command also installs `@synthkit/styles` from npm, which holds the stylesheets and fonts, and writes the import lines each part needs into the global CSS. Leave them as they are; there is no stylesheet or font to add by hand:",
     "",
     "```css",
     '@import "tailwindcss";',
-    '@import "../styles/synthkit.css";',
-    '@import "../styles/synthkit/dial.css";',
+    '@import "@synthkit/styles/fonts.css";',
+    '@import "@synthkit/styles/synthkit.css";',
+    '@import "@synthkit/styles/dial.css";',
     "```",
     "",
-    ...(fonts ? ["Load the fonts in the page's `<head>`:", "", "```html", `<link href="${fonts}" rel="stylesheet">`, "```", ""] : []),
   ].join("\n")
 
   /* ---------- llms.txt: the index ---------- */
@@ -141,7 +137,7 @@ export function buildLlms({ nav, paths }) {
     full.push(`### ${p.title}`, "", lede(p.id), "", `Docs: ${url(p.id)}`, "")
     full.push("```", add(item.name), "```", "")
     const css = cssOf(item.name)
-    full.push(`Import: \`import { ${[p.title, ...also].join(", ")} } from "@/components/synthkit/${item.name}"\`. Stylesheets: ${css.length ? css.map((c) => `\`${c}\``).join(", ") : "none of its own"}.`, "")
+    full.push(`Import: \`import { ${[p.title, ...also].join(", ")} } from "@/components/synthkit/${item.name}"\`. Stylesheet: ${css.length ? `\`${css[0]}\`, imported by the command` : "none of its own"}.`, "")
     full.push(table(t.props), "")
     if (t.shared.length) full.push(`Also takes the shared props: ${t.shared.map((s) => `\`${s}\``).join(", ")}.`, "")
     for (const n of also) full.push(`#### ${n}`, "", table(tables[n].props), "")
@@ -150,7 +146,7 @@ export function buildLlms({ nav, paths }) {
   for (const group of ["Blocks", "Kits"]) {
     const g = nav.find((x) => x.group === group)
     if (!g) continue
-    full.push(`## ${group}`, "", group === "Kits" ? "Finished instruments made of parts. Install one whole, then change its file." : "Ready-made groups of parts to drop into an instrument.", "")
+    full.push(`## ${group}`, "", group === "Kits" ? "Worked examples: finished instruments made of parts. Read one to see how parts combine; install one whole only to use or take apart that instrument." : "Ready-made groups of parts to drop into an instrument.", "")
     for (const p of g.pages) {
       const item = items[p.id]
       if (!item) continue
@@ -159,9 +155,7 @@ export function buildLlms({ nav, paths }) {
       const name = /export function (\w+)/.exec(src)?.[1]
       const parts = item.registryDependencies.map((d) => d.replace("@synthkit/", "")).filter((d) => d !== "synthkit")
       full.push(`### ${p.title}`, "", item.description, "", `Docs: ${url(p.id)}`, "", "```", add(p.id), "```", "")
-      const sheet = item.files.find((f) => f.target?.endsWith(".css"))?.target
-      full.push(`Installs ${item.files.filter((f) => f !== undefined && !f.target?.endsWith(".css")).map((f) => `\`${f.target}\``).join(" and ")}, with ${parts.map((d) => `\`@synthkit/${d}\``).join(", ")}. Use it with \`import { ${name} } from "@/${file.target.replace(/\.tsx?$/, "")}"\`.`, "")
-      if (sheet) full.push(`Import its one stylesheet after Tailwind. It brings the base theme and every part's stylesheet:`, "", "```css", '@import "tailwindcss";', `@import "../${sheet}";`, "```", "")
+      full.push(`Installs ${item.files.map((f) => `\`${f.target}\``).join(" and ")}, with ${parts.map((d) => `\`@synthkit/${d}\``).join(", ")} and their stylesheets. Use it with \`import { ${name} } from "@/${file.target.replace(/\.tsx?$/, "")}"\`.`, "")
     }
   }
 

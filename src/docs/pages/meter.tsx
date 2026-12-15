@@ -36,7 +36,7 @@ export const MeterPage = () => ComponentPage({
     ["Readout", "The percentage, printed on the right."],
   ],
   spans: ["2x1", "2x1 or wider, 1 cell tall. Outside a Case it sits in the page flow and takes no `span`."],
-  title: "Meter", lede: "A Meter shows progress as a bar of lit pixels on a small screen, with the percentage beside it.",
+  title: "Meter", lede: "A Meter is a bar of lit pixels on a small screen. It shows progress, with the percentage beside it.",
   builtOn: "role=progressbar", install: "meter",
   usage: { file: "export-progress.tsx", code: USAGE },
   main: { minH: 300, node: <Progress />, code: `const [playing, setPlaying] = React.useState(false)

@@ -14,7 +14,7 @@ export const JackPage = () => ComponentPage({
     ["Label", "The jack's name, printed on the surface under or over the nut, in the surface's ink. A cell tall or more, it sits on the same line as a Dial's label."],
   ],
   spans: ["0.5x0.5", "0.5x0.5 or larger. The nut keeps its size, centred with its label. A large jack with a label needs a full cell."],
-  title: "Jack", lede: "A Jack is a socket for a cable, a nut round a dark hole with its name beside it. It comes mini (3.5 mm) or large (6.35 mm).",
+  title: "Jack", lede: "A Jack is a socket for a cable: a nut round a dark hole. Its name is printed beside it, and it comes mini (3.5 mm) or large (6.35 mm).",
   install: "jack",
   usage: { file: "outputs.tsx", code: USAGE },
   main: { minH: 200, node: <><Case cols={3} rows={1} bed="none" aria-label="Jacks">

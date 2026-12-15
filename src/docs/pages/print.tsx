@@ -21,7 +21,7 @@ export const PrintPage = () => ComponentPage({
     ["Ticks", "A short tick at each end of a single line, with `ticks`."],
   ],
   spans: ["2x1", "Any size from a quarter cell. The text is centred in the span's height. The line runs just inside the Print's cells. A box round a group takes the group's span plus a quarter cell on each lined side. A top line labelling a row is drawn at the top of its span, so give it a quarter cell and set it straight on the row: any more height leaves a gap under the line. A part that reaches the line is crossed by it, and the Case warns."],
-  title: "Print", lede: "Print is ink on the case, such as the instrument's name, a group's title or a line that groups parts.",
+  title: "Print", lede: "Print is ink on the case. It names the instrument, titles a group or draws a line that groups parts.",
   install: "print",
   usage: { file: "name-plate.tsx", code: USAGE },
   main: { minH: 280, node: <><Case cols={7.25} rows={2.75} bed="none" aria-label="IN-5 Filter">

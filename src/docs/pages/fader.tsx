@@ -38,7 +38,7 @@ export const FaderPage = () => ComponentPage({
     ["Label", "The name, printed on the body. The value shows while you hold the cap, and for a second after a key."],
   ],
   spans: ["1x3 · 3x1", "Vertical 1x2, 1x3 or 1x4. Horizontal 2x1, 3x1 or 4x1. Longer spans give a longer throw."],
-  title: "Fader", lede: "A Fader sets a level as you slide its cap along a slot. The cap stops at each step, and its line lights while you hold it.",
+  title: "Fader", lede: "A Fader is a cap that slides along a slot to set a level. The cap stops at each step, and its line lights while you hold it.",
   install: "fader",
   usage: { file: "level.tsx", code: USAGE },
   main: { minH: 380, node: <Mixer />, code: `const [playing, setPlaying] = React.useState(false)

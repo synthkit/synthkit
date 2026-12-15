@@ -1,0 +1,19 @@
+{
+  "name": "@synthkit/styles",
+  "version": "0.1.0",
+  "description": "The stylesheets and typefaces of SynthKit's parts. The shadcn command installs it and imports what each part needs.",
+  "homepage": "https://synthkit.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/synthkit/synthkit.git",
+    "directory": "packages/styles"
+  },
+  "license": "MIT",
+  "files": [
+    "*.css",
+    "fonts/",
+    "OFL.txt",
+    "README.md"
+  ],
+  "style": "synthkit.css"
+}

@@ -32,6 +32,12 @@ function docsIndex() {
       }
       return `export default ${JSON.stringify(out)}`
     },
+    /* in the dev server, a change to a page rebuilds the index, so the overview's lines and search keep up */
+    handleHotUpdate({ file, server }: { file: string; server: import("vite").ViteDevServer }) {
+      if (!file.startsWith(path.resolve(__dirname, "src/docs/pages"))) return
+      const mod = server.moduleGraph.getModuleById(RID)
+      if (mod) server.moduleGraph.invalidateModule(mod)
+    },
   }
 }
 /* Printed code puts one prop per line once a tag has more than three, so no line runs off the side of the page.

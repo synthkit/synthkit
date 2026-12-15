@@ -10,7 +10,8 @@
       "description": "Theme (tokens, 4 finishes, 19 colours, 6 materials, shared anatomy, knobs, shape) and shared behaviour (context, grid placement, springs, press, sound, Pip). Import styles/synthkit.css once, then styles/synthkit/<part>.css for each part you add.",
       "dependencies": [
         "clsx",
-        "tailwind-merge"
+        "tailwind-merge",
+        "@synthkit/styles"
       ],
       "files": [
         {
@@ -20,14 +21,13 @@
         {
           "path": "registry/synthkit/lib/glyphs.tsx",
           "type": "registry:lib"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit.css",
-          "type": "registry:file",
-          "target": "styles/synthkit.css"
         }
       ],
-      "registryDependencies": []
+      "registryDependencies": [],
+      "css": {
+        "@import \"@synthkit/styles/fonts.css\"": {},
+        "@import \"@synthkit/styles/synthkit.css\"": {}
+      }
     },
     {
       "name": "sounds",
@@ -211,13 +211,11 @@
           "path": "registry/synthkit/ui/button.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/button.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/button.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/button.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/button.css\"": {}
+      }
     },
     {
       "name": "key",
@@ -235,13 +233,11 @@
           "path": "registry/synthkit/ui/key.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/key.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/key.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/key.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/key.css\"": {}
+      }
     },
     {
       "name": "keybed",
@@ -260,13 +256,11 @@
           "path": "registry/synthkit/ui/keybed.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/keybed.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/keybed.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/keybed.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/keybed.css\"": {}
+      }
     },
     {
       "name": "segmented",
@@ -285,13 +279,11 @@
           "path": "registry/synthkit/ui/segmented.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/segmented.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/segmented.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/segmented.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/segmented.css\"": {}
+      }
     },
     {
       "name": "fader",
@@ -309,13 +301,11 @@
           "path": "registry/synthkit/ui/fader.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/fader.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/fader.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/fader.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/fader.css\"": {}
+      }
     },
     {
       "name": "dial",
@@ -331,13 +321,11 @@
           "path": "registry/synthkit/ui/dial.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/dial.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/dial.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/dial.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/dial.css\"": {}
+      }
     },
     {
       "name": "encoder",
@@ -373,13 +361,11 @@
           "path": "registry/synthkit/ui/selector.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/selector.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/selector.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/selector.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/selector.css\"": {}
+      }
     },
     {
       "name": "display",
@@ -407,11 +393,6 @@
           "target": "components/synthkit/display-scenes-vector.tsx"
         },
         {
-          "path": "registry/synthkit/styles/synthkit/display.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/display.css"
-        },
-        {
           "path": "registry/synthkit/ui/display-scenes-segment.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/display-scenes-segment.tsx"
@@ -431,7 +412,10 @@
           "type": "registry:ui",
           "target": "components/synthkit/display-glass-gl.ts"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/display.css\"": {}
+      }
     },
     {
       "name": "case",
@@ -447,13 +431,11 @@
           "path": "registry/synthkit/ui/case.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/case.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/case.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/case.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/case.css\"": {}
+      }
     },
     {
       "name": "stage",
@@ -469,13 +451,11 @@
           "path": "registry/synthkit/ui/stage.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/stage.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/stage.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/stage.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/stage.css\"": {}
+      }
     },
     {
       "name": "blank",
@@ -509,13 +489,11 @@
           "path": "registry/synthkit/ui/grille.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/grille.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/grille.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/grille.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/grille.css\"": {}
+      }
     },
     {
       "name": "screw",
@@ -531,13 +509,11 @@
           "path": "registry/synthkit/ui/screw.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/screw.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/screw.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/screw.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/screw.css\"": {}
+      }
     },
     {
       "name": "print",
@@ -553,13 +529,11 @@
           "path": "registry/synthkit/ui/print.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/print.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/print.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/print.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/print.css\"": {}
+      }
     },
     {
       "name": "roller",
@@ -575,13 +549,11 @@
           "path": "registry/synthkit/ui/roller.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/roller.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/roller.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/roller.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/roller.css\"": {}
+      }
     },
     {
       "name": "jack",
@@ -597,13 +569,11 @@
           "path": "registry/synthkit/ui/jack.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/jack.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/jack.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/jack.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/jack.css\"": {}
+      }
     },
     {
       "name": "slide-rule",
@@ -619,13 +589,11 @@
           "path": "registry/synthkit/ui/slide-rule.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/slide-rule.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/slide-rule.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/slide-rule.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/slide-rule.css\"": {}
+      }
     },
     {
       "name": "gauge",
@@ -641,13 +609,11 @@
           "path": "registry/synthkit/ui/gauge.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/gauge.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/gauge.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/gauge.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/gauge.css\"": {}
+      }
     },
     {
       "name": "pad",
@@ -663,13 +629,11 @@
           "path": "registry/synthkit/ui/pad.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/pad.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/pad.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/pad.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/pad.css\"": {}
+      }
     },
     {
       "name": "lamp",
@@ -685,13 +649,11 @@
           "path": "registry/synthkit/ui/lamp.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/lamp.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/lamp.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/lamp.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/lamp.css\"": {}
+      }
     },
     {
       "name": "wheel",
@@ -707,13 +669,11 @@
           "path": "registry/synthkit/ui/wheel.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/wheel.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/wheel.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/wheel.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/wheel.css\"": {}
+      }
     },
     {
       "name": "ribbon",
@@ -729,13 +689,11 @@
           "path": "registry/synthkit/ui/ribbon.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/ribbon.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/ribbon.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/ribbon.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/ribbon.css\"": {}
+      }
     },
     {
       "name": "stick",
@@ -751,13 +709,11 @@
           "path": "registry/synthkit/ui/stick.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/stick.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/stick.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/stick.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/stick.css\"": {}
+      }
     },
     {
       "name": "meter",
@@ -773,13 +729,11 @@
           "path": "registry/synthkit/ui/meter.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/meter.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/meter.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/meter.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/meter.css\"": {}
+      }
     },
     {
       "name": "slide-switch",
@@ -794,13 +748,11 @@
           "path": "registry/synthkit/ui/slide-switch.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/slide-switch.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/slide-switch.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/slide-switch.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/slide-switch.css\"": {}
+      }
     },
     {
       "name": "switch",
@@ -815,13 +767,11 @@
           "path": "registry/synthkit/ui/switch.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/switch.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/switch.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/switch.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/switch.css\"": {}
+      }
     },
     {
       "name": "record-player",
@@ -837,13 +787,11 @@
           "path": "registry/synthkit/ui/record-player.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/record-player.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/record-player.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/record-player.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/record-player.css\"": {}
+      }
     },
     {
       "name": "disc-player",
@@ -859,13 +807,11 @@
           "path": "registry/synthkit/ui/disc-player.tsx",
           "type": "registry:ui",
           "target": "components/synthkit/disc-player.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/disc-player.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/disc-player.css"
         }
-      ]
+      ],
+      "css": {
+        "@import \"@synthkit/styles/disc-player.css\"": {}
+      }
     },
     {
       "name": "keyboard",
@@ -885,11 +831,6 @@
           "path": "registry/synthkit/blocks/keyboard-k2.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/keyboard-k2.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/blocks/keyboard-k2.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/blocks/keyboard-k2.css"
         }
       ]
     },
@@ -909,11 +850,6 @@
           "path": "registry/synthkit/blocks/keypad.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/keypad.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/blocks/keypad.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/blocks/keypad.css"
         }
       ]
     },
@@ -934,11 +870,6 @@
           "path": "registry/synthkit/blocks/pad-bank.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/pad-bank.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/blocks/pad-bank.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/blocks/pad-bank.css"
         }
       ]
     },
@@ -946,7 +877,7 @@
       "name": "step-grid",
       "type": "registry:block",
       "title": "Step grid",
-      "description": "The Step grid is a drum sequencer's steps for four drums at once: a row of 16 rubber keys for each, one key for each sixteenth of a bar. Use it to set a beat and play it round, with the whole pattern in view.",
+      "description": "The Step grid is a drum sequencer's steps for four drums. Each has a row of 16 rubber keys, one for each sixteenth of a bar, and the whole pattern stays in view.",
       "dependencies": [],
       "registryDependencies": [
         "@synthkit/synthkit",
@@ -961,11 +892,6 @@
           "path": "registry/synthkit/blocks/step-grid.tsx",
           "type": "registry:component",
           "target": "components/synthkit/blocks/step-grid.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/blocks/step-grid.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/blocks/step-grid.css"
         }
       ]
     },
@@ -992,11 +918,6 @@
           "path": "registry/synthkit/kits/synth.tsx",
           "type": "registry:component",
           "target": "components/synthkit/kits/synth.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/kits/synth.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/kits/synth.css"
         }
       ]
     },
@@ -1029,11 +950,6 @@
           "path": "registry/synthkit/kits/groove.ts",
           "type": "registry:component",
           "target": "components/synthkit/kits/groove.ts"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/kits/recorder.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/kits/recorder.css"
         }
       ]
     },
@@ -1062,11 +978,6 @@
           "path": "registry/synthkit/kits/groovebox.tsx",
           "type": "registry:component",
           "target": "components/synthkit/kits/groovebox.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/kits/groovebox.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/kits/groovebox.css"
         }
       ]
     },
@@ -1093,11 +1004,6 @@
           "path": "registry/synthkit/kits/rubber-synth.tsx",
           "type": "registry:component",
           "target": "components/synthkit/kits/rubber-synth.tsx"
-        },
-        {
-          "path": "registry/synthkit/styles/synthkit/kits/rubber-synth.css",
-          "type": "registry:file",
-          "target": "styles/synthkit/kits/rubber-synth.css"
         }
       ]
     }

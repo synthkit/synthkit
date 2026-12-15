@@ -16,7 +16,7 @@ export const ButtonPage = () => ComponentPage({
     ["Indicator", "A small light before the label, when the button has a `tone`."],
   ],
   spans: "flow",
-  title: "Button", lede: "A Button is a rounded label that presses like a key, for actions beside an instrument. It acts on release, so you can slide off it to cancel.",
+  title: "Button", lede: "A Button is a rounded label that presses like a key. It is for actions beside an instrument, and acts on release, so you can slide off it to cancel.",
   install: "button",
   usage: { file: "save-preset.tsx", code: USAGE },
   main: { minH: 240, node: <><Button>Cancel</Button>

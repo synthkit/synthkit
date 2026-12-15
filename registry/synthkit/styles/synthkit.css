@@ -1,9 +1,10 @@
 /* --_p is the press (0 rest → 1 down), animated every frame. Registered and not inherited, so a press restyles one element, not its whole subtree. */
 @property --_p{syntax:"<number>";inherits:false;initial-value:0}
 /* SynthKit base: tokens, the .sk object and its light, finishes and colours, shared anatomy, knobs and shape.
-   Import it once in your global CSS, then one file for each part you add:
-     @import "../styles/synthkit.css";
-     @import "../styles/synthkit/key.css";
+   It ships in the @synthkit/styles npm package with one file for each part, and the shadcn command imports what a
+   part needs into your global CSS:
+     @import "@synthkit/styles/synthkit.css";
+     @import "@synthkit/styles/key.css";
    The base comes first; the part files can follow in any order. Blank needs no file of its own.
    Tokens can be set on any ancestor. Finish and colour are set per component (or through <SynthKit>).
 

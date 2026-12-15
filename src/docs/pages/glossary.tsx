@@ -24,7 +24,7 @@ const TERMS: [string, string, string?][] = [
   ["Fixture", "Hardware fixed to a case that does nothing, such as a grille or a screw.", "building"],
   ["Flush", "Set straight on the surface under it, with no body or well of its own.", "building"],
   ["Indicator", "The small light on a part. It lights when the part is on.", "state"],
-  ["Kit", "A finished instrument made of parts and blocks, such as the IN-4 Synth. Install it whole to build on it.", "in-4"],
+  ["Kit", "A finished instrument made of parts and blocks, such as the IN-4 Synth. It shows how parts combine, and you can install it whole to take it apart.", "in-4"],
   ["Landmark colour", "A colour that helps you find a part. It is Ochre, Tangerine, Signal, Brick, Fern, Sky or Cobalt.", "materials"],
   ["Latching", "On until you press it again, like a Toggle."],
   ["Legend", "The text or icon printed on a key's cap."],

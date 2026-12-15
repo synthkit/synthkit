@@ -65,9 +65,9 @@ function Step6() {
 export function QuickStart() {
   return (
     <>
-      <PageHead title="Quick start" lede="Put a Dial in your app, put it in a case with two keys, then make it play a note. This takes a few minutes once you set up the registry." />
+      <PageHead title="Quick start" lede="Put a Dial in your app, put it in a case with two keys, then make it play a note. It takes a few minutes." />
       <H2 id="install" step={1}>Add the parts</H2>
-      <P>Add the four parts this page uses, and the sounds. The command needs the registry in <code>components.json</code> first, as <a href={href("installation")}>Installation</a> shows.</P>
+      <P>Add the four parts this page uses, and the sounds. In a project without SynthKit yet, follow <a href={href("installation")}>Installation</a> first.</P>
       <Install name={["dial", "key", "case", "display", "sounds"]} />
       <H2 id="dial" step={2}>A Dial in your app</H2>
       <P>Give the Dial a <code>value</code>, and a function that changes it as <code>onValueChange</code>. It works like any controlled input. It sits in your layout at one <a href={href("glossary", "cell")}>cell</a>, 72px square at default density.</P>
