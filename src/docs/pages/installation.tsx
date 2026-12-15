@@ -11,7 +11,7 @@ export function Installation() {
       <Code lang="text" file="prompt">{SETUP + "<what you want to build>"}</Code>
       <P>The steps below are the ones it follows.</P>
       <H2 id="shadcn" step={1}>Set up shadcn</H2>
-      <P>Start from a React project with Tailwind 4 and the <code>@/*</code> import alias. For a new project, <a href="https://ui.shadcn.com/docs/installation">shadcn's installation</a> for your framework, such as Vite or Next.js, sets up both. If it doesn't use shadcn yet, run its init command. <code>-d</code> takes the default base and preset; any base works, because the parts bring their own Radix.</P>
+      <P>Start from a React project with Tailwind 4 and the <code>@/*</code> import alias. For a new project, <a href="https://ui.shadcn.com/docs/installation">shadcn's installation</a> for your framework, such as Vite or Next.js, sets up both. On TypeScript 7, which a new Vite app has, give <code>paths</code> alone: it rejects the guide's <code>baseUrl</code>. If it doesn't use shadcn yet, run its init command. <code>-d</code> takes the default base and preset; any base works, because the parts bring their own Radix.</P>
       <Code lang="bash">npx shadcn@latest init -d</Code>
       <H2 id="registry" step={2}>Add the registry</H2>
       <P>Open <code>components.json</code> and add <code>@synthkit</code> under <code>registries</code>. This tells the shadcn command where to find SynthKit's parts.</P>

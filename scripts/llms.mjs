@@ -73,7 +73,7 @@ export function buildLlms({ nav, paths }) {
   const install = [
     "## Install",
     "",
-    "1. Start from a React project with Tailwind 4 and the `@/*` import alias; shadcn's guide for each framework sets up both (https://ui.shadcn.com/docs/installation). If it doesn't use shadcn yet, run `npx shadcn@latest init -d`, which takes the default base and preset without asking. Any base works: the parts bring their own Radix.",
+    "1. Start from a React project with Tailwind 4 and the `@/*` import alias; shadcn's guide for each framework sets up both (https://ui.shadcn.com/docs/installation). On TypeScript 7, which a new Vite app has, give \`paths\` alone: it rejects the guide's \`baseUrl\`. If it doesn't use shadcn yet, run `npx shadcn@latest init -d`, which takes the default base and preset without asking. Any base works: the parts bring their own Radix.",
     "2. Add the registry to `components.json`:",
     "",
     "```json",
