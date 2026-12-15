@@ -268,8 +268,9 @@ export function Preview({ children, code, lang, file, minH = 260, dark: dark0, s
       {tab === "code" && code ? codePanel("", false) : (
         <div id={`${id}-preview-panel`} role={code ? "tabpanel" : undefined} aria-labelledby={code ? `${id}-preview` : undefined}>
           <Stage {...look} minH={minH} host={open ? null : host} bleed={!!scenes || !!bleed}>
-            {/* rendered ahead of time (no host): the demo in place, and its code for the page's text version */}
-            {!host && <SynthKit material={pfc ? undefined : pm ?? base} finish={pfc?.finish} color={pfc?.color}>{demo}</SynthKit>}
+            {/* rendered ahead of time (no host): the demo in place, its wrapper drawing no box so the parts flow as they do
+                in the browser, where the demo is portalled out of it; and its code for the page's text version */}
+            {!host && <SynthKit material={pfc ? undefined : pm ?? base} finish={pfc?.finish} color={pfc?.color} style={{ display: "contents" }}>{demo}</SynthKit>}
           </Stage>
           {!host && code && <div hidden data-md-code={lang ?? "tsx"}><pre>{shown}</pre></div>}
         </div>
@@ -311,9 +312,10 @@ function Stage({ host, minH, dark, style, fill, bleed, density, sun, children }:
         style={{ ...style, minHeight: minH, background: dark ? "linear-gradient(var(--sk-sun),#151516,#2a2a2c)" : "linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi))", ["--sk-canvas" as any]: dark ? "#1f1f20" : "var(--canvas)" }}>
         <div ref={inner} className={`flex w-max min-w-full flex-wrap gap-4 ${bleed ? "items-stretch p-0 [&_.sk-stage]:rounded-none" : "items-center p-6 sm:p-8"} ${fill ? (bleed ? "min-h-full flex-1" : "m-auto") : "min-h-[inherit]"}`} style={{ minHeight: fill ? undefined : minH, justifyContent: "safe center" }}>{children && <div style={{ display: "contents" }}>{children}</div>}</div>
       </div>
-      {/* rendered ahead of time: fit the stage as the page loads, with the same function the live stage uses, and
-          again once the fonts are in, as they change what the labels measure */}
-      {children && <script dangerouslySetInnerHTML={{ __html: `(function(o){var f=function(){(${fitStage})(o,o.firstElementChild,${minH},${!!fill},${!!bleed})};f();document.fonts&&document.fonts.ready.then(f)})(document.currentScript.previousElementSibling)` }} />}
+      {/* rendered ahead of time: fit the stage as the page loads, with the same function the live stage uses; again
+          once the whole page is in, as the contents column after the article narrows it; and once the fonts are in,
+          as they change what the labels measure */}
+      {children && <script dangerouslySetInnerHTML={{ __html: `(function(o){var f=function(){(${fitStage})(o,o.firstElementChild,${minH},${!!fill},${!!bleed})};f();document.addEventListener("DOMContentLoaded",f);document.fonts&&document.fonts.ready.then(f)})(document.currentScript.previousElementSibling)` }} />}
     </SynthKit>
   )
 }
