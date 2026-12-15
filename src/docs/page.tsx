@@ -108,30 +108,33 @@ export function Code({ children, lang = "tsx", file, head, size, clip, maxH, noC
   )
 }
 
-/** Shrinks its content to fit the frame on narrow screens, so an instrument is never cropped. `both` fits the height
-    too (the modal, whose height is the window's). */
+/** Shrinks a stage's content to fit its frame on narrow screens, so an instrument is never cropped. `both` fits the
+    height too (the modal, whose height is the window's). It uses nothing from outside itself: a page rendered ahead of
+    time runs this same function inline, as the page loads, so the stage has its size before the page's code arrives
+    (Stage, below). */
+export function fitStage(o: HTMLElement, n: HTMLElement, minH: number, both: boolean, bleed: boolean) {
+  /* what shrinks: the whole demo, or (bleed) only what stands on the Stage, so the Stage itself keeps filling the
+     view and its padding stays put */
+  const st = bleed ? n.querySelector<HTMLElement>(".sk-stage") : null
+  const parts = st ? [...st.children] as HTMLElement[] : [n]
+  parts.forEach((p) => { p.style.zoom = "" })
+  const need = n.scrollWidth, have = o.clientWidth
+  const tall = both ? n.scrollHeight : 0, room = o.clientHeight
+  const c = st && getComputedStyle(st)
+  const padW = c ? parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) : 0
+  const padH = c ? parseFloat(c.paddingTop) + parseFloat(c.paddingBottom) : 0
+  const z = Math.min(need > have + 1 ? (have - padW) / (need - padW) : 1, both && tall > room + 1 ? (room - padH) / (tall - padH) : 1)
+  parts.forEach((p) => { p.style.zoom = z < 1 ? String(z) : "" })
+  /* the frame's height shrinks with what it shows; with a Stage, the Stage (and so the demo's own box) does too */
+  o.style.minHeight = `${Math.round(minH * z)}px`
+  if (st && !both) n.style.minHeight = `${Math.round(minH * z)}px`
+}
 function useFit(minH: number, both = false, bleed = false) {
   const outer = React.useRef<HTMLDivElement>(null), inner = React.useRef<HTMLDivElement>(null)
   React.useLayoutEffect(() => {
     const o = outer.current, n = inner.current
     if (!o || !n) return
-    const fit = () => {
-      /* what shrinks: the whole demo, or (bleed) only what stands on the Stage, so the Stage itself keeps filling the
-         view and its padding stays put */
-      const st = bleed ? n.querySelector<HTMLElement>(".sk-stage") : null
-      const parts = st ? [...st.children] as HTMLElement[] : [n]
-      parts.forEach((p) => { p.style.zoom = "" })
-      const need = n.scrollWidth, have = o.clientWidth
-      const tall = both ? n.scrollHeight : 0, room = o.clientHeight
-      const c = st && getComputedStyle(st)
-      const padW = c ? parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) : 0
-      const padH = c ? parseFloat(c.paddingTop) + parseFloat(c.paddingBottom) : 0
-      const z = Math.min(need > have + 1 ? (have - padW) / (need - padW) : 1, both && tall > room + 1 ? (room - padH) / (tall - padH) : 1)
-      parts.forEach((p) => { p.style.zoom = z < 1 ? String(z) : "" })
-      /* the frame's height shrinks with what it shows; with a Stage, the Stage (and so the demo's own box) does too */
-      o.style.minHeight = `${Math.round(minH * z)}px`
-      if (st && !both) n.style.minHeight = `${Math.round(minH * z)}px`
-    }
+    const fit = () => fitStage(o, n, minH, both, bleed)
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(o)
@@ -208,9 +211,10 @@ export function Preview({ children, code, lang, file, minH = 260, dark: dark0, s
   const frame = React.useRef<HTMLDivElement>(null)
   const expand = React.useRef<HTMLButtonElement>(null)
   /* The one running demo is rendered into `host`, a node of its own that the stage on the page and the stage in the
-     modal each take in turn, so its state (a recording, a held note) carries across. */
+     modal each take in turn, so its state (a recording, a held note) carries across. Rendered ahead of time, at
+     build (vite.config.ts, routes()), there is no node to take, so the demo is drawn in place. */
   const [host] = React.useState(() => {
-    if (typeof document === "undefined") return null
+    if (typeof window === "undefined") return null
     const el = document.createElement("div")
     el.style.display = "contents"
     return el
@@ -263,7 +267,11 @@ export function Preview({ children, code, lang, file, minH = 260, dark: dark0, s
       <SynthKit material={pfc ? undefined : pm ?? base} finish={pfc?.finish} color={pfc?.color}>{host && createPortal(demo, host)}</SynthKit>
       {tab === "code" && code ? codePanel("", false) : (
         <div id={`${id}-preview-panel`} role={code ? "tabpanel" : undefined} aria-labelledby={code ? `${id}-preview` : undefined}>
-          <Stage {...look} minH={minH} host={open ? null : host} bleed={!!scenes || !!bleed} />
+          <Stage {...look} minH={minH} host={open ? null : host} bleed={!!scenes || !!bleed}>
+            {/* rendered ahead of time (no host): the demo in place, and its code for the page's text version */}
+            {!host && <SynthKit material={pfc ? undefined : pm ?? base} finish={pfc?.finish} color={pfc?.color}>{demo}</SynthKit>}
+          </Stage>
+          {!host && code && <div hidden data-md-code={lang ?? "tsx"}><pre>{shown}</pre></div>}
         </div>
       )}
       {open && (
@@ -287,8 +295,8 @@ export function Preview({ children, code, lang, file, minH = 260, dark: dark0, s
 /** A stage: the lit backdrop and the demo fitted to its width. It holds the running demo when
     given `host`; without it, it keeps its height and shows the empty backdrop. In the modal (`fill`) it fills the
     space, with the demo centred in it; the Tokens menu opens over it and moves nothing. */
-function Stage({ host, minH, dark, style, fill, bleed, density, sun }: {
-  host: HTMLElement | null; minH: number; dark: boolean; style?: React.CSSProperties; fill?: boolean; density?: Density; sun?: number
+function Stage({ host, minH, dark, style, fill, bleed, density, sun, children }: {
+  host: HTMLElement | null; children?: React.ReactNode; minH: number; dark: boolean; style?: React.CSSProperties; fill?: boolean; density?: Density; sun?: number
   /** For a demo that stands on its own Stage (a kit): no padding of ours, and its Stage fills the whole view, edge to
       edge, so the scene is the backdrop. The Stage centres the instrument itself. */
   bleed?: boolean
@@ -301,8 +309,11 @@ function Stage({ host, minH, dark, style, fill, bleed, density, sun }: {
     <SynthKit density={density} sun={sun} className={fill ? "flex min-h-[55%] flex-col md:absolute md:inset-0" : undefined}>
       <div ref={outer} className={`overflow-x-auto ${fill ? "flex min-h-0 flex-1 overflow-hidden" : ""}`}
         style={{ ...style, minHeight: minH, background: dark ? "linear-gradient(var(--sk-sun),#151516,#2a2a2c)" : "linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi))", ["--sk-canvas" as any]: dark ? "#1f1f20" : "var(--canvas)" }}>
-        <div ref={inner} className={`flex w-max min-w-full flex-wrap gap-4 ${bleed ? "items-stretch p-0 [&_.sk-stage]:rounded-none" : "items-center p-6 sm:p-8"} ${fill ? (bleed ? "min-h-full flex-1" : "m-auto") : "min-h-[inherit]"}`} style={{ minHeight: fill ? undefined : minH, justifyContent: "safe center" }} />
+        <div ref={inner} className={`flex w-max min-w-full flex-wrap gap-4 ${bleed ? "items-stretch p-0 [&_.sk-stage]:rounded-none" : "items-center p-6 sm:p-8"} ${fill ? (bleed ? "min-h-full flex-1" : "m-auto") : "min-h-[inherit]"}`} style={{ minHeight: fill ? undefined : minH, justifyContent: "safe center" }}>{children && <div style={{ display: "contents" }}>{children}</div>}</div>
       </div>
+      {/* rendered ahead of time: fit the stage as the page loads, with the same function the live stage uses, and
+          again once the fonts are in, as they change what the labels measure */}
+      {children && <script dangerouslySetInnerHTML={{ __html: `(function(o){var f=function(){(${fitStage})(o,o.firstElementChild,${minH},${!!fill},${!!bleed})};f();document.fonts&&document.fonts.ready.then(f)})(document.currentScript.previousElementSibling)` }} />}
     </SynthKit>
   )
 }

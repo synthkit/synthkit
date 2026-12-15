@@ -49,6 +49,8 @@ export function buildLlms({ nav, paths }) {
   const items = Object.fromEntries(registry.items.map((i) => [i.name, i]))
   const { tables } = extract()
   const url = (id) => `${SITE}${paths[id]}`
+  /* every page has a Markdown version at its address plus .md (scripts/page-md.mjs), which is what agents should read */
+  const md = (id) => `${url(id)}.md`
   const lede = ledeFor
   const pages = (g) => [...(g.first ? [g.first] : []), ...g.pages]
   const registryUrl = `${registry.homepage}/r/{name}.json`
@@ -94,12 +96,12 @@ export function buildLlms({ nav, paths }) {
   ].join("\n")
 
   /* ---------- llms.txt: the index ---------- */
-  const index = ["# SynthKit", "", summary, "", about, "", install]
+  const index = ["# SynthKit", "", summary, "", about, "", "Each page below links to its Markdown version: any page on synthkit.dev reads as Markdown at its address plus `.md`.", "", install]
   for (const g of nav) {
     index.push(`## ${g.group}`, "")
     for (const p of pages(g)) {
       const item = g.group === "Components" ? itemOf(p.title)?.name : items[p.id] ? p.id : undefined
-      index.push(`- [${p.title}](${url(p.id)}): ${lede(p.id)}${item && g.group !== "Components" ? ` Install: \`@synthkit/${item}\`.` : ""}`)
+      index.push(`- [${p.title}](${md(p.id)}): ${lede(p.id)}${item && g.group !== "Components" ? ` Install: \`@synthkit/${item}\`.` : ""}`)
     }
     index.push("")
   }
@@ -138,7 +140,7 @@ export function buildLlms({ nav, paths }) {
     /* a component in the same file with no page of its own (Pocket, in the Case's file) is listed with it */
     const also = [...item.src.matchAll(/export function (\w+)/g)].map((m) => m[1]).filter((n) => n !== p.title && !withPage.has(n) && tables[n]?.props.length)
     const t = tables[p.title]
-    full.push(`### ${p.title}`, "", lede(p.id), "", `Docs: ${url(p.id)}`, "")
+    full.push(`### ${p.title}`, "", lede(p.id), "", `Docs: ${md(p.id)}`, "")
     full.push("```", add(item.name), "```", "")
     const css = cssOf(item.name)
     full.push(`Import: \`import { ${[p.title, ...also].join(", ")} } from "@/components/synthkit/${item.name}"\`. Stylesheet: ${css.length ? `\`${css[0]}\`, imported by the command` : "none of its own"}.`, "")
@@ -158,7 +160,7 @@ export function buildLlms({ nav, paths }) {
       const src = read(file.path)
       const name = /export function (\w+)/.exec(src)?.[1]
       const parts = item.registryDependencies.map((d) => d.replace("@synthkit/", "")).filter((d) => d !== "synthkit")
-      full.push(`### ${p.title}`, "", item.description, "", `Docs: ${url(p.id)}`, "", "```", add(p.id), "```", "")
+      full.push(`### ${p.title}`, "", item.description, "", `Docs: ${md(p.id)}`, "", "```", add(p.id), "```", "")
       full.push(`Installs ${item.files.map((f) => `\`${f.target}\``).join(" and ")}, with ${parts.map((d) => `\`@synthkit/${d}\``).join(", ")} and their stylesheets. Use it with \`import { ${name} } from "@/${file.target.replace(/\.tsx?$/, "")}"\`.`, "")
     }
   }

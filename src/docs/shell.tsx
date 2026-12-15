@@ -100,7 +100,7 @@ function reveal(group: string) {
   listeners.forEach((l) => l())
 }
 function useClosed() {
-  return React.useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l) }, () => closed)
+  return React.useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l) }, () => closed, () => closed)
 }
 
 /* The sidebar, one for Docs, Components, Blocks, Kits and Audio, pinned to the window's left edge, each section a

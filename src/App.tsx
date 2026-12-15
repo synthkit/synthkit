@@ -96,8 +96,11 @@ function ThemeToggle() {
   )
 }
 
+type TocItem = { id: string; text: string; step?: string }
 function Toc({ id }: { id: string }) {
-  const [items, setItems] = React.useState<{ id: string; text: string; step?: string }[]>([])
+  /* rendered ahead of time, the list is the page's headings as the build read them from a first render (vite.config.ts,
+     pageHtml); in the browser it is read from the page itself */
+  const [items, setItems] = React.useState<TocItem[]>(() => (typeof window === "undefined" && (globalThis as { __skToc?: TocItem[] }).__skToc) || [])
   React.useEffect(() => {
     const title = (h: HTMLElement) => { const t = (h.querySelector("[data-title]") ?? h).cloneNode(true) as HTMLElement; t.querySelector(".sr-only")?.remove(); return t.textContent || "" }
     const t = setTimeout(() => setItems([...document.querySelectorAll<HTMLElement>("main [data-toc]")].map((h) => ({ id: h.id, text: title(h), step: h.dataset.step }))), 30)

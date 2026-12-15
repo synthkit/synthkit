@@ -7,6 +7,8 @@ import * as React from "react"
 import { renderToString } from "react-dom/server"
 import { extract, propsTables } from "./scripts/props.mjs"
 import { buildLlms, ledeFor } from "./scripts/llms.mjs"
+import { pageMarkdown } from "./scripts/page-md.mjs"
+import { parseHTML } from "linkedom"
 
 /* virtual:docs-index: the search index, extracted from the page sources at build time so the sources themselves
    don't ship. Page titles and groups come from the nav at runtime; this adds ledes, section headings, option titles
@@ -115,8 +117,9 @@ function preview() {
 /* Real 404s on Netlify, and a <head> of its own for each page. The site is one page, so Netlify can't tell a page's
    path from a made-up one. This writes a _redirects file that serves each path the router knows (ROUTES in
    src/docs/nav.tsx, read by loading that module) with 200, and netlify.toml serves anything else with 404.
-   Search engines and link previews read a page's <head> before any script runs, so each page is served its own copy
-   of index.html, pages/<path>.html, with its title, its lede as the description, its address as the canonical
+   Search engines, link previews and agents read a page before any script runs, so each page is served its own copy
+   of index.html, pages/<path>.html, with the page itself already drawn in it (pageHtml, above), a link to its text
+   version (pages/<path>.md, served at the page's address plus .md, scripts/page-md.mjs), its title, its lede as the description, its address as the canonical
    link and og:url, and its own share picture where it has one (Page.image). A folder that opens its group's
    first page (/docs/guides) is served that page's copy, so its
    canonical link names the page. A public build also writes robots.txt and sitemap.xml; a preview build (SK_PREVIEW=1)
@@ -130,22 +133,33 @@ const BUILD_CACHE = path.resolve(__dirname, "node_modules/.vite-build")
 const FIRST = (process.env.SK_FIRST_REDIRECTS ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 const SITE = "https://synthkit.dev"
 type Chunk = { type: string; fileName: string; isEntry?: boolean; facadeModuleId?: string | null; imports?: string[]; viteMetadata?: { importedCss: Set<string> } }
-type Head = { file: string; url: string; title: string; lede: string; image?: { src: string; alt: string } }
+type Head = { file: string; url: string; title: string; lede: string; image?: { src: string; alt: string }; body: string; links: string; md: string }
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
-/* The home page as HTML, for index.html: what the page draws with nothing loaded, so a reader on a slow line sees it
-   as soon as the stylesheet is in, not once the scripts have run. The app is rendered here as it would be at "/",
-   with stand-ins for the few things of the browser's it reads while rendering (the address, the saved theme). The
-   page's own code then draws over it (src/main.tsx). */
-async function homeHtml(server: { ssrLoadModule(id: string): Promise<Record<string, unknown>> }) {
+/* A page as HTML, for its file: what the page draws with nothing loaded, so a reader on a slow line sees it as soon as
+   the stylesheet is in, and a crawler or an agent that runs no scripts reads the whole page. The app is rendered here
+   as it would be at the page's address, with stand-ins for the few things of the browser's it reads while rendering
+   (the address, the saved theme). The page's own code then draws over it (src/main.tsx). */
+async function pageHtml(server: { ssrLoadModule(id: string): Promise<Record<string, unknown>> }, id: string, pathname: string) {
   const g = globalThis as Record<string, unknown>
-  const stand = { location: { pathname: "/", hash: "", search: "", href: SITE + "/", origin: SITE }, history: { replaceState() {} }, localStorage: { getItem: () => null, setItem() {} }, document: { documentElement: { dataset: {} } } }
+  const stand = { location: { pathname, hash: "", search: "", href: SITE + pathname, origin: SITE }, history: { replaceState() {} }, localStorage: { getItem: () => null, setItem() {} }, document: { title: "", documentElement: { dataset: {} } } }
   const was = Object.fromEntries(Object.keys(stand).map((k) => [k, Object.getOwnPropertyDescriptor(g, k)]))
   for (const [k, value] of Object.entries(stand)) Object.defineProperty(g, k, { value, configurable: true, writable: true })
   try {
     const { App, ensure } = (await server.ssrLoadModule("/src/App.tsx")) as { App: React.ComponentType; ensure(id: string): Promise<void> }
-    await ensure("home")
+    await ensure(id)
+    /* twice: the page's contents list is read from its headings once it has drawn (Toc, src/App.tsx), so the first
+       render finds them, the same way, and the second draws the list */
+    const { document } = parseHTML(`<!doctype html><html><body>${renderToString(React.createElement(App))}</body></html>`)
+    g.__skToc = [...document.querySelectorAll("main [data-toc]")].map((h: HTMLElement) => {
+      const t = (h.querySelector("[data-title]") ?? h).cloneNode(true) as HTMLElement
+      t.querySelector(".sr-only")?.remove()
+      return { id: h.id, text: t.textContent || "", step: h.dataset.step }
+    })
     return renderToString(React.createElement(App))
-  } finally { for (const k of Object.keys(stand)) { if (was[k]) Object.defineProperty(g, k, was[k]!); else delete g[k] } }
+  } finally {
+    delete g.__skToc
+    for (const k of Object.keys(stand)) { if (was[k]) Object.defineProperty(g, k, was[k]!); else delete g[k] }
+  }
 }
 function routes() {
   let home = "", homeLinks = ""
@@ -155,24 +169,38 @@ function routes() {
     name: "routes",
     configResolved(c: { build: { outDir: string }; root: string }) { outDir = path.resolve(c.root, c.build.outDir) },
     async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }, _: unknown, bundle: Record<string, Chunk>) {
-      /* The home page's code is a file of its own, fetched by the app once it runs, and its styles come with it. Its
-         HTML is in index.html from the start, so index.html asks for those styles itself, and for the code early. */
-      const first = Object.values(bundle).find((c) => c.type === "chunk" && c.facadeModuleId?.endsWith("/src/docs/pages/home.tsx"))
-      if (!first) throw new Error("routes: the home page's code was not found in the build")
-      const css = new Set<string>(), js = new Set<string>()
-      const walk = (c: Chunk) => { if (js.has(c.fileName)) return; js.add(c.fileName); c.viteMetadata?.importedCss.forEach((f) => css.add(f)); c.imports?.forEach((f) => bundle[f] && walk(bundle[f])) }
-      walk(first)
+      /* A page's code is a file of its own, fetched by the app once it runs, and its styles come with it. Its HTML is
+         in its file from the start, so the file asks for those styles itself, and for the code early. */
       const entry = Object.values(bundle).find((c) => c.type === "chunk" && c.isEntry)
       const have = new Set<string>(); const seen = (c: Chunk) => { if (have.has(c.fileName)) return; have.add(c.fileName); c.viteMetadata?.importedCss.forEach((f) => have.add(f)); c.imports?.forEach((f) => bundle[f] && seen(bundle[f])) }
       if (entry) seen(entry)
-      homeLinks = [...[...css].filter((f) => !have.has(f)).map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...[...js].filter((f) => !have.has(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)].join("\n")
+      const linksOf = (file: string) => {
+        const first = Object.values(bundle).find((c) => c.type === "chunk" && c.facadeModuleId?.endsWith(`/src/docs/pages/${file}.tsx`))
+        if (!first) throw new Error(`routes: the code of src/docs/pages/${file}.tsx was not found in the build`)
+        const css = new Set<string>(), js = new Set<string>()
+        const walk = (c: Chunk) => { if (js.has(c.fileName)) return; js.add(c.fileName); c.viteMetadata?.importedCss.forEach((f) => css.add(f)); c.imports?.forEach((f) => bundle[f] && walk(bundle[f])) }
+        walk(first)
+        return [...[...css].filter((f) => !have.has(f)).map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...[...js].filter((f) => !have.has(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)].join("\n")
+      }
+      homeLinks = linksOf("home")
+      /* each page's module, as src/docs/nav.tsx names it: const X = () => import("@docs/pages/<file>") … { id, load: X } */
+      const nav = fs.readFileSync(path.resolve(__dirname, "src/docs/nav.tsx"), "utf8")
+      const fileOfLoader = Object.fromEntries([...nav.matchAll(/const (\w+) = \(\) => import\("@docs\/pages\/([\w-]+)"\)/g)].map((m) => [m[1], m[2]]))
+      const moduleOf = Object.fromEntries([...nav.matchAll(/\{ id: "([\w-]+)"[^}]*?load: (\w+)/g)].map((m) => [m[1], fileOfLoader[m[2]]]))
       const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), cacheDir: BUILD_CACHE, server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
       try {
         const { ROUTES, PATHS, ALL, pageAt } = (await server.ssrLoadModule("/src/docs/nav.tsx")) as { ROUTES: string[]; PATHS: Record<string, string>; ALL: { id: string; title: string; image?: { src: string; alt: string } }[]; pageAt(p: string): string | undefined }
-        heads = ALL.map((p) => ({ file: `pages${PATHS[p.id]}.html`, url: SITE + PATHS[p.id], title: `${p.title} · SynthKit`, lede: ledeFor(p.id), image: p.image }))
-        home = await homeHtml(server)
+        heads = []
+        for (const p of ALL) {
+          if (!moduleOf[p.id]) throw new Error(`routes: no page module found for "${p.id}" in src/docs/nav.tsx`)
+          const body = await pageHtml(server, p.id, PATHS[p.id])
+          heads.push({ file: `pages${PATHS[p.id]}.html`, url: SITE + PATHS[p.id], title: `${p.title} · SynthKit`, lede: ledeFor(p.id), image: p.image, body, links: linksOf(moduleOf[p.id]), md: pageMarkdown(body, { url: SITE + PATHS[p.id] }) })
+        }
+        home = await pageHtml(server, "home", "/")
         const fileOf = (r: string) => (r === "/" ? "/index.html" : `/pages${PATHS[pageAt(r)!]}.html`)
-        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  ${fileOf(r)}  200`)].join("\n") + "\n" })
+        /* each page's text version at its address plus .md (scripts/page-md.mjs) */
+        const mdRoutes = ALL.map((p) => `${PATHS[p.id]}.md  /pages${PATHS[p.id]}.md  200`)
+        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  ${fileOf(r)}  200`), ...mdRoutes].join("\n") + "\n" })
         if (!PREVIEW) {
           this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\nDisallow: /pages/\n\nSitemap: ${SITE}/sitemap.xml\n` })
           /* plus the Showcase builds we host, which live on synthkit.dev though another project serves them */
@@ -193,12 +221,13 @@ function routes() {
       fs.writeFileSync(index, shell.replace("</head>", () => `${homeLinks}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${home}</div>`))
       const meta = (html: string, attr: string, value: string) => html.replace(new RegExp(`(<meta ${attr} content=")[^"]*(")`), `$1${esc(value)}$2`)
       for (const h of heads) {
-        let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)}</title>`).replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${h.url}$2`)
+        let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)}</title>`).replace("</head>", () => `${h.links}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${h.body}</div>`).replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${h.url}$2`)
         html = meta(meta(html, 'property="og:title"', h.title), 'property="og:url"', h.url)
         if (h.lede) html = meta(meta(html, 'name="description"', h.lede), 'property="og:description"', h.lede)
         if (h.image) html = meta(meta(html, 'property="og:image"', SITE + h.image.src), 'property="og:image:alt"', h.image.alt)
         fs.mkdirSync(path.dirname(path.join(outDir, h.file)), { recursive: true })
-        fs.writeFileSync(path.join(outDir, h.file), html)
+        fs.writeFileSync(path.join(outDir, h.file), html.replace("</head>", () => `<link rel="alternate" type="text/markdown" href="${h.url}.md">\n</head>`))
+        fs.writeFileSync(path.join(outDir, h.file.replace(/\.html$/, ".md")), h.md)
       }
     },
   }
