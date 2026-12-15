@@ -13,7 +13,7 @@ export function SharedProps() {
       <P>A part takes the first of these it finds.</P>
       <ol className="mx-steps">
         <li>Its own <code>material</code>, <code>finish</code> or <code>color</code>. Case, Display, Screw and Jack always have one, their default material, and a piano Keybed keeps Studio naturals.</li>
-        <li>For print and flush parts in a Case, the surface they sit on. These are Print, and a flush Dial, Encoder, Selector, Fader, Display, Grille, RecordPlayer, DiscPlayer, Key, Toggle, Switch or SlideSwitch. The surface is the bed when they are written inside a Pocket, or in a Case with a full bed. Otherwise it is the case. The bed counts as Carbon, so print on it is light.</li>
+        <li>For print and flush parts in a Case, the surface they sit on. These are Print, and a flush Dial, Encoder, Selector, Roller, Wheel, Fader, Ribbon, Stick, Display, Grille, RecordPlayer, DiscPlayer, Key, Toggle, Switch or SlideSwitch. The surface is the bed when they are written inside a Pocket, or in a Case with a full bed. Otherwise it is the case. The bed counts as Carbon, so print on it is light.</li>
         <li>The nearest <code>&lt;SynthKit&gt;</code>.</li>
         <li>The Case it sits in, when that Case is given a material.</li>
         <li>Studio.</li>

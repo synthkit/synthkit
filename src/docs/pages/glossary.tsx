@@ -24,7 +24,7 @@ const HARDWARE: Term[] = [
   ["Scale", "The printed marks round a Dial, or beside a Fader, that show where the value is.", "dial"],
   ["Slide switch", "A small cap that slides between two or three set positions. The SlideSwitch is one.", "slide-switch"],
   ["Slide-rule dial", "A long window of printed scales with a pointer that moves along it. The SlideRule is one.", "slide-rule"],
-  ["Spring", "What brings a part back. A pressed part always springs back up; a Wheel, Ribbon or Stick, or a Fader with spring, returns to its centre when let go.", "behaviour"],
+  ["Spring", "What brings a part back. A pressed part always springs back up; a Stick, or a Wheel, Ribbon or Fader with spring, returns to its centre when let go.", "behaviour"],
   ["Thumbstick", "A small stick you push any way with your thumb. It springs back to the centre. The Stick is one.", "stick"],
   ["Thumbwheel", "A small wheel you turn by its edge, rolling options past a window. The Roller is one.", "roller"],
   ["Travel", "How far a part goes down when pressed. Every part shares one travel; rubber keys and the Pad go half as far.", "behaviour"],

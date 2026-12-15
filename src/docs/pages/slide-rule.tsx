@@ -35,7 +35,7 @@ function Tuner() {
 
 export const SlideRulePage = () => ComponentPage({
   use: [
-    "Use it to show a value against printed scales, set by a Dial or Roller beside it.",
+    "Use it to show a value against printed scales, set by a Dial or Roller beside it, as on a [slide-rule dial](glossary#slide-rule-dial).",
     "For a value in numbers, use a Display.",
   ],
   anatomy: [
@@ -45,7 +45,7 @@ export const SlideRulePage = () => ComponentPage({
     ["Pointer", "A fine line across the bands at the value."],
   ],
   spans: ["4x1", "2x1 or larger. Each row holds one or two bands, so three bands need two rows."],
-  title: "SlideRule", lede: "A SlideRule is a [slide-rule dial](glossary#slide-rule-dial), a tuning window as on a radio. A pointer moves across its printed scales to show the value.",
+  title: "SlideRule", lede: "A SlideRule is a slide-rule dial, a tuning window as on a radio. A pointer moves across its printed scales to show the value.",
   install: "slide-rule",
   usage: { file: "tuning.tsx", code: USAGE },
   main: { minH: 240, node: <Tuner />, code: `const [v, setV] = React.useState(42)

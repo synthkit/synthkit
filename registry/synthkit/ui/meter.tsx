@@ -10,16 +10,16 @@ export type MeterProps = PartProps & {
   label: string
   /** Sets the progress, from min to max. Default: min. */
   value?: number
-  /** Sets the low end of the range. */
+  /** Sets the low end of the range. Default: 0. */
   min?: number
-  /** Sets the high end of the range. */
+  /** Sets the high end of the range. Default: 100. */
   max?: number
-  /** Sets the colour of the lit pixels. */
+  /** Sets the colour of the lit pixels. Default: "active". */
   tone?: Tone
   /** Shows a task of unknown length, as a short block of pixels stepping back and forth. It holds still when the
    *  system asks for reduced motion. Default: false. */
   indeterminate?: boolean
-  /** Prints the percentage on the screen. */
+  /** Prints the percentage on the screen. Default: true. */
   readout?: boolean
   className?: string
   style?: React.CSSProperties

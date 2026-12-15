@@ -19,12 +19,12 @@ export type RecordPlayerProps = PartProps & {
   defaultPlaying?: boolean
   /** Runs when the record is pressed, with whether it should now play. */
   onPlayingChange?: (playing: boolean) => void
-  /** Sets the speed, in turns a minute: 33 (which plays at a real 33⅓) or 45. */
+  /** Sets the speed, in turns a minute: 33 (which plays at a real 33⅓) or 45. Default: 33. */
   speed?: 33 | 45
   /** Sets how far through the side the arm is, from 0 at the record's edge to 1 at its label. Default: the first
    *  groove while playing, and parked on its rest when stopped. */
   progress?: number
-  /** Colours the record's label, in any palette colour. */
+  /** Colours the record's label, in any palette colour. Default: "brick". */
   record?: Color
   /** Leaves the record off, so the bare platter shows with its mat. Pressing still starts and stops it, and the
    *  platter turns. Default: false. */

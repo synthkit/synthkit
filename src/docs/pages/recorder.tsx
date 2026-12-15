@@ -21,7 +21,7 @@ export function RecorderPage() {
       <P>The loop is <code>groove.ts</code>, a list of notes played through the synth voice and drums from <a href={href("basics")}>Audio basics</a>. It schedules each note on the audio clock a little ahead, so the beat stays in time.</P>
       <TakeIt name="in-1" source={SOURCE} also={{ file: "groove.ts", source: GROOVE }} changes={[
         ["Change the Tempo knob", <>Set <code>knob="fluted"</code> on the Tempo Dial. The knob takes the fluted style, with a dot for its pointer.</>],
-        ["Change the case", <>Set <code>material="night"</code> on the Case. The case turns dark. The <code>&lt;SynthKit&gt;</code> round it keeps the parts Studio.</>],
+        ["Change the case", <>Set <code>material="night"</code> on the Case. The case and the parts in it turn dark. To keep the keys pale, wrap the Case in <code>&lt;SynthKit material="studio"&gt;</code>.</>],
         ["Show the levels", <>Set <code>scene="levels"</code> on the Display. The screen shows level meters in place of the time.</>],
       ]} />
       <H2 id="built-from">Built from</H2>

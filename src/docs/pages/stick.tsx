@@ -73,7 +73,7 @@ const hold = (on) => [45, 57, 64].forEach((midi) => (on ? synth.noteOn(midi) : s
   ],
   behaviour: [
     "It pushes any way from the centre. Let go and it springs back on the shared [spring](glossary#spring).",
-    "It ticks once as it settles in the centre.",
+    "It makes no sound.",
   ],
   a11y: [
     "Read as a thumbstick, named by its label.",
