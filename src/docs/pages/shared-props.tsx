@@ -5,7 +5,7 @@ import { PART } from "@docs/part-page"
 export function SharedProps() {
   return (
     <>
-      <PageHead title="Shared props" lede="Shared props are the props each part takes as well as its own. Each part's page lists its own props and links here for these." />
+      <PageHead title="Shared props" lede="Shared props are the props each part takes as well as its own." />
       <H2 id="props">Props</H2>
       <Props rows={PART} />
       <P>Parts that sit in the page flow, such as Button, take no <code>span</code> or <code>at</code>. Each part's default <code>span</code> and the sizes it takes are under Sizes on its page.</P>
@@ -15,6 +15,7 @@ export function SharedProps() {
         <li>Its own <code>material</code>, <code>finish</code> or <code>color</code>. Case, Display, Screw and Jack always have one, their default material, and a piano Keybed keeps Studio naturals.</li>
         <li>For print and flush parts in a Case, the surface they sit on. These are Print, and a flush Dial, Encoder, Selector, Fader, Display, Grille, RecordPlayer, DiscPlayer, Key, Toggle, Switch or SlideSwitch. The surface is the bed when they are written inside a Pocket, or in a Case with a full bed. Otherwise it is the case. The bed counts as Carbon, so print on it is light.</li>
         <li>The nearest <code>&lt;SynthKit&gt;</code>.</li>
+        <li>The Case it sits in, when that Case is given a material.</li>
         <li>Studio.</li>
       </ol>
       <Props head={["Part", "Default", "Finish", "Colour"]} rows={[
@@ -25,7 +26,7 @@ export function SharedProps() {
         ["Keybed, piano naturals", "studio", "matte", "Chalk"],
         ["Every other part", "studio", "matte", "Chalk"],
       ]} />
-      <P>Case, Display, Screw, Jack and a piano Keybed's naturals carry their own material, so a <code>&lt;SynthKit&gt;</code> round them doesn't change them. Set <code>material</code> on them directly. Rubber, round and pill keys are keycaps, so they take the instrument's surface.</P>
+      <P>To change a Case, Display, Screw, Jack or piano Keybed, set <code>material</code> on it directly. A Keybed's round, pill and rubber keys take the surface round them, as other parts do.</P>
     </>
   )
 }

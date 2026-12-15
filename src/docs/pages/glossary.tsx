@@ -1,5 +1,5 @@
 import * as React from "react"
-import { PageHead, H2, P } from "@docs/page"
+import { PageHead, H2 } from "@docs/page"
 import { href, ALL, labelOf } from "@docs/nav"
 
 /* Words the docs use, each with one meaning. A term earns its place when other pages use it and a reader might not
@@ -83,15 +83,12 @@ function Terms({ terms }: { terms: Term[] }) {
 export function Glossary() {
   return (
     <>
-      <PageHead title="Glossary" lede="The words these docs use, each with one meaning. Pages link here the first time they use one." />
+      <PageHead title="Glossary" lede="What a detent, a bed, a span or a CC means, in a sentence or two. Each term links to the page that shows it in use." />
       <H2 id="hardware">Hardware</H2>
-      <P>Words from the gear itself. Part names follow them.</P>
       <Terms terms={HARDWARE} />
       <H2 id="building">Building</H2>
-      <P>How SynthKit lays out and draws an instrument.</P>
       <Terms terms={SYNTHKIT} />
       <H2 id="audio">Audio</H2>
-      <P>Words from making the sound and connecting to other gear.</P>
       <Terms terms={AUDIO} />
     </>
   )

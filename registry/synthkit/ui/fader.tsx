@@ -1,7 +1,8 @@
 "use client"
 /* Fader: a gripped cap on a stem, running in a slot cut through the body, with a printed scale.
    It stops at each step: 11 positions by default (set step for more or fewer), with a mark at each stop when there are
-   20 or fewer. The index line lights while the cap is held or has focus. Radix Slider: drag the cap, click the slot to jump, arrows, Page Up/Down, Home/End. */
+   20 or fewer. The index line lights while the cap is held or has focus. Radix Slider: drag the cap, click the slot to
+   jump, arrows, Home/End; Page Up/Down and Shift+arrow move a fifth of the range. */
 import * as React from "react"
 import { Slider as SliderPrimitive } from "radix-ui"
 import { caps, cn, usePart, useDetentSound, useControlled, useSpringReturn, useFlash, capAttrs, type PartProps, type Color, DEFAULT_SPANS } from "@/lib/synthkit"
@@ -94,7 +95,19 @@ export function Fader({ orientation = "vertical", label, unit = "", scale = "ful
             onPointerDown={() => { ret.hold(); setActive(true) }}
             onPointerUp={letGo}
             onLostPointerCapture={letGo}
-            onKeyDown={(e) => { ret.hold(); if (/^(Arrow|Page|Home|End)/.test(e.key)) flash() }}
+            onKeyDown={(e) => {
+              ret.hold()
+              if (/^(Arrow|Page|Home|End)/.test(e.key)) flash()
+              /* Page Up/Down and Shift+arrow move a fifth of the range in whole steps, as a Ribbon's page keys do */
+              const dir = e.key === "PageUp" ? 1 : e.key === "PageDown" ? -1 : e.shiftKey ? ({ ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 } as Record<string, number>)[e.key] : 0
+              if (!dir || p.disabled) return
+              e.preventDefault()
+              const jump = Math.max(1, Math.round((max - min) / 5 / step)) * step
+              const n = Math.min(max, Math.max(min, snap(vRef.current + dir * jump)))
+              if (n === vRef.current) return
+              change([n])
+              if (!spring) p.onValueCommit?.(n)
+            }}
             onKeyUp={() => { if (spring) ret.release(vRef.current - mid) }}
           >
             <SliderPrimitive.Track className="sk-groove" />

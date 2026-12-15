@@ -23,7 +23,7 @@ export function Tokens() {
   const sliders = [["seam", "Seam", 0, 12, "px"], ["frame", "Frame", 0, 48, "px"], ["radius", "Radius", 4, 24, "px"], ["smoothing", "Smoothing", 0, 100, "%"], ["bezel", "Bezel", 0, 30, "%"]] as const
   return (
     <>
-      <PageHead title="Tokens" lede="Tokens are the CSS custom properties you can set. Six of them set the size and shape of the parts, from the cell to the bezel round a screen." />
+      <PageHead title="Tokens" lede="Tokens are the CSS custom properties that change how the parts look. The ones you'll set most size and shape the parts, from the cell to the bezel round a screen." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 my-6">
         {sliders.map(([k, l, mn, mx, u]) => (
           <label key={k} className="block rounded-2xl border border-[var(--line)] bg-[var(--card)] px-4 py-3">
@@ -55,8 +55,8 @@ export function Tokens() {
       <Props head={["Token", "Type", "Default", "Use it for"]} rows={[
         ["--sk-u", "length", "72px", "The size of one cell. Density sets it to 56, 72 or 88px."],
         ["--sk-seam", "length", "2px", "The gap between parts, and the bed's margin on a case."],
-        ["--sk-frame", "length", "2 × radius", "The case's frame round the bed. It is twice the radius unless you set it, so it stays in proportion as corners change. The case's corner is the bed's corner plus the frame, so the two stay concentric: set the frame to the margin you want round the parts, and the corner follows."],
-        ["--sk-smoothing", "0–1", ".6", "Corner smoothing. 0.6 matches Corner smoothing at 60% in Figma."],
+        ["--sk-frame", "length", "2 × radius", "The case's border round its bed, twice the radius unless you set it. The case's corner is the bed's corner plus the frame, so the two stay concentric."],
+        ["--sk-smoothing", "number", ".6", "Corner smoothing, from 0 to 1. 0.6 matches Corner smoothing at 60% in Figma."],
         ["--sk-radius", "length", "8px", "The corner radius of a part. Each container works its corner out from it: a container's corner is the corner inside it plus the gap, so the two stay concentric. A card of your own round parts takes this radius plus its padding."],
         ["--sk-bezel", "number", ".09", "The surround between the glass and the body's edge on a Display, SlideRule and Gauge, as a fraction of a cell, so it keeps its proportion at every density. Set it on one part with style to change only that part. A flush Display has none."],
         ["--sk-sun", "angle", "315deg", "Where the sun is, as a compass angle. 0 is the top, 90 the right and 315 the top left. Read it in your own CSS."],
@@ -68,9 +68,9 @@ export function Tokens() {
         ["--sk-font-print", "font-family", "Archivo", "The face for words printed in capitals, such as labels, captions, Selector positions and rule titles."],
         ["--sk-font-print-width", "percent", "100%", "How wide print is. Above 100%, Archivo is set expanded, and long labels may not fit a one-cell part. A font without a width axis ignores it."],
         ["--sk-font-mono", "font-family", "Azeret Mono", "The face for scales, values and shortcuts."],
-        ["--sk-font-numerals", "font-family", "Major Mono Display", "The face for a Display's numbers on the vector and glass faces. The vfd and lcd faces draw their own, and mono uses the screen face."],
+        ["--sk-font-numerals", "font-family", "Major Mono Display", "The face for a Display's numbers on the vector and glass faces. VFD and LCD screens draw segment digits instead, and a mono screen uses --sk-font-screen."],
         ["--sk-font-screen", "font-family", "Doto", "The dot-matrix face on a mono Display and the Meter's reading."],
-        ["--sk-text-shortcut", "number", ".11", "Type size as a fraction of the cell, never under 10px: the shortcut in a key's corner and a SlideRule's names and marks."],
+        ["--sk-text-shortcut", "number", ".11", "The shortcut in a key's corner, and a SlideRule's names and marks. Never under 10px."],
         ["--sk-text-label", "number", ".125", "Printed labels, such as a Dial's name. Never under 10px."],
         ["--sk-text-value", "number", ".14", "Values, and both lines of a two-line legend. Never under 10px."],
         ["--sk-text-word", "number", ".16", "Legends of two or more characters, and a Print subtitle. Never under 10px."],

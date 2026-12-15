@@ -28,7 +28,7 @@ export function Midi() {
 
       <H2 id="browsers">Browsers</H2>
       <P>Chrome and Edge ask for MIDI access in a prompt. Firefox first asks you to install a small add-on that it makes for the site. Safari has no Web MIDI, so open the page in Chrome, Edge or Firefox. Web MIDI also needs a secure page, served over HTTPS or from localhost. <a href="https://caniuse.com/midi">Can I use</a> lists the versions that support it.</P>
-      <P>The example uses the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API">Web MIDI API</a> directly, with no library. <a href={href("basics")}>Audio basics</a> uses plain Web Audio the same way.</P>
+      <P>The example uses the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API">Web MIDI API</a> directly, with no library.</P>
 
       <H2 id="library">A library for MIDI</H2>
       <Tool id="webmidi-js" name="WEBMIDI.js" by="Jean-Philippe Côté" licence="Apache-2.0"

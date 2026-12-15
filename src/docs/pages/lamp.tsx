@@ -29,10 +29,10 @@ export const LampPage = () => ComponentPage({
   use: [
     "Use it to show a state on the case, such as power, recording or sync.",
     "Use a ladder of lamps for a level or a run of steps.",
-    "For the light on a key, use the key's own [indicator](glossary#indicator). For progress in a settings card, use a Meter.",
+    "For the light on a key, use the key's own [indicator](glossary#indicator). For progress, use a Meter.",
   ],
   anatomy: [
-    ["Lens", "A small round light, a tenth of a cell across at any span. Lit, it is solid colour with a darker ring and a small highlight, and a soft spill of its colour on the case round it. Unlit, it is a dark shade of its tone."],
+    ["Lens", "A small round light, a tenth of a cell across at any span. Unlit, it is a dark shade of its tone."],
     ["Label", "The lamp's name, printed beside it in the ink of the surface under it. Single lamps only."],
     ["Ladder", "With `count`, a row or column of lenses spread evenly along the span. They light from the bottom, or from the left."],
   ],
@@ -63,13 +63,13 @@ const { step, bar } = useGroove({ playing })
   <Lamp at="2.25,1.25" span="1.75x0.5" count={12} level={9} peak={3} orientation="horizontal" />
   <Lamp at="2.25,1.75" span="1.75x0.5" count={4} level={2} tone="attention" orientation="horizontal" />
 </Case></> },
-    { title: "Label", text: "Use `label` for the lamp's name. It prints beside the lens in the ink of the surface under it, and a screen reader hears it. Give it room, such as a 1x0.25 span. A long label ends in an ellipsis.", node: <><Case cols={3} rows={1} bed="none" aria-label="Labelled lamps">
+    { title: "Label", text: "Use `label` for the lamp's name, printed beside the lens in the ink of the surface under it. A long label ends in an ellipsis.", node: <><Case cols={3} rows={1} bed="none" aria-label="Labelled lamps">
   <Lamp at="1.25,1.25" span="1x0.25" label="Power" on />
   <Lamp at="1.25,1.5" span="1x0.25" label="Battery" tone="alert" />
   <Lamp at="2.25,1.25" span="1x0.25" label="Clock" tone="ok" on />
   <Lamp at="2.25,1.5" span="1x0.25" label="MIDI" tone="ok" />
 </Case></> },
-    { title: "Tone", text: "Use `tone` for the colour it lights in, and `on` to light it. Use `tone` only for state.", node: <><Case cols={2} rows={1} bed="none" aria-label="Tones">
+    { title: "Tone", text: "Use `on` to light it and `tone` for its colour, only for state.", node: <><Case cols={2} rows={1} bed="none" aria-label="Tones">
   <Lamp at="1.25,1.25" span="0.25x0.5" on />
   <Lamp at="1.5,1.25" span="0.25x0.5" on tone="ok" />
   <Lamp at="1.75,1.25" span="0.25x0.5" on tone="attention" />
@@ -89,7 +89,7 @@ const { step, bar } = useGroove({ playing })
 </Case></> },
   ],
   part: "Lamp",
-  behaviour: "It has no moving part and makes no sound.",
+  behaviour: "It does nothing when pressed.",
   a11y: [
     "A single lamp is read as an image named by its label and state, such as \"Rec: on\".",
     "A ladder is read as a meter, named by its label, with its level out of its count.",

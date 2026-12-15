@@ -99,27 +99,27 @@ function Levels() {
 export const GaugePage = () => ComponentPage({
   use: [
     "Use it to read a level by eye, such as a track's or the output's, as on a mixer or a tape machine.",
-    "A needle shows how a level moves better than a figure does.",
+    "Use it where the movement of a level matters more than its figure.",
     "For a level as a row of lights, use a Lamp ladder. For a value in numbers, use a Display.",
   ],
   anatomy: [
     ["Body", "The base the window is set into, in the part's material."],
-    ["Card", "The printed face under the glass, light or dark, a little lighter toward the sun, with a faint sheen on the glass."],
+    ["Card", "The printed face under the glass, light or dark."],
     ["Scale", "Marks along an arc, a fine line under them, and a red band with red figures from the zone to the top end."],
-    ["Needle", "A fine line from a pivot placed so the scale and name sit centred in the window. In a wide window the pivot is below the lower edge, out of sight; in a square one it is inside, under a small cap. The needle moves on the shared spring, and its shadow on the card falls away from the sun."],
-    ["Peak lamp", "A small lamp in the card's top right corner, lit in the alert tone by `peak`."],
+    ["Needle", "A fine line on a pivot. In a wide window the pivot is out of sight below. In a square one it shows under a small cap."],
+    ["Peak indicator", "A small [indicator](glossary#indicator) in the card's top right corner, lit in the alert tone by `peak`."],
   ],
   spans: ["2x1", "2x1 or larger. 2x2 gives the scale more room, and 4x2 makes a large meter."],
   title: "Gauge", lede: "A Gauge is a needle meter. A needle swings across a printed scale to show a level, in VU by default.",
   builtOn: "role=meter", install: "gauge",
   usage: { file: "output-level.tsx", code: USAGE },
   main: { minH: 260, node: <Levels />, code: LEVELS_CODE },
-  play: "Press play, then turn Level, the volume of the whole loop. One needle follows the drums and one the synths; turned right down the loop is silent and both rest, and past 0 VU they reach the red and the peak lamps light.",
+  play: "Press play, then turn Level for the volume of the whole loop. One needle follows the drums and one the synths. Past 0 VU they reach the red and the peak indicators light.",
   examples: [
-    { title: "Scale", text: "Use `scale` for what is printed. `vu`, the default, runs from −20 to +3 VU, each mark where its level falls, and `value` is in VU. Give your own marks to print them evenly from `min` to `max` (0 to 100 by default), with a short tick between each pair.", node: <><Gauge value={-3} label="VU" />
+    { title: "Scale", text: "Use `scale` for what is printed. The default, `vu`, runs from −20 to +3 VU, and `value` is in VU. Give your own marks to print them evenly from `min` to `max` (0 to 100 by default), with a short tick between each pair.", node: <><Gauge value={-3} label="VU" />
 <Gauge value={60} scale={[0, 25, 50, 75, 100]} label="Signal" /></> },
     { title: "Zone", text: "Use `zone` for where the red band starts, in the scale's own values. It is 0 on the vu scale and none on your own.", node: <><Gauge value={88} scale={[0, 20, 40, 60, 80, 100]} zone={80} label="Load" /></> },
-    { title: "Peak", text: "Use `peak` to light the lamp in the card's corner. It never lights by itself: set it from the level, such as while it is over 0 VU.", node: <><Gauge value={-6} label="L" />
+    { title: "Peak", text: "Use `peak` to light the indicator in the card's corner. It never lights by itself: set it from the level, such as while it is over 0 VU.", node: <><Gauge value={-6} label="L" />
 <Gauge value={2} label="R" peak /></> },
     { title: "Glass", text: "Use `glass` for the card: `light`, printed in black (the default), or `dark`, printed in white.", node: <><Gauge value={-5} label="VU" />
 <Gauge value={-5} label="VU" glass="dark" /></> },

@@ -29,7 +29,7 @@ function Notes() {
 export const EncoderPage = () => ComponentPage({
   use: [
     "Use it for a value with no ends, such as a direction, a hue or a place in a loop.",
-    "It also suits stepping through a long list, or nudging a number with no limit.",
+    "Use it to step through a long list.",
     "For a value between two limits, use a Dial.",
   ],
   anatomy: [
@@ -71,7 +71,7 @@ const pluck = (v) => {
 <Encoder knob="cylinder" pointer="bar" label="Bar" />
 <Encoder knob="cylinder" pointer="none" label="None" />
 <Encoder pointerColor="signal" label="Insert" /></> },
-    { title: "Label", text: "Use `label` to print a name, which a screen reader also hears as the encoder's name; without one, name it with `aria-label`, as on the last. The knob shrinks to make room, to 84% at 1x1 and 92% at 2x2. Use `labelAt` for where it prints: the bottom corner (the default), `bottom` centred under the knob, or `top` over it, which moves the knob down. On a flush encoder the label is printed on the case, so a long name runs past the cell rather than being cut; it warns if it meets another part or the case's edge.", node: <><Encoder label="Corner" />
+    { title: "Label", text: "Use `label` to print a name, which a screen reader also hears as the encoder's name; without one, name it with `aria-label`. Use `labelAt` for where it prints: the bottom corner (the default), `bottom` centred under the knob, or `top` over it, which moves the knob down. On a flush encoder the label is printed on the case, so a long name runs past the cell rather than being cut. It logs a warning in the console if the label meets another part or the case's edge.", node: <><Encoder label="Corner" />
 <Encoder labelAt="bottom" label="Bottom" />
 <Encoder labelAt="top" label="Top" />
 <Encoder aria-label="Gain" /></> },
@@ -79,14 +79,14 @@ const pluck = (v) => {
 <Encoder label="Ring" ticks /></> },
     { title: "Size", text: "Use `span` for a bigger encoder: 1x1, 2x2 or 4x4. An encoder is always square, so `span=\"2\"` is enough.", node: <><Encoder label="1x1" />
 <Encoder span="2x2" label="2x2" /></> },
-    { title: "Range", text: "Use `min` and `max` to make the value wrap, so past the top it comes round to the bottom; with 24 steps in the range, one turn covers it all and the knob points at its value. Leave them out, and it counts for as long as you turn. Use `step` for how much one click is worth.", node: <><Encoder label="Bearing" min={0} max={360} step={15} defaultValue={90} unit="°" ticks />
+    { title: "Range", text: "Use `min` and `max` to make the value wrap from the top back to the bottom. With 24 steps in the range, one turn covers it and the knob points at its value. Leave them out, and it counts for as long as you turn. Use `step` for how much one click is worth.", node: <><Encoder label="Bearing" min={0} max={360} step={15} defaultValue={90} unit="°" ticks />
 <Encoder label="Hour" min={0} max={24} step={1} defaultValue={6} ticks />
 <Encoder label="Scroll" />
 <Encoder label="Tempo" defaultValue={120} step={0.5} /></> },
     { title: "Cap", text: "Use `cap` for the knob's colour, from the palette.", node: <><Encoder label="Default" />
 <Encoder cap="ochre" label="Ochre" />
 <Encoder material="night" label="Night" /></> },
-    { title: "Flush", text: "Use `flush` to drop the body, so the knob and its print sit straight on the case, in the surface under it. A large flush Encoder with `knob=\"disc\"` and `knobSize=\"large\"` is a platter you turn to scrub: it fills its cells, turns without end, and its pointer stays finger-sized.", node: <><Case cols={5.25} rows={4} bed="none" aria-label="Flush encoders">
+    { title: "Flush", text: "Use `flush` to drop the body, so the knob and its print sit straight on the case. It takes the surface under it. A large flush Encoder with `knob=\"disc\"` and `knobSize=\"large\"` is a jog wheel you turn to scrub. It fills its cells, and its pointer stays finger-sized.", node: <><Case cols={5.25} rows={4} bed="none" aria-label="Flush encoders">
   <Encoder at="1,1" flush label="Pan" ticks />
   <Encoder at="1,2" flush knob="cylinder" label="Seek" />
   <Encoder at="2.25,1" span="4x4" flush knob="disc" knobSize="large" pointer="dot" cap="silver" aria-label="Jog" />

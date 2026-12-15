@@ -13,7 +13,7 @@ const TONES: [Tone, string, string][] = [
   ["attention", "#ffc61a", "Something that needs a look soon."],
   ["alert", "#e5202b", "Recording, an error or danger."],
   ["mode", "#2f6bff", "Showing which mode or track is chosen."],
-  ["plain", "#f3f2ee", "Lit, with nothing more to say, such as a key that is down. White, for any body but a pale one, where it hardly shows."],
+  ["plain", "#f3f2ee", "White. Lit with no further meaning, such as a key held down. It hardly shows on a pale body."],
 ]
 /* Each landmark colour beside the tone nearest to it in hue. */
 const LANDMARKS: [Color, Tone][] = [["ochre", "attention"], ["brick", "alert"], ["fern", "ok"], ["cobalt", "mode"]]
@@ -28,7 +28,7 @@ export function State() {
         <Toggle legend="play" tone="ok" defaultPressed />
         <Toggle legend="loop" tone="attention" />
       </Demo>
-      <P>Rec and play are on, so their indicators are lit. Loop is off. Its indicator is a dark socket, so you can still see where it is.</P>
+      <P>Rec and play are on. Loop is off, so its indicator is a dark socket that still shows where it is.</P>
 
       <H2 id="tones">The six tones</H2>
       <P>Set <code>tone</code> on a part that lights, or on each option of a Selector. Pick it for what the state means, not for how it looks.</P>
@@ -49,7 +49,7 @@ export function State() {
       </Demo>
 
       <H2 id="body">Body colour</H2>
-      <P>A coloured body helps you find a part, the way a keyboard's Return key is often coloured. It doesn't mean the part is on. Only an indicator uses colour for state. Below, each <a href={href("glossary", "landmark-colour")}>landmark colour</a> sits beside the tone nearest to it in hue. The key has a solid coloured body, and the indicator is bright and lit. <a href={href("materials", "colours")}>Materials, colour and light</a> lists the landmark colours.</P>
+      <P>A coloured body helps you find a part, the way a keyboard's Return key is often coloured. It doesn't mean the part is on. Only an indicator uses colour for state. Some <a href={href("glossary", "landmark-colour")}>landmark colours</a> are close to a tone in hue. A coloured body is a solid surface, and a lit indicator is a small bright light, so the two don't read alike. <a href={href("materials", "colours")}>Materials, colour and light</a> lists the landmark colours.</P>
       <Preview minH={180} code={LANDMARKS.map(([c, t]) => `<Key color="${c}" legend="${c}" />\n<Toggle tone="${t}" defaultPressed legend="${t}" />`).join("\n")}>
         <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
           {LANDMARKS.map(([c, t]) => (

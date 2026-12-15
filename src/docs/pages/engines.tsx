@@ -37,11 +37,11 @@ export function Engines() {
       </Tool>
       <Tool id="rnbo" name="RNBO" by="Cycling '74" licence="Paid, with a Max and RNBO licence"
         link={["https://rnbo.cycling74.com/learn/the-web-export-target", "RNBO's web export"]}>
-        RNBO turns a patch from Max, Cycling '74's visual tool for wiring up sound, into a Web Audio node. The node runs in WebAssembly, compiled code that runs fast in the browser. You build the sound in Max, then load the export into your page.
+        RNBO turns a patch from Max, Cycling '74's visual tool for wiring up sound, into a Web Audio node. The node runs in WebAssembly, compiled code that runs fast in the browser.
       </Tool>
 
       <H2 id="also">Also</H2>
-      <P>Three smaller tools load into the page the same way:</P>
+      <P>Smaller tools load into the page the same way.</P>
       <ul className={list}>
         <li><a href="https://www.elementary.audio/docs">Elementary Audio</a> (MIT) describes sound as a tree of functions, as React describes a page.</li>
         <li><a href="https://cmajor.dev/">Cmajor</a> (GPL-3.0, or a paid licence) is a language for audio DSP that exports to the web.</li>

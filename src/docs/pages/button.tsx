@@ -11,12 +11,12 @@ export const ButtonPage = () => ComponentPage({
   ],
   anatomy: [
     ["Well", "The dark hollow the body sits in. It shows as an even rim round the body."],
-    ["Body", "The rounded label that moves down when pressed."],
+    ["Body", "The rounded body that moves down when pressed."],
     ["Label", "The text on the body."],
     ["Indicator", "A small light before the label, when the button has a `tone`."],
   ],
   spans: "flow",
-  title: "Button", lede: "A Button is a rounded label that presses like a key. It is for actions beside an instrument, and acts on release, so you can slide off it to cancel.",
+  title: "Button", lede: "A Button is a rounded key with a text label, for actions beside an instrument. It acts on release, so you can slide off it to cancel.",
   install: "button",
   usage: { file: "save-preset.tsx", code: USAGE },
   main: { minH: 240, node: <><Button>Cancel</Button>
@@ -37,7 +37,6 @@ export const ButtonPage = () => ComponentPage({
   ],
   behaviour: [
     "It goes down 4.5% of a cell into its well. It springs back on the shared spring (stiffness 11000, damping 200).",
-    "It acts on release. Slide off before you let go to cancel it.",
     "It clicks as it goes down, and a little higher as it comes back up.",
   ],
   a11y: [

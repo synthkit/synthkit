@@ -820,7 +820,7 @@
       "name": "keyboard",
       "type": "registry:block",
       "title": "Keyboard",
-      "description": "The Keyboard is a 75% typing keyboard, the size with no number pad. It holds 80 keys and a volume knob, and a screen below shows what you type.",
+      "description": "The Keyboard is a 75% typing keyboard, the size with no number pad. It has a volume knob, and a screen below shows what you type.",
       "dependencies": [],
       "registryDependencies": [
         "@synthkit/synthkit",
@@ -841,7 +841,7 @@
       "name": "keypad",
       "type": "registry:block",
       "title": "Keypad",
-      "description": "The Keypad is a numeric keypad of 17 keys on a case 4 cells by 5. Use it to type numbers into an instrument, such as a tempo.",
+      "description": "The Keypad is a numeric keypad on a case 4 cells by 5. Use it to type a number into an instrument, such as a tempo.",
       "dependencies": [],
       "registryDependencies": [
         "@synthkit/synthkit",
@@ -860,7 +860,7 @@
       "name": "pad-bank",
       "type": "registry:block",
       "title": "Pad bank",
-      "description": "The Pad bank is 15 dish keys on a dark Night case, 4 cells square. Use it to play, stop and record, to play four sounds, and to cue or mute a track.",
+      "description": "The Pad bank is 15 dish keys on a Night case, 4 cells square. It holds transport keys, four sounds, and cue and mute for a track.",
       "dependencies": [],
       "registryDependencies": [
         "@synthkit/synthkit",
@@ -880,7 +880,7 @@
       "name": "step-grid",
       "type": "registry:block",
       "title": "Step grid",
-      "description": "The Step grid is a drum sequencer's steps for four drums. Each has a row of 16 rubber keys, one for each sixteenth of a bar, and the whole pattern stays in view.",
+      "description": "The Step grid is a step sequencer for four drums. Each drum has a row of 16 rubber keys, one for each sixteenth of a bar.",
       "dependencies": [],
       "registryDependencies": [
         "@synthkit/synthkit",

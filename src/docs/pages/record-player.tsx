@@ -39,7 +39,7 @@ function Deck() {
 export const RecordPlayerPage = () => ComponentPage({
   use: [
     "Use it as a showpiece on an instrument that plays, such as a sampler, a DJ deck or a groovebox.",
-    "It shows what is playing, and plays no music of its own.",
+    "It plays no audio. Start your own player from `onPlayingChange`.",
     "For more control, put a Toggle beside it for play and a SlideSwitch for speed.",
   ],
   anatomy: [
@@ -47,7 +47,7 @@ export const RecordPlayerPage = () => ComponentPage({
     ["Platter", "The machined disc the record sits on. Its knurled rim turns as the record plays."],
     ["Record", "Black vinyl with a coloured label. Press it to start or stop the player. At speed, the label's print smears into a ring."],
     ["Arm", "The tonearm, on a pivot at the top right. It tracks across the record, or sits on its rest."],
-    ["Cover", "With `cover`, a fixed clear lid. It shows its edge, two hinges and a band of reflected light."],
+    ["Cover", "With `cover`, a fixed clear lid."],
     ["Label", "Printed in the bottom corner of the plinth."],
   ],
   spans: ["4x3", "4x3 or larger, in any proportion. The deck keeps its 4:3 shape, in the middle of the plinth."],
@@ -74,11 +74,11 @@ export const RecordPlayerPage = () => ComponentPage({
     { title: "Progress", text: "Use `progress` for where the arm is, from 0 at the record's edge to 1 at its label. Without it, the arm rests on the first groove while playing, and parks when stopped.", node: <><RecordPlayer label="Parked" />
 <RecordPlayer progress={0} label="0" />
 <RecordPlayer progress={1} label="1" /></>, compact: true },
-    { title: "Record", text: "Use `record` for the colour of the record's label, from the palette. Use `bare` for a turntable with no record, showing the platter's mat, as on the last two; `mat` colours the mat (Carbon by default) and `arm` the tonearm's tube (Steel by default).", node: <><RecordPlayer record="brick" progress={0.3} />
+    { title: "Record", text: "Use `record` for the colour of the record's label, from the palette. Use `bare` for no record, showing the platter's mat. `mat` colours the mat (Carbon by default) and `arm` the tonearm's tube (Steel by default).", node: <><RecordPlayer record="brick" progress={0.3} />
 <RecordPlayer record="cobalt" progress={0.3} />
 <RecordPlayer bare />
 <RecordPlayer bare mat="chalk" arm="chalk" /></>, compact: true },
-    { title: "Playing", text: "With no props it runs itself: press the record to start it, and the arm moves to the first groove; press again, and the arm goes back to its rest. Use `defaultPlaying` to start it turning, or `playing` and `onPlayingChange` to control it yourself. Use `speed` for 33 or 45 turns a minute, the real speeds. Use `disabled` to lock it: pressing does nothing, and it keeps turning or stays stopped as it was.", node: <><RecordPlayer label="33" />
+    { title: "Playing", text: "Press the record to start it, and the arm moves to the first groove. Press again, and the arm goes back to its rest. Use `defaultPlaying` to start it turning, or `playing` and `onPlayingChange` to control it yourself. Use `speed` for 33⅓ (`33`) or 45 turns a minute. Use `disabled` to lock it as it is.", node: <><RecordPlayer label="33" />
 <RecordPlayer defaultPlaying speed={45} label="45" /></>, compact: true },
     { title: "Flush", text: "Use `flush` to drop the plinth, so the platter, arm and rest sit straight on the case. The case becomes the turntable, with other parts beside it as its controls.", node: <><SynthKit material="studio">
   <Case cols={6} rows={3} material="lathe" aria-label="Flush turntable">
@@ -97,9 +97,9 @@ export const RecordPlayerPage = () => ComponentPage({
   part: "RecordPlayer",
   keys: [["Space · Enter", "Starts or stops the record."]],
   behaviour: [
-    "Press the record to start or stop it. It clunks as it does.",
-    "It turns at the real speed of 33⅓ or 45 turns a minute, set by `speed`. It spins up as it starts and runs down as it stops.",
-    "It plays no music. The clunk is its only sound.",
+    "Press the record to start or stop it, with a clunk.",
+    "It turns at 33⅓ or 45 turns a minute, set by `speed`. It spins up as it starts and runs down as it stops.",
+    "It plays no music.",
   ],
   a11y: [
     "Read as a group named by its label. It says whether it is playing, at what speed and how far through the side.",

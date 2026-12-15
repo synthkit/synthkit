@@ -3,7 +3,7 @@ import { PageHead, H2, P } from "@docs/page"
 import { href } from "@docs/nav"
 import { Tool } from "@docs/audio/tool"
 
-/* Plugins and hardware: where a SynthKit face goes past the browser.
+/* Plugins and hardware: where a SynthKit instrument goes past the browser.
    Firmware that replaces what the maker ships says so and links the way back. Links checked
    29 Nov. */
 const OP1R_BACK: [string, string] = ["https://github.com/pcppcp/op1r-src#flashing-back-and-downgrading", "flash Teenage Engineering's original R246 file, as op1r's recovery notes describe"]
@@ -11,15 +11,15 @@ const OP1R_BACK: [string, string] = ["https://github.com/pcppcp/op1r-src#flashin
 export function PluginsAndHardware() {
   return (
     <>
-      <PageHead title="Plugins and hardware" lede="A SynthKit face can be the interface of a desktop plugin, or play a hardware instrument over MIDI. These tools take a face past the browser." />
+      <PageHead title="Plugins and hardware" lede="A SynthKit instrument can be the interface of a desktop plugin, or play a hardware instrument over MIDI." />
 
       <H2 id="how-it-fits">How SynthKit fits</H2>
-      <P>A SynthKit face doesn't run on these devices. It reaches them in two ways. In a plugin, the face is the interface, drawn in a web view, a browser window inside the plugin. With hardware, the face sends <a href={href("midi")}>MIDI</a> to the device. A face is also a quick way to lay out and try a design before you build it in hardware.</P>
+      <P>A SynthKit instrument doesn't run on these devices. It reaches them in two ways. In a plugin, the instrument is the interface, drawn in a web view, a browser window inside the plugin. With hardware, the instrument sends <a href={href("midi")}>MIDI</a> to the device. It is also a quick way to lay out and try a design before you build it in hardware.</P>
 
       <H2 id="desktop-plugins">Desktop plugins</H2>
       <Tool id="juce" name="JUCE 8" by="JUCE, part of PACE" licence="AGPL-3.0, or a paid licence"
         link={["https://forum.juce.com/t/juce8-webview-bi-directional-messaging/61296", "Messaging between JUCE 8 and a web view"]}>
-        JUCE is a C++ framework for audio plugins and apps. From version 8, a web page can be a VST3 or AU plugin's interface. These are the plugin formats a DAW loads. Messages pass both ways. It is the most direct way to ship a SynthKit face as a real plugin.
+        JUCE is a C++ framework for audio plugins and apps. From version 8, a web page can be a VST3 or AU plugin's interface. These are the plugin formats a DAW loads. Messages pass both ways. It is the most direct way to ship a SynthKit instrument as a real plugin.
       </Tool>
 
       <H2 id="open-hardware">Open hardware</H2>
@@ -45,7 +45,7 @@ export function PluginsAndHardware() {
       <Tool id="mutable-instruments" replaces="This code replaces" name="Mutable Instruments eurorack code" by="Mutable Instruments" licence="MIT for the STM32 modules, GPL-3.0 for the AVR ones. Mutable Instruments is a registered trademark."
         back={["https://pichenette.readthedocs.io/en/latest/modules/plaits/firmware/", "load the last official file from the module's Firmware page, such as Plaits'"]}
         link={["https://pichenette.readthedocs.io/en/latest/modules/plaits/open_source/", "Plaits' open source page"]}>
-        Mutable Instruments published the code for its eurorack modules, the small units of a modular synth. You can change the code and flash your own build to a module. The modules take voltage, not MIDI. So a MIDI-to-CV module, which turns MIDI into voltage, sits between them and a SynthKit face.
+        Mutable Instruments published the code for its eurorack modules, the small units of a modular synth. You can change the code and flash your own build to a module. The modules take voltage, not MIDI. So a MIDI-to-CV module, which turns MIDI into voltage, sits between them and a SynthKit instrument.
       </Tool>
       <Tool id="op1r" name="op1r" by="pcppcp" licence="GPL-3.0" back={OP1R_BACK}
         link={["https://github.com/pcppcp/op1r", "op1r on GitHub"]}>
@@ -68,7 +68,7 @@ export function PluginsAndHardware() {
       <Tool id="fm1-editor" replaces="They replace" name="fm1-editor.com" by="Community firmware makers, not M-VAVE" licence="Each firmware's own"
         back={["https://fm1-editor.com/firmware/", "install M-VAVE's stock firmware, as each listing's Going back note describes"]}
         link={["https://fm1-editor.com/firmware/", "The fm1-editor firmware list"]}>
-        fm1-editor.com lists about 500 more firmwares for the FM-1. Each listing has a note on going back.
+        fm1-editor.com lists more firmwares for the FM-1. Each listing has a note on going back.
       </Tool>
       <Tool id="mpc-sdk" name="MPC Plugin Builder SDK" by="Akai Professional (inMusic)" licence="MIT"
         link={["https://github.com/inmusic-software/mpc-plugin-builder-sdk", "The SDK on GitHub"]}>

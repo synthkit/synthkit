@@ -26,13 +26,12 @@ function Sweep() {
 export const StickPage = () => ComponentPage({
   use: [
     "Use it for two values at once from one thumb, such as pitch and modulation, or an X/Y position.",
-    "It always springs back to the centre when you let go.",
     "For one value, use a Wheel or a Fader.",
   ],
   anatomy: [
     ["Body", "The base the well is cut into."],
-    ["Well", "The round, dark opening the cap's pole stands in, its [well](glossary#well). A ring of it shows round the cap at rest."],
-    ["Cap", "A wide cap on a pole, with a knurled lip round a smooth dish. Pushed, it rides out over the edge of the well. Its side shows toward the centre, so the cap reads as tilting."],
+    ["Well", "The round, dark opening the cap's pole stands in. A ring of it shows round the cap at rest."],
+    ["Cap", "A wide cap on a pole, with a knurled lip round a smooth dish. Pushed, it rides out over the edge of the well."],
     ["Label", "Printed on the body, under the well. With a label, the well and cap scale to 84% at 1x1 and 92% at 2x2, as a Dial's knob does."],
   ],
   spans: ["1x1", "1x1 or larger, always square."],
@@ -55,13 +54,13 @@ const hold = (on) => [45, 57, 64].forEach((midi) => (on ? synth.noteOn(midi) : s
   examples: [
     { title: "Size", text: "Use `span` for its size. It is always square.", node: <><Stick span="1x1" label="1x1" />
 <Stick span="2x2" label="2x2" /></> },
-    { title: "Value", text: "It springs back to the centre when you let go. Read where it is with `onValueChange`. x runs from -1 (left) to 1 (right), and y from -1 (down) to 1 (up). Set `value` to show it pushed.", node: <><Stick label="Centre" value={{ x: 0, y: 0 }} />
+    { title: "Value", text: "Read where it is with `onValueChange`. x runs from -1 (left) to 1 (right), and y from -1 (down) to 1 (up). Set `value` to show it pushed.", node: <><Stick label="Centre" value={{ x: 0, y: 0 }} />
 <Stick label="Up" value={{ x: 0, y: 1 }} />
 <Stick label="Right" value={{ x: 0.7, y: 0 }} /></> },
-    { title: "Cap", text: "Use `cap` for the cap's colour, from the palette. It is dark graphite by default, like rubber.", node: <><Stick label="XY" />
+    { title: "Cap", text: "Use `cap` for the cap's colour, from the palette. It is Graphite by default.", node: <><Stick label="XY" />
 <Stick label="XY" cap="chalk" />
 <Stick label="XY" cap="signal" /></> },
-    { title: "Flush", text: "Use `flush` to drop the body, so the well is cut straight into the case. It takes the surface under it.", node: <><Case cols={2} rows={1} bed="none" aria-label="Flush sticks">
+    { title: "Flush", text: "Use `flush` to drop the body, so the well is cut straight into the case.", node: <><Case cols={2} rows={1} bed="none" aria-label="Flush sticks">
   <Stick at="1,1" flush label="L" />
   <Stick at="2,1" flush label="R" />
 </Case></> },
@@ -73,7 +72,7 @@ const hold = (on) => [45, 57, 64].forEach((midi) => (on ? synth.noteOn(midi) : s
     ["↑ · ↓ · ← · →", "Pushes it all the way that way while held. Two together push it diagonally, and it springs back when you let go."],
   ],
   behaviour: [
-    "It pushes any way from the centre. Let go and it springs back on the shared spring (stiffness 11000, damping 200).",
+    "It pushes any way from the centre. Let go and it springs back on the shared [spring](glossary#spring).",
     "It ticks once as it settles in the centre.",
   ],
   a11y: [

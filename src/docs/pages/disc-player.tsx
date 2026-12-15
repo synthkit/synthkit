@@ -37,7 +37,7 @@ function Deck() {
 export const DiscPlayerPage = () => ComponentPage({
   use: [
     "Use it as a showpiece on an instrument that plays, such as a jukebox, a sampler or a stereo.",
-    "It shows that something is playing, and plays no music of its own.",
+    "It plays no audio. Start your own player from `onPlayingChange`.",
     "For a turntable whose arm shows how far through a side you are, use a RecordPlayer.",
   ],
   anatomy: [
@@ -76,7 +76,7 @@ export const DiscPlayerPage = () => ComponentPage({
 <DiscPlayer disc="cobalt" />
 <DiscPlayer disc="chalk" /></>, compact: true },
 
-    { title: "Playing", text: "With no props it runs itself: press the disc and it spins up to 360 turns a minute, and press again to stop it. At speed its marks smear into rings, and its colours seem to creep, as on any fast wheel. Use `defaultPlaying` to start it spinning, or `playing` and `onPlayingChange` to control it yourself. Use `disabled` to lock it: pressing does nothing, and it keeps turning or stays stopped as it was.", node: <><DiscPlayer />
+    { title: "Playing", text: "Press the disc to start or stop it. At speed its marks smear into rings. Use `defaultPlaying` to start it spinning, or `playing` and `onPlayingChange` to control it yourself. Use `disabled` to lock it as it is.", node: <><DiscPlayer />
 <DiscPlayer defaultPlaying disc="ochre" /></>, compact: true },
     { title: "Flush", text: "Use `flush` to drop the plinth, so the tray is cut straight into the case.", node: <><SynthKit material="studio">
   <Case cols={5} rows={3} material="lathe" aria-label="Flush disc player">
@@ -95,9 +95,9 @@ export const DiscPlayerPage = () => ComponentPage({
   part: "DiscPlayer",
   keys: [["Space · Enter", "Starts or stops the disc."]],
   behaviour: [
-    "Press the disc to start or stop it. It clunks as it does.",
+    "Press the disc to start or stop it, with a clunk.",
     "It turns at 360 turns a minute. It spins up as it starts and runs down as it stops.",
-    "It plays no music. The clunk is its only sound.",
+    "It plays no music.",
   ],
   a11y: [
     "Read as a group named by its label, which says whether it is playing.",

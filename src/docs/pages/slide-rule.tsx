@@ -35,19 +35,17 @@ function Tuner() {
 
 export const SlideRulePage = () => ComponentPage({
   use: [
-    "Use it to read an oscillator's pitch off a printed scale, in hertz, as a note and as a footage.",
-    "A [slide-rule dial](glossary#slide-rule-dial) is a long tuning window, as on a radio, with a scale for each band.",
-    "It suits any value read against a scale and set by a Dial or Roller beside it.",
+    "Use it to show a value against printed scales, set by a Dial or Roller beside it.",
     "For a value in numbers, use a Display.",
   ],
   anatomy: [
     ["Body", "The base the window is set into, in the part's material."],
     ["Glass", "The window, dark or light, with a faint sheen toward the sun."],
     ["Bands", "One printed scale to a row. Each has its name, marks spaced evenly from low to high, and fine ticks between."],
-    ["Pointer", "A fine line across the bands at the value. It moves on the shared spring."],
+    ["Pointer", "A fine line across the bands at the value."],
   ],
-  spans: ["4x1", "2x1 or larger. Give it a row for each one or two bands, so 6x2 holds three bands."],
-  title: "SlideRule", lede: "A SlideRule is a slide-rule dial. A pointer moves across a window of printed scales to show the value.",
+  spans: ["4x1", "2x1 or larger. Each row holds one or two bands, so three bands need two rows."],
+  title: "SlideRule", lede: "A SlideRule is a [slide-rule dial](glossary#slide-rule-dial), a tuning window as on a radio. A pointer moves across its printed scales to show the value.",
   install: "slide-rule",
   usage: { file: "tuning.tsx", code: USAGE },
   main: { minH: 240, node: <Tuner />, code: `const [v, setV] = React.useState(42)

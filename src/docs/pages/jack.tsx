@@ -9,12 +9,12 @@ export const JackPage = () => ComponentPage({
     "Use it to show a panel's inputs and outputs, such as audio, phones, sync, MIDI or control voltage.",
   ],
   anatomy: [
-    ["Nut", "A hex or round nut in its own material, Lathe by default. The sun lights its flats, and it never turns."],
+    ["Nut", "A hex or round nut in its own material, Lathe by default."],
     ["Hole", "The dark socket, with the lit lip of its sleeve."],
-    ["Label", "The jack's name, printed on the surface under or over the nut, in the surface's ink. A cell tall or more, it sits on the same line as a Dial's label."],
+    ["Label", "The jack's name, printed on the surface under or over the nut, in the surface's ink. In a span a cell tall or more, it lines up with a Dial's label."],
   ],
   spans: ["0.5x0.5", "0.5x0.5 or larger. The nut keeps its size, centred with its label. A large jack with a label needs a full cell."],
-  title: "Jack", lede: "A Jack is a socket for a cable: a nut round a dark hole. Its name is printed beside it, and it comes mini (3.5 mm) or large (6.35 mm).",
+  title: "Jack", lede: "A Jack is a cable socket, with its name printed beside it. It comes mini (3.5 mm) or large (6.35 mm).",
   install: "jack",
   usage: { file: "outputs.tsx", code: USAGE },
   main: { minH: 200, node: <><Case cols={3} rows={1} bed="none" aria-label="Jacks">
@@ -42,7 +42,7 @@ export const JackPage = () => ComponentPage({
   part: "Jack",
   behaviour: "It has no moving part, takes no cable and makes no sound.",
   a11y: [
-    "A screen reader skips it, as it does nothing.",
+    "A screen reader skips it.",
     "Name the panel's connections in text where they matter.",
   ],
   related: ["print", "screw", "grille"],

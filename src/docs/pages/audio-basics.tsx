@@ -127,7 +127,7 @@ export function FourOnTheFloor() {
       <P>Browsers start audio only after a click or a key press. Each note here comes from one, so sound starts with the first note. The voices share the page's audio context, its one sound output, with the parts' own clicks. Outside React, <code>createSynth</code> and <code>createDrums</code> do the same without a hook. Call <code>dispose</code> when you're done to free the audio.</P>
 
       <H2 id="past-the-basics">Past the basics</H2>
-      <P>For a fuller sound, drive one of the <a href={href("engines")}>engines</a> that run in the browser. To play a synth or your <a href={href("glossary", "daw")}>DAW</a>, the software you record music in, send <a href={href("midi")}>MIDI</a> out of the page. To ship a face as a plugin, or to play a hardware instrument, see <a href={href("plugins-and-hardware")}>Plugins and hardware</a>.</P>
+      <P>For a fuller sound, drive one of the <a href={href("engines")}>engines</a> that run in the browser. To play a synth or your <a href={href("glossary", "daw")}>DAW</a>, the software you record music in, send <a href={href("midi")}>MIDI</a> out of the page. To ship your instrument as a plugin, or to play a hardware instrument, see <a href={href("plugins-and-hardware")}>Plugins and hardware</a>.</P>
     </>
   )
 }

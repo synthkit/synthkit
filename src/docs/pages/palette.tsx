@@ -28,15 +28,14 @@ function Ramp({ keys }: { keys: Color[] }) {
 export function Palette() {
   return (
     <>
-      <PageHead title="Palette" lede="The palette is the nineteen colours, with their hex values and lightness, and each finish in each colour. Materials and colour explains how to use them." />
+      <PageHead title="Palette" lede="The palette is each colour with its hex value and lightness, and each finish in each colour. Materials, colour and light shows how to use them." />
       <H2 id="neutrals">Neutrals</H2>
-      <P>Ten neutrals, light to dark. The number on each is its lightness. Colours at {Math.round(LIGHT_FROM * 100)} and above print in dark ink. Colours below {Math.round(LIGHT_FROM * 100)} print in light ink.</P>
+      <P>The number on each swatch is its lightness. A colour at {Math.round(LIGHT_FROM * 100)} or above prints in dark ink, and one below {Math.round(LIGHT_FROM * 100)} prints in light ink.</P>
       <Ramp keys={NEUTRALS} />
       <H2 id="landmarks">Deep and landmark colours</H2>
-      <P>Umber and Navy, the deep colours, come first. Then come seven <a href={href("glossary", "landmark-colour")}>landmark colours</a>, warm to cool. Five landmarks sit well apart from the indicator tones, so a coloured key doesn't look lit. Tangerine and Signal are close to the active tone, as <a href={href("materials", "colours")}>Colours</a> explains.</P>
+      <P>Umber and Navy are deep colours. The rest are <a href={href("glossary", "landmark-colour")}>landmark colours</a>. Most landmarks sit well apart from the indicator tones, so a coloured key doesn't look lit. Tangerine and Signal are close to the active tone, as <a href={href("materials", "colours")}>Colours</a> explains.</P>
       <Ramp keys={LANDMARKS} />
       <H2 id="finish-colour">Finish × colour</H2>
-      <P>Each finish in each colour, as a key under the same light.</P>
       <div className="mx-board">
         <SynthKit style={{ ["--sk-u" as any]: "40px" }}>
           <div className="mx-board-row mx-board-head" aria-hidden>

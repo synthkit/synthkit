@@ -7,7 +7,7 @@ import { ComponentPage } from "@docs/part-page"
 
 export const SwitchPage = () => ComponentPage({
   use: [
-    "Use it for power, or any setting that is on or off.",
+    "Use it for power, or another setting that is on or off.",
     "For a latching key with an indicator, use a Toggle.",
   ],
   anatomy: [
@@ -23,7 +23,7 @@ export const SwitchPage = () => ComponentPage({
   main: { minH: 240, node: <><Switch label="Power" defaultChecked />
 <Switch label="Sync" /></> },
   examples: [
-    { title: "Label", text: "Use `label` to print a name above the switch, or `labelAt=\"bottom\"` under it. Over or under, it sits on the same line as a Dial's label printed there, so a row of both reads as one. In a settings row, where the row's text names it, use `aria-label` instead.", node: <><Case cols={3} rows={2} aria-label="Switches between dials, labelled over and under">
+    { title: "Label", text: "Use `label` to print a name above the switch, or `labelAt=\"bottom\"` under it. It lines up with a Dial's label printed in the same place. In a settings row, where the row's text names it, use `aria-label` instead.", node: <><Case cols={3} rows={2} aria-label="Switches between dials, labelled over and under">
   <Dial at="1,1" labelAt="top" label="Tune" />
   <Switch at="2,1" label="Sync" defaultChecked />
   <Dial at="3,1" labelAt="top" label="Level" />
@@ -35,7 +35,7 @@ export const SwitchPage = () => ComponentPage({
 <Switch cap="chalk" aria-label="Chalk" defaultChecked />
 <Switch cap="carbon" aria-label="Carbon" defaultChecked />
 <Switch cap="fern" aria-label="Fern" defaultChecked /></> },
-    { title: "Flush", text: "Use `flush` to drop the body, so the channel is cut straight into the case. It takes the case's material.", node: <><Case cols={2} rows={1} bed="none" material="alloy" aria-label="Flush switches">
+    { title: "Flush", text: "Use `flush` to drop the body, so the channel is cut straight into the case. It takes the surface under it.", node: <><Case cols={2} rows={1} bed="none" material="alloy" aria-label="Flush switches">
   <Switch flush label="Power" />
   <Switch flush label="Sync" defaultChecked />
 </Case></> },

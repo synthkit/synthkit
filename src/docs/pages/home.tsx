@@ -440,14 +440,14 @@ export function HomePage() {
     <div className="ch-page">
       <header className="ch-hero">
         <h1>Synth controls for<br />your next project.</h1>
-        <p>Keys, knobs, faders, pads and displays that look, move and feel like real hardware. Built for React.</p>
+        <p>Keys, knobs, faders, pads and displays that look, move and sound like real hardware. Built for React.</p>
         <div className="ch-go"><Go at="hero" /><a className="bt bt-line" href="#agent" data-umami-event="Build with an agent">Build with an agent<Chev down /></a></div>
         <div className="ch-hero-kit"><Fit pad={0} max={1.12}><div style={{ ["--sk-canvas" as string]: "var(--hp-bg)" }}><SynthKit sun={sun}><Hero scene={null} shortcuts={false} sun={sun} /></SynthKit></div></Fit></div>
       </header>
 
       {/* the parts, from the grid: six squares to a row, hairlines between, each named and linked */}
       <section className="ch-parts" id="parts">
-        <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b> Each one below is the real component, running. Press, turn and slide them.</h2><Btn href="/components" small>See all the parts</Btn></div>
+        <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b> Each one below is the real part, running. Press, turn and slide them.</h2><Btn href="/components" small>See all the parts</Btn></div>
         <Seen className="ch-grid" style={shape}>
           {PARTS.map((p) => (
             <div key={p.id} className="ch-cell" data-wide={p.wide || undefined} style={{ ["--tone" as string]: p.tone }}>
@@ -462,7 +462,7 @@ export function HomePage() {
 
       {/* with an agent: three plain facts, then the real prompt to copy */}
       <section className="ag" id="agent">
-        <div className="dt-head"><h2><b>Your agent can build with it.</b> The docs are written for agents as well as people.</h2></div>
+        <div className="dt-head"><h2><b>Your agent can build with it.</b> Point it at one file, and it installs parts by name.</h2></div>
         <div className="ag-cards">
           <p><b>One file to read.</b> <a href="/llms-full.txt">llms-full.txt</a> has every part, prop, block and kit.</p>
           <p><b>Installs by name.</b> Parts come from the @synthkit registry through the shadcn CLI.</p>

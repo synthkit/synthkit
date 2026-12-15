@@ -39,7 +39,7 @@ export const DialPage = () => ComponentPage({
     ["Body", "The square base the knob sits on. A flush dial has none."],
     ["Knob", "The part you turn. `knob` sets its style and `cap` its colour."],
     ["Index", "The mark on the knob that shows where it points. `pointer` sets it to a line, dot or bar."],
-    ["Scale", "The printed ring of marks round the knob, shown with `ticks`. It has a mark for each value up to 11 values, or else one at each tenth. The marks light up to the value as you turn."],
+    ["Scale", "The printed ring of marks round the knob, shown with `ticks`."],
     ["Label", "The name, printed in the bottom corner, or centred under or over the knob."],
     ["Value", "The value and its unit, shown in the top corner while you turn. After a key or the scroll wheel, it stays for a second."],
   ],
@@ -75,7 +75,7 @@ useGroove({ playing, tempo, levels: [70, 90, 0, 0], bass: { cutoff, resonance: r
 <Dial knob="cylinder" pointer="bar" label="Bar" />
 <Dial knob="cylinder" pointer="none" label="None" />
 <Dial pointerColor="signal" label="Insert" /></> },
-    { title: "Label", text: "Use `label` to print a name, which a screen reader also hears as the dial's name; without one, name it with `aria-label`, as on the last. The knob shrinks to make room, to 84% at 1x1 and 92% at 2x2. Use `labelAt` for where it prints: the bottom corner (the default), `bottom` centred under the knob, or `top` over it, which moves the knob down. On a flush dial the label is printed on the case, so a long name runs past the cell rather than being cut; it warns if it meets another part or the case's edge.", node: <><Dial label="Corner" />
+    { title: "Label", text: "Use `label` to print a name, which a screen reader also hears as the dial's name; without one, name it with `aria-label`. Use `labelAt` for where it prints: the bottom corner (the default), `bottom` centred under the knob, or `top` over it, which moves the knob down. On a flush dial the label is printed on the case, so a long name runs past the cell rather than being cut. It logs a warning in the console if the label meets another part or the case's edge.", node: <><Dial label="Corner" />
 <Dial labelAt="bottom" label="Bottom" />
 <Dial labelAt="top" label="Top" />
 <Dial aria-label="Gain" /></> },
@@ -84,7 +84,7 @@ useGroove({ playing, tempo, levels: [70, 90, 0, 0], bass: { cutoff, resonance: r
 <Dial label="Steps" ticks min={1} max={8} defaultValue={4} /></> },
     { title: "Size", text: "Use `span` for a bigger dial: 1x1, 2x2 or 4x4. A dial is always square, so `span=\"2\"` is enough.", node: <><Dial label="1x1" />
 <Dial span="2x2" label="2x2" /></> },
-    { title: "Range", text: "Use `min`, `max` and `step` for the range and the size of one [detent](glossary#detent), a click the knob snaps to. Use `unit` for what prints after the value. Turn one to see its value.", node: <><Dial label="Pan" min={-50} max={50} defaultValue={0} />
+    { title: "Range", text: "Use `min`, `max` and `step` for the range and the size of one [detent](glossary#detent), a click the knob snaps to. Use `unit` for what prints after the value.", node: <><Dial label="Pan" min={-50} max={50} defaultValue={0} />
 <Dial label="Gain" min={-12} max={12} step={0.5} unit="dB" defaultValue={0} />
 <Dial label="Steps" min={1} max={8} defaultValue={4} /></> },
     { title: "Cap", text: "Use `cap` for the knob's colour, from the palette. Without it, the knob is Carbon on a light body and bare metal on a dark one.", node: <><Dial label="Default" />

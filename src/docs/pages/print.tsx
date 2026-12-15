@@ -20,7 +20,7 @@ export const PrintPage = () => ComponentPage({
     ["Line", "A 1px line along one edge, or a box round all four. A top line breaks round its text."],
     ["Ticks", "A short tick at each end of a single line, with `ticks`."],
   ],
-  spans: ["2x1", "Any size from a quarter cell. The text is centred in the span's height. The line runs just inside the Print's cells. A box round a group takes the group's span plus a quarter cell on each lined side. A top line labelling a row is drawn at the top of its span, so give it a quarter cell and set it straight on the row: any more height leaves a gap under the line. A part that reaches the line is crossed by it, and the Case warns."],
+  spans: ["2x1", "Any size from a quarter cell. The text is centred in the span's height. The line runs just inside the Print's cells. A box round a group takes the group's span plus a quarter cell on each lined side. A top line over a row needs a quarter cell. Any taller leaves a gap under it. A part that reaches a line is crossed by it, and the Case warns."],
   title: "Print", lede: "Print is ink on the case. It names the instrument, titles a group or draws a line that groups parts.",
   install: "print",
   usage: { file: "name-plate.tsx", code: USAGE },
@@ -36,7 +36,7 @@ export const PrintPage = () => ComponentPage({
   <Dial at="7,2.5" flush knob="cylinder" label="Env" />
 </Case></> },
   examples: [
-    { title: "Size", text: "Use `size` for the text. `label` (the default) prints in small capitals, `name` prints a name, and `body` a plain line. Use `subtitle` for small type beside a name.", node: <><Case cols={5} rows={3} bed="none" aria-label="Sizes">
+    { title: "Size", text: "Use `size` for the text. `label` (the default) prints in small capitals, `name` prints the instrument's name in large type, and `body` a plain line. Use `subtitle` for small type beside a name.", node: <><Case cols={5} rows={3} bed="none" aria-label="Sizes">
   <Print at="1,1" span="5x1" text="Tone" />
   <Print at="1,2" span="5x1" size="name" text="IN-4" subtitle="Synth" />
   <Print at="1,3" span="5x1" size="body" text="Two oscillators, one filter, 25 keys" />
@@ -71,7 +71,7 @@ export const PrintPage = () => ComponentPage({
 </Case></> },
   ],
   part: "Print",
-  behaviour: "It has no moving part and makes no sound.",
+  behaviour: "It does nothing when pressed.",
   a11y: [
     "With text, it is read as that text. Without text, a screen reader skips it.",
     "It never takes focus.",

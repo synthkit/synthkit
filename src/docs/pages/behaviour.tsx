@@ -8,7 +8,7 @@ import { href } from "@docs/nav"
 export function Behaviour() {
   return (
     <>
-      <PageHead title="Behaviour and accessibility" lede="Each part does one of five things. You press it, turn it, slide it, read it or watch it light. Pressed parts share one spring and one travel." />
+      <PageHead title="Behaviour and accessibility" lede="Each part does one of five things. You press it, turn it, slide it, read it or watch it light." />
       <Demo minH={240}>
         <Key legend="A" />
         <Key material="lathe" legend="B" />
@@ -22,18 +22,18 @@ export function Behaviour() {
         ["Read", "Display, Gauge, SlideRule", "Shows a value."],
         ["Light", "Lamp, Meter, and the indicator on any part", "Shows state as a lit lamp, lit pixels or a lit indicator."],
       ]} />
-      <P>A RecordPlayer or DiscPlayer starts and stops when you press its record or disc, which has no travel, and shows where it is. Fixtures, print, the Case and the Stage do nothing (<a href={href("building")}>Building an instrument</a>).</P>
+      <P>A RecordPlayer or DiscPlayer starts and stops when you press its record or disc. The record doesn't travel. Fixtures, print, the Case and the Stage do nothing (<a href={href("building")}>Building an instrument</a>).</P>
       <H2 id="press">Press</H2>
       <P>A pressed part goes down 4.5% of a cell and springs straight back. That distance is its travel. A Pad, and a Key, Toggle or Keybed with the rubber profile, goes half as far. A Toggle that's on springs back too, and so does a chosen Segmented key: their indicators show the state. Every part shares one spring, except the Selector, which settles with a quicker one. When the system asks for reduced motion, parts move straight to their end state.</P>
       <H2 id="trigger">When it acts</H2>
-      <P>Keys, Toggles, Segmented keys and the keys of a Keybed act the moment they go down, like a hardware switch. Buttons and the players act when you let go, so you can slide off a Button to cancel. On a touch screen, a Key's <code>onClick</code>, a Toggle and a Segmented choice wait until you let go, so a scroll that starts on one doesn't trigger it. <code>onPressedChange</code> reports the touch as your finger lands. A Pad and a Keybed play as your finger lands and take the touch, so a scroll never starts on them: on a phone, scroll beside them.</P>
+      <P>Keys, Toggles, Segmented keys and the keys of a Keybed act the moment they go down, like a hardware switch. Buttons and the players act when you let go, so you can slide off a Button to cancel. On a touch screen, a Key's <code>onClick</code>, a Toggle and a Segmented choice wait until you let go, so a scroll that starts on one doesn't trigger it. <code>onPressedChange</code> reports the touch as your finger lands. A Pad and a Keybed play as your finger lands, so a page can't scroll from them. On a phone, scroll beside them.</P>
       <H2 id="sound">Sound</H2>
-      <P>Each sound is a short burst of filtered noise, made live with no samples. A Dial, Encoder or Roller ticks at each detent, and a Selector clunks into each position. A Dial with a fine step groups its ticks to about one per 15° of turn. A Fader ratchets as it moves, at most once every 45 ms, and a sprung Wheel ticks once as it settles. A Ribbon and a Stick are silent.</P>
+      <P>Each click is made live, so there are no sound files to load. A Dial, Encoder or Roller ticks at each detent, and a Selector clunks into each position. A Dial with a fine step groups its ticks to about one per 15° of turn. A Fader ratchets as it moves, at most once every 45 ms, and a sprung Wheel ticks once as it settles. A Ribbon and a Stick are silent.</P>
       <P>To turn the parts' sound off for a region, use <code>&lt;SynthKit silent&gt;</code>. For one part, use <code>silent</code>. For the whole page, set <code>synthkitSound.enabled = false</code>, imported from <code>@/lib/synthkit</code>. None of these silences the synth voices and drums of <a href={href("basics")}>Audio basics</a>, which play only when your code calls them.</P>
       <H2 id="detents">Detents</H2>
       <P>A turned part snaps to its nearest <a href={href("glossary", "detent")}>detent</a>, a click in its turn. How hard it snaps is fixed for each part, so it isn't a prop. The Dial and the Encoder snap at 70%, for continuous values. The Selector snaps at 93%, for modes. The Roller snaps at 82% as you drag it, and clicks once per option. The Wheel has no detents.</P>
       <H2 id="disabled">Disabled</H2>
-      <P>A disabled part is locked. It stays at rest and won't press, turn or slide. Its shortcut does nothing. Its print fades to 40%, and its indicator becomes an unlit socket. Its body dulls a little. It doesn't move as it locks or unlocks, so the change doesn't draw the eye. A case, stage or Segmented row that holds a disabled part stays live, and a Segmented row can disable one option alone. A disabled player keeps turning, or stays stopped, as it was.</P>
+      <P>A disabled part is locked at rest, and its shortcut does nothing. Its print fades to 40%, its indicator becomes an unlit socket and its body dulls. It doesn't animate as it locks or unlocks. A case, stage or Segmented row that holds a disabled part stays live, and a Segmented row can disable one option alone. A disabled player keeps turning, or stays stopped, as it was.</P>
       <Demo minH={200}>
         <Key legend="rec" tone="alert" />
         <Key legend="rec" tone="alert" disabled />

@@ -41,7 +41,6 @@ export const TogglePage = () => ComponentPage({
   use: [
     "Use it for a setting that stays on until you turn it off, such as record or loop.",
     "A [latching](glossary#latching) key stays on after you let go.",
-    "With no legend, it is an on/off key in a settings list.",
     "For one choice from several, use Segmented.",
   ],
   anatomy: [
@@ -52,7 +51,7 @@ export const TogglePage = () => ComponentPage({
     ["Indicator", "A small light above the legend. It stays lit while the toggle is on. On flat and rubber keys, `indicator` gives it another form: a window across the top of the cap, the whole cap, a ring round it or the legend itself, as on a [Key](key#indicator)."],
   ],
   spans: ["1x1", "1x1, 2x1, 4x1, 1x2 and 2x2. Small keys take 0.5x0.5, 1x0.5 and 2x0.5. Keyboard widths from 1.25 to 2.25 also work. A toggle is at least half a cell each way."],
-  title: "Toggle", lede: "A Toggle is a latching key. Press it once for on and again for off. It springs back like any key, and its indicator shows when it is on.",
+  title: "Toggle", lede: "A Toggle is a latching key. Press it once for on and again for off. It springs back when you let go, and its indicator stays lit while it is on.",
   install: "key",
   usage: { file: "record.tsx", code: USAGE },
   main: { minH: 260, node: <StepRow />, code: `const drums = useDrums()
@@ -82,9 +81,9 @@ const step = useSteps({
     })}
   </Pocket>
 </Case>` },
-  play: "Press the play key to run a bar of drums. Keys 1 to 8 are its eight steps: each one that is on lights orange and claps on its step, and the step playing lights blue. Press them as it runs to change the beat. `useSteps`, the step clock, is in [`lib/sounds`](basics#steps).",
+  play: "Press the play key to run a bar of drums. Keys 1 to 8 are its steps. A step that is on lights orange and claps, and the step playing lights blue. Press them as it runs to change the beat. `useSteps`, the step clock, is in [`lib/sounds`](basics#steps).",
   examples: [
-    { title: "Profile", text: "Use `profile` to choose the cap's shape, as on a [Key](key#profile). A flat or rubber Toggle with `indicator=\"cap\"` lights all over when it is on, as a groovebox's step keys do. `indicator` also takes `ring` and `window`, as on a [Key](key#indicator).", node: <><Case cols={6} rows={1} aria-label="Toggle profiles">
+    { title: "Profile", text: "Use `profile` to choose the cap's shape, as on a [Key](key#profile). A flat or rubber Toggle with `indicator=\"cap\"` lights all over when it is on. `indicator` also takes `ring` and `window`, as on a [Key](key#indicator).", node: <><Case cols={6} rows={1} aria-label="Toggle profiles">
   <Toggle legend="1" defaultPressed />
   <Toggle profile="flat" legend="2" defaultPressed />
   <Toggle profile="rubber" legend="3" defaultPressed />
@@ -100,7 +99,7 @@ const step = useSteps({
   <Toggle at="1,1" legend="hold" span="2x1" tone="mode" defaultPressed />
   <Toggle at="3,1" legend="on" span="1x2" tone="ok" />
 </Case></> },
-    { title: "Tone", text: "Use `tone` for the colour of the [indicator](glossary#indicator) when it is on; pick the tone for what on means. Use `lit` to light it in its tone while it is off, for state held elsewhere, such as the step a sequencer is playing, as on the last. It is still on or off as before.", node: <><Case cols={6} rows={1} aria-label="Tones">
+    { title: "Tone", text: "Use `tone` for the colour of the [indicator](glossary#indicator) when it is on. Use `lit` to light it while it is off, for state held elsewhere, such as the step a sequencer is playing. `lit` doesn't change whether it is on.", node: <><Case cols={6} rows={1} aria-label="Tones">
   <Toggle legend="act" defaultPressed />
   <Toggle legend="run" tone="ok" defaultPressed />
   <Toggle legend="att" tone="attention" defaultPressed />
@@ -122,7 +121,7 @@ const step = useSteps({
     ["Its shortcut", "Turns it on or off, unless you are typing in a text field."],
   ],
   behaviour: [
-    "It goes down 4.5% of a cell and springs fully back on the shared spring (stiffness 11000, damping 200). It never stays down. Its indicator shows that it is on.",
+    "It goes down 4.5% of a cell and springs fully back on the shared spring (stiffness 11000, damping 200).",
     "It turns on or off as it goes down. On a touch screen it acts on release, so a scroll that starts on it doesn't press it.",
     "It clicks as it goes down, and a little higher as it comes back up.",
   ],

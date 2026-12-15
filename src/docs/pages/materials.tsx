@@ -159,7 +159,7 @@ export function Materials() {
       <Explorer />
 
       <H2 id="finishes">Finishes</H2>
-      <P>There are four finishes, a plastic and three metals. A finish sets how much the <a href={href("glossary", "sun")}>sun</a> brightens one side and darkens the other. It also sets the grain you see up close. Each finish comes in each colour. Here each one is in Chalk and Carbon.</P>
+      <P>There are four finishes, a plastic and three metals. A finish sets how much the <a href={href("glossary", "sun")}>sun</a> brightens one side and darkens the other. It also sets the grain you see up close. Each finish comes in each colour.</P>
       <div className="mx-fins">
         {FIN_KEYS.map((k) => {
           const lo: Color = "chalk", hi: Color = "carbon"
@@ -181,14 +181,13 @@ export function Materials() {
       </div>
 
       <H2 id="colours">Colours</H2>
-      <P>There are {COL_KEYS.length} colours. They run from the neutrals, light to dark, to the deep colours, then the landmarks, warm to cool. Ten are neutral, and most of an instrument is neutral. Umber and Navy are deep colours. Use them like the neutrals, for a body or a run of keys.</P>
-      <P>Ochre, Tangerine, Signal, Brick, Fern, Sky and Cobalt are <a href={href("glossary", "landmark-colour")}>landmark colours</a>. A landmark colour marks one or two parts you need to find quickly. Ochre suits a play key or a space bar, and Fern suits power. Brick suits the one knob you find first, and Cobalt suits Enter. A coloured body doesn't mean a part is on. Only a lit indicator means on (<a href={href("state", "body")}>State and tone</a>).</P>
+      <P>Most of an instrument is a neutral colour, from Chalk to Carbon. Umber and Navy are deep colours. Use them like the neutrals, for a body or a run of keys.</P>
+      <P>Ochre, Tangerine, Signal, Brick, Fern, Sky and Cobalt are <a href={href("glossary", "landmark-colour")}>landmark colours</a>. A landmark colour marks one or two parts you need to find quickly. Ochre suits a play key or a space bar, and Fern suits power. Brick suits the one knob you find first, and Cobalt suits Enter. A coloured body doesn't show state (<a href={href("state", "body")}>State and tone</a>).</P>
       <P>Tangerine and Signal are close to the active <a href={href("glossary", "tone")}>tone</a>, the orange of a lit indicator. Keep an orange cap away from an active indicator, or give that indicator another tone.</P>
-      <P>Chalk to Pewter, Ochre, Tangerine, Signal and Sky print in dark ink, and the rest in light ink. <a href={href("palette")}>Palette</a> shows every colour in every finish, with its hex value.</P>
-      <P>A colour's lightness also sets its print and its knobs. A light colour prints in dark ink, and its knobs have Carbon caps. A dark colour prints in light ink, and its knobs are bare metal. So a case moved from Putty to Umber changes its print and knobs too. Set <code>cap</code> on a knob to keep it the same on any colour.</P>
+      <P>Chalk to Pewter, Ochre, Tangerine, Signal and Sky are light colours. They print in dark ink, and their knobs have Carbon caps. The rest print in light ink, and their knobs are bare metal. Set <code>cap</code> on a knob to keep it the same on any colour. <a href={href("palette")}>Palette</a> shows each colour in each finish, with its hex value.</P>
 
       <H2 id="materials">Materials</H2>
-      <P>Six pairs of a finish and a colour have names. They are the surfaces you'll use most, listed light to dark, and each name says where it belongs. Set one with <code>material</code>. A material is only a name: <code>material="alloy"</code> and <code>finish="bead-blast" color="silver"</code> are the same surface.</P>
+      <P>Six pairs of a finish and a colour have names. Set one with <code>material</code>. A material is only a name: <code>material="alloy"</code> and <code>finish="bead-blast" color="silver"</code> are the same surface.</P>
       <div className="mx-mats">
         {MAT_KEYS.map((k) => (
           <div key={k} className="mx-mat">
@@ -206,7 +205,7 @@ export function Materials() {
       </div>
 
       <H2 id="accents">Accents</H2>
-      <P>Colour a part's body with <code>color</code>. Colour only the part you hold with <code>cap</code>, such as a knob or the <a href={href("glossary", "cap")}>cap</a> of a fader. A cap takes any palette colour. It takes light and print the way a body in that colour would. So a Cobalt cap on a Chalk body looks like a blue knob on a white panel. Like a landmark colour, a cap marks a control you need to find. It doesn't change with the part's state.</P>
+      <P>Colour a part's body with <code>color</code>. Colour only the part you hold with <code>cap</code>, such as a knob or the <a href={href("glossary", "cap")}>cap</a> of a fader. A cap takes any palette colour. It takes light and print the way a body in that colour would. Like a landmark colour, a cap marks a control you need to find. It doesn't change with the part's state.</P>
       <Demo minH={240}>
         <Dial cap="cobalt" label="Gain" defaultValue={60} />
         <Selector cap="brick" span="2x2" label="Mode" options={["A", "B", "C"]} defaultValue="B" />
@@ -216,7 +215,6 @@ export function Materials() {
       </Demo>
       <P>Without <code>cap</code>, each part has its own default, given in its props table.</P>
       <H3 id="which-prop">Which prop colours what</H3>
-      <P>Each prop colours one thing. The first six take a palette colour; tone, tint and scene take names of their own.</P>
       <Table head={["Prop", "Colours", "Takes", "On"]} rows={[
         [<code>color</code>, "The body", "A palette colour", "Every part with a surface"],
         [<code>cap</code>, "The bit you grab", "A palette colour", "Dial, Encoder, Selector, Key, Toggle, Switch, SlideSwitch, Fader, Wheel, Stick"],
@@ -230,7 +228,7 @@ export function Materials() {
       ]} />
 
       <H2 id="light">Light</H2>
-      <P>One <a href={href("glossary", "sun")}>sun</a> lights every part in view. It moves the shading across each body, the lit rim on its side and the shadow on the other, the wells parts sit in, the shine on knobs and the shadow a case casts on the stage. Textures keep their direction, and <a href={href("glossary", "print")}>print</a> has no height, so it takes only the shading of the surface under it.</P>
+      <P>One <a href={href("glossary", "sun")}>sun</a> lights every part in view. It sets the shading on each body, the depth of each well, the shine on knobs and the shadow a case casts. Textures keep their direction, and <a href={href("glossary", "print")}>print</a> has no height, so it takes only the shading of the surface under it.</P>
       <P>Keep the sun above the parts, at top left, top or top right. Lit from above, a key looks raised and its <a href={href("glossary", "well")}>well</a> looks sunk. Lit from below, the same shading reads the other way round.</P>
       <Preview minH={220} code={[litCode("top-left", "Sun top left"), litCode("bottom-right", "Sun bottom right")].join("\n")}>
         <div className="grid w-full grid-cols-2 gap-3"><Lit sun="top-left" label="Sun top left" /><Lit sun="bottom-right" label="Sun bottom right" /></div>
@@ -245,10 +243,10 @@ export function Materials() {
 
       <H2 id="setting">Setting it</H2>
       <P>Set <code>material</code> to change the finish and the colour together. Set <code>finish</code> or <code>color</code> to change only one of them. Both change how a part looks, and never how it presses or sounds: <code>material="alloy" color="cobalt"</code> is bead-blast in Cobalt.</P>
-      <P>A part takes its own <code>material</code>, <code>finish</code> or <code>color</code> first, then the nearest <code>&lt;SynthKit&gt;</code>, then the Case it sits in when that Case is given one, then Studio. Print and flush parts take the surface under them. A Case, Display, Screw, Jack and piano Keybed keep a material of their own. <a href={href("shared-props", "order")}>Shared props</a> gives the full order.</P>
+      <P>A part's own <code>material</code>, <code>finish</code> or <code>color</code> wins over any set round it. <a href={href("shared-props", "order")}>Shared props</a> gives the full order.</P>
       <P>Set the sun once, on a <code>&lt;Stage&gt;</code> or a <code>&lt;SynthKit&gt;</code>, so everything in view is lit from one side. A part takes no sun of its own.</P>
       <Table head={["sun", "Degrees", "Note"]} rows={SUN_KEYS.map((n) => [<code>"{n}"</code>, `${SUNS[n]}`, n === "top-left" ? "The default." : below(n) ? "From below." : ""])} />
-      <P>For an angle between two names, give degrees, such as <code>{"sun={340}"}</code>: 0 is the top, 90 the right. Both props set <code>--sk-sun</code>, which your own CSS can read.</P>
+      <P>For an angle between two names, give degrees, such as <code>{"sun={340}"}</code>: 0 is the top, 90 the right. Either way, it sets <code>--sk-sun</code>, which your own CSS can read.</P>
     </>
   )
 }

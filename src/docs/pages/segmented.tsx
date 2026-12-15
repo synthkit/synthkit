@@ -15,10 +15,10 @@ export const SegmentedPage = () => ComponentPage({
   anatomy: [
     ["Row", "The keys side by side, sharing the width equally."],
     ["Key", "One for each option. Each springs back when pressed."],
-    ["Indicator", "A small light, lit on the chosen key only. See [indicator](glossary#indicator)."],
+    ["Indicator", "A small [light](glossary#indicator), lit on the chosen key only."],
   ],
   spans: ["one cell per option", "One cell or more across for each option, shared equally, and one cell tall."],
-  title: "Segmented", lede: "Segmented is a row of keys where one is chosen. Each key springs back like any key, and the chosen one keeps its indicator lit.",
+  title: "Segmented", lede: "Segmented is a row of keys for choosing one option. Each key springs back, and the chosen one keeps its indicator lit.",
   install: "segmented",
   usage: { file: "bank.tsx", code: USAGE },
   main: { minH: 240, node: <><Case cols={4} rows={1} aria-label="Bank">
@@ -28,12 +28,12 @@ export const SegmentedPage = () => ComponentPage({
     { title: "Frame", text: "Use `frame` for low rectangular caps, each in a black frame.", node: <><Case cols={3} rows={1} aria-label="Mode">
   <Segmented frame options={["Cue", "FX", "Loop"]} defaultValue="FX" aria-label="Mode" />
 </Case></> },
-    { title: "Options", text: "Use `options` for two to six choices. Each gets one cell.", node: <><Case cols={6} rows={2.25} aria-label="Power and track">
+    { title: "Options", text: "Use `options` for two to six choices. They share the row's width equally.", node: <><Case cols={6} rows={2.25} aria-label="Power and track">
   <Pocket at="1,1" span="2x1"><Segmented options={["Off", "On"]} defaultValue="On" aria-label="Power" /></Pocket>
   <Pocket at="1,2.25" span="6x1"><Segmented options={["1", "2", "3", "4", "5", "6"]} defaultValue="3" aria-label="Track" /></Pocket>
 </Case></>, compact: true },
     { title: "Tone", text: "Give an option its own `tone`, and it lights in that colour when chosen.", node: <><Case cols={3} rows={1} aria-label="Mode">
-  <Segmented options={[{ value: "eco", tone: "ok" }, { value: "sport", tone: "attention" }, { value: "race", tone: "alert" }]} defaultValue="sport" aria-label="Mode" />
+  <Segmented options={[{ value: "Play", tone: "ok" }, { value: "Dub", tone: "attention" }, { value: "Rec", tone: "alert" }]} defaultValue="Rec" aria-label="Mode" />
 </Case></> },
     { title: "Disabled", text: "Use `disabled` to lock the whole row. Give one option `disabled` to lock only that key.", node: <><Case cols={3} rows={2} aria-label="Locked modes">
   <Segmented at="1,1" options={["Cue", "FX", "Loop"]} defaultValue="FX" aria-label="Mode" disabled />

@@ -25,7 +25,7 @@ function ChordKeys() {
 
 export const KeyPage = () => ComponentPage({
   use: [
-    "Use it for an action that happens once for each press, such as play, or a letter on a keyboard.",
+    "Use it for an action on each press, such as play, or a letter on a keyboard.",
     "A [momentary](glossary#momentary) key is on only while you hold it.",
     "For a setting that stays on until pressed again, use a Toggle.",
     "For an action in a settings panel beside the instrument, use a Button.",
@@ -35,7 +35,7 @@ export const KeyPage = () => ComponentPage({
     ["Body", "The square base that moves down 4.5% of a cell when pressed, or half that with a rubber cap."],
     ["Cap", "The top you press. `profile` sets its shape: round, sculpt, dish, flat or rubber. With `frame`, it is a low rectangle in a black frame."],
     ["Legend", "The text or icon printed on the cap."],
-    ["Indicator", "A small light above the legend, when the key has a `tone`, with a soft spill of its colour round it. It flashes as the key acts. On flat and rubber keys, `indicator` gives it another form: a window across the top of the cap, the whole cap, or a ring round it."],
+    ["Indicator", "A small light above the legend, when the key has a `tone`. It flashes as the key acts."],
     ["Shortcut", "The computer key that presses it, printed small in a corner of the cap."],
   ],
   spans: ["1x1", "1x1, 2x1, 4x1, 1x2 and 2x2. Small keys take 0.5x0.5, 1x0.5 and 2x0.5. Keyboard widths from 1.25 to 2.25, and 6.25 for a space bar, also work. A key is at least half a cell each way."],
@@ -66,7 +66,7 @@ const hold = (chord) => (down) =>
   <Key frame span="2x1" legend="CUE" />
   <Key frame span="2x1" legend="FX" material="night" />
 </Case></> },
-    { title: "Legend", text: "Use `legend` for text or an icon. One or two characters print large, three or more print smaller, and two items print one over the other as a shifted pair, such as ! over 1. Use `legendSize=\"word\"` to print a short legend at the word size, so FX matches the words beside it, or two words one over the other at that size, such as Play over Stop. For an icon, pass a [Glyph](glyphs) and name the key with `aria-label`. On a frame key, each legend prints at the word size.", node: <><Case cols={6} rows={1} aria-label="Legends">
+    { title: "Legend", text: "Use `legend` for text or an icon. One or two characters print large, three or more print smaller, and two items print one over the other as a shifted pair, such as ! over 1. Use `legendSize=\"word\"` to print a short legend at word size, so FX matches the words beside it. Two words then print one over the other, such as Play over Stop. For an icon, pass a [Glyph](glyphs) and name the key with `aria-label`. On a frame key, each legend prints at the word size.", node: <><Case cols={6} rows={1} aria-label="Legends">
   <Key legend="A" />
   <Key legend="esc" />
   <Key legend="FX" legendSize="word" />
@@ -74,7 +74,7 @@ const hold = (chord) => (down) =>
   <Key legend={["Play", "Stop"]} legendSize="word" />
   <Key legend={<Glyph name="play" />} aria-label="Play" />
 </Case></> },
-    { title: "Legend", text: "Use `legendAt` to move the legend to the `top` or the `corner` of the cap, and `legendColor` to print it in a palette colour, for example to mark a function.", node: <><Case cols={5} rows={1} aria-label="Legends">
+    { title: "Legend position", text: "Use `legendAt` to move the legend to the `top` or the `corner` of the cap, and `legendColor` to print it in a palette colour, for example to mark a function.", node: <><Case cols={5} rows={1} aria-label="Legends">
   <Key legend="A" legendAt="center" />
   <Key legend="A" legendAt="top" />
   <Key legend="A" legendAt="corner" />
@@ -89,7 +89,7 @@ const hold = (chord) => (down) =>
     <Key legend="B" caption="Loop" />
   </Pocket>
 </Case></> },
-    { title: "Size", text: "Use `span` to set the size, as columns by rows. A wide key gets a long cap, and its legend stays at its 1x1 size. Under one cell either way, a key's cap, legend and insets scale with its shorter side, down to half a cell: 0.5x0.5 for small round buttons, 1x0.5 for low panel keys.", node: <><Case cols={7.25} rows={2} aria-label="Key sizes">
+    { title: "Size", text: "Use `span` to set the size, as columns by rows. A wide key gets a long cap, and its legend stays at its 1x1 size. Under one cell, the cap and legend scale with the shorter side, down to half a cell. Use 0.5x0.5 for small round keys and 1x0.5 for low panel keys.", node: <><Case cols={7.25} rows={2} aria-label="Key sizes">
   <Key at="1,1" span="1x2" legend="1x2" />
   <Key at="2,1" span="2x1" legend="2x1" />
   <Key at="2,2" legend="1x1" />
@@ -112,7 +112,7 @@ const hold = (chord) => (down) =>
   <Key color="brick" legend="÷" />
   <Key color="fern" legend="M+" />
 </Case></> },
-    { title: "Indicator", text: "Use `tone` to add an [indicator](glossary#indicator), a small light above the legend, which flashes as the key acts. On a flat or rubber key `indicator` sets its form, `pip` by default. `window` is a strip across the top of the cap. `cap` lights the whole cap from under it: evenly on a flat key, brightest over the middle on rubber. `ring` keeps the cap unlit and lights round its edge. `legend` lights the legend itself, printed in a clear ink: frosted when off, so the key still reads, and in the tone when on. It suits a small key with no room for a pip, and it needs a legend; `legendColor` does nothing with it. Use `lit` to keep it on, for state held elsewhere, such as a sound that is loaded. The light is the key's own, so it stays put whatever the sun.", node: <><Case cols={11} rows={1} aria-label="Indicators">
+    { title: "Indicator", text: "Use `tone` to add an [indicator](glossary#indicator), a small light above the legend, which flashes as the key acts. On a flat or rubber key, `indicator` sets its form, `pip` by default. `window` is a strip across the top of the cap. `cap` lights the whole cap from under it, evenly on a flat key and brightest over the middle on rubber. `ring` keeps the cap unlit and lights round its edge. `legend` lights the legend itself, in a clear ink that is frosted when off and takes the tone when on. It suits a small key with no room for a pip. It needs a legend, and `legendColor` does nothing with it. Use `lit` to keep it on, for state held elsewhere, such as a sound that is loaded.", node: <><Case cols={11} rows={1} aria-label="Indicators">
   <Key legend="rec" tone="alert" />
   <Key legend="play" tone="ok" />
   <Key legend="1" tone="mode" />
@@ -129,7 +129,7 @@ const hold = (chord) => (down) =>
   <Key legend="play" shortcut="Space" />
   <Key legend="rec" shortcut="R" />
 </Case></> },
-    { title: "Flush", text: "Use `flush` to set the key straight on the case, with no [bed](glossary#bed) round it. It takes the case's material. A round key shows only its dome, and a frame key drops its frame. Pressed, it drops into a hole the shape of its cap.", node: <><Case cols={4} rows={1} bed="none" material="alloy" aria-label="Flush keys">
+    { title: "Flush", text: "Use `flush` to set the key straight on the case, with no [bed](glossary#bed) round it. It takes the surface under it. A round key shows only its dome, and a frame key drops its frame. Pressed, it drops into a hole the shape of its cap.", node: <><Case cols={4} rows={1} bed="none" material="alloy" aria-label="Flush keys">
   <Key flush legend="A" />
   <Key flush cap="brick" legend="●" />
   <Key flush profile="sculpt" legend="S" />

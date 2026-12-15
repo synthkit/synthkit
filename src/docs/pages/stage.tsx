@@ -20,7 +20,7 @@ export const StagePage = () => ComponentPage({
     "In an app, leave it out, and the case sits on your page.",
   ],
   anatomy: [
-    ["Surface", "The scene, a texture in a colour. Its texture is sized in pixels."],
+    ["Surface", "The scene, a texture in a colour."],
     ["Shading", "A soft gradient across the surface, along the line of the [sun](glossary#sun)."],
     ["Shadows", "Cast by each case onto the surface, away from the sun."],
   ],
@@ -38,7 +38,7 @@ export const StagePage = () => ComponentPage({
   </Case>
 </Stage></> },
   examples: [
-    { title: "Scene", text: "Use `scene` for the surface: `paper`, `concrete`, `walnut` or `felt`, from light to dark. Give it a palette colour instead for a plain matte surface, as on the last two.", bleed: true, node: <><Stage scene="paper"><Case cols={1} rows={1} aria-label="Paper"><Key legend="A" /></Case></Stage>
+    { title: "Scene", text: "Use `scene` for the surface: `paper`, `concrete`, `walnut` or `felt`, from light to dark. Give it a palette colour instead, such as `putty`, for a plain matte surface.", bleed: true, node: <><Stage scene="paper"><Case cols={1} rows={1} aria-label="Paper"><Key legend="A" /></Case></Stage>
 <Stage scene="concrete"><Case cols={1} rows={1} aria-label="Concrete"><Key legend="B" /></Case></Stage>
 <Stage scene="walnut"><Case cols={1} rows={1} aria-label="Walnut"><Key legend="C" /></Case></Stage>
 <Stage scene="felt"><Case cols={1} rows={1} aria-label="Felt"><Key legend="D" /></Case></Stage>
@@ -48,7 +48,7 @@ export const StagePage = () => ComponentPage({
 <Stage scene="walnut" sun="bottom-right"><Case cols={1} rows={1} aria-label="Bottom right"><Key legend="B" /></Case></Stage></>, wrap: (x) => <div className="grid w-full grid-cols-2 gap-3">{x}</div> },
   ],
   part: "Stage",
-  behaviour: "It has no moving part and makes no sound.",
+  behaviour: "It does nothing when pressed.",
   a11y: [
     "A plain surface with no role. The cases on it carry their own names.",
     "It never takes focus.",

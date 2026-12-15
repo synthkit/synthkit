@@ -75,7 +75,7 @@ export function Wiring() {
       <P>Readouts only take a value: <code>value</code> on a Display, Meter, Gauge and SlideRule, and <code>on</code> or <code>level</code> on a Lamp.</P>
 
       <H2 id="commit">Changing or committing</H2>
-      <P>A Dial, Encoder or Fader calls <code>onValueChange</code> at every step as it moves, and <code>onValueCommit</code> once, when you let go, after a key press or when the scroll wheel stops. Follow the change for what you hear and see. Use the commit for anything that should happen once a move is done, such as an undo step or a save.</P>
+      <P>A Dial, Encoder or Fader calls <code>onValueChange</code> at every step as it moves, and <code>onValueCommit</code> once, when you let go, after a key press or when the scroll wheel stops. Use the change to update sound and screens. Use the commit for anything that should happen once a move is done, such as an undo step or a save.</P>
       <Code file="cutoff.tsx">{`<Dial
   label="Cutoff"
   value={cutoff}
@@ -87,7 +87,7 @@ export function Wiring() {
       <P>A Key springs back when let go, so its light shows what your app holds, not what the key holds. Give a Key, Toggle or Pad <code>lit</code> to keep its light on, as the play key above does while the note sounds. Give a Keybed <code>held</code>, a list of notes, to light keys you didn't press, and a Button <code>active</code> to light it. A Display shows named lights in <code>status</code>. Which colour each light takes is on <a href={href("state")}>State and tone</a>.</P>
 
       <H2 id="shortcuts">Shortcuts</H2>
-      <P>Give a Key, Toggle, Button or Pad a <code>shortcut</code>, such as <code>shortcut="R"</code> or <code>shortcut="Space"</code>, and that key presses it from anywhere on the page, with no focus needed. A Keybed with <code>shortcuts</code> plays from the letter row, and each kit plays from the keyboard unless you set <code>shortcuts</code> to false. Letters match in either case. A Key or Toggle prints its shortcut in a corner of the cap, and every part tells screen readers about it.</P>
+      <P>Give a Key, Toggle, Button or Pad a <code>shortcut</code>, such as <code>shortcut="R"</code> or <code>shortcut="Space"</code>, and that key presses it from anywhere on the page, with no focus needed. A Keybed with <code>shortcuts</code> plays from the letter row, and each kit plays from the keyboard unless you set <code>shortcuts</code> to false. Letters match in either case. A Key or Toggle prints its shortcut in a corner of the cap, and screen readers announce it.</P>
       <P>A shortcut does nothing while the key repeats, with Ctrl, Alt or Cmd held, or on a disabled part. A focused text field, select, menu, list or grid keeps every key. Any other focused control keeps the keys it uses, such as Space, Enter, Tab, Escape, the arrows, Home, End and the page keys. Two parts given the same shortcut both act, so give each its own.</P>
 
       <H2 id="sound">Sound</H2>

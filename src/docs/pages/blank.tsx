@@ -45,9 +45,9 @@ export const BlankPage = () => ComponentPage({
 </Case></> },
   ],
   part: "Blank",
-  behaviour: "It has no moving part and makes no sound.",
+  behaviour: "It does nothing when pressed.",
   a11y: [
-    "A screen reader skips it, as it does nothing.",
+    "A screen reader skips it.",
     "It never takes focus.",
   ],
   related: ["case", "grille", "screw"],

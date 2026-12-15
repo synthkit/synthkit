@@ -39,7 +39,7 @@ export function ComponentsOverview() {
   const id = (t: string) => t.toLowerCase().replace(/\s+/g, "-")
   return (
     <>
-      <PageHead title="Components" lede="This page shows the parts in SynthKit by set, then the blocks made from them. Each card opens its page." />
+      <PageHead title="Components" lede="SynthKit's parts are controls, readouts and building pieces. Blocks are ready-made groups of parts, such as a keypad." />
       {fresh.length > 0 && <><H2 id="new">New</H2><Cards pages={fresh} mark={false} /></>}
       {comp.sets!.map(([set, pages]) => <React.Fragment key={set}><H2 id={id(set)}>{set}</H2><Cards pages={pages} /></React.Fragment>)}
       <H2 id="blocks">Blocks</H2>
