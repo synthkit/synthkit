@@ -97,6 +97,8 @@ function ThemeToggle() {
 }
 
 type TocItem = { id: string; text: string; step?: string }
+/* The list's label starts level with the page title's capitals: 19px down puts the top of its 11px capitals where the
+   44px title's begin, the size the title always has at the widths that show this list (xl and up). */
 function Toc({ id }: { id: string }) {
   /* rendered ahead of time, the list is the page's headings as the build read them from a first render (vite.config.ts,
      pageHtml); in the browser it is read from the page itself */
@@ -111,7 +113,7 @@ function Toc({ id }: { id: string }) {
   /* on a page with steps, every title lines up after the number column, numbered or not */
   const stepped = items.some((i) => i.step)
   return (
-    <nav aria-label="On this page" className="hidden xl:block sticky top-20 self-start w-[200px] shrink-0 pt-2">
+    <nav aria-label="On this page" className="hidden xl:block sticky top-20 self-start w-[200px] shrink-0 pt-[19px]">
       <div className="font-mono text-[11px] uppercase tracking-[.12em] text-[var(--ink2)] mb-3">On this page</div>
       <ul className="m-0 p-0 list-none space-y-2 text-[13.5px]">
         {items.map((i) => <li key={i.id}><a className="flex text-[var(--ink2)] hover:text-[var(--ink)] no-underline" href={href(id, i.id)} onClick={(e) => { e.preventDefault(); history.replaceState(null, "", href(id, i.id)); document.getElementById(i.id)?.scrollIntoView({ behavior: "smooth" }) }}>{stepped && <span className="flex-none w-[3.5ch] pt-px font-mono text-[12px] tabular-nums opacity-70">{i.step?.padStart(2, "0")}</span>}<span>{i.text}</span></a></li>)}

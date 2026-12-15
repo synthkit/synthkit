@@ -85,7 +85,9 @@ code,pre{font-family:var(--docs-mono)}
    chrome. `dark:` follows the site's theme switch, not the OS. */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 :root,[data-theme=dark]{ --background:var(--bg); --foreground:var(--ink); --muted:var(--card); --muted-foreground:var(--ink2);
-  --border:var(--line); --input:var(--line); --ring:var(--sk-active); --destructive:var(--sk-alert); --radius:.625rem }
+  --border:var(--line); --input:var(--line); --ring:var(--sk-active); --destructive:var(--sk-alert); --radius:.625rem;
+  /* a menu is a card lifted off the page; its hover is the same ink wash as the chrome's buttons */
+  --popover:var(--card); --popover-foreground:var(--ink); --accent:color-mix(in oklab,var(--ink) 7%,var(--card)); --accent-foreground:var(--ink) }
 @theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --color-muted:var(--muted);
   --color-card:var(--card); --color-card-foreground:var(--card-foreground); --color-popover:var(--popover); --color-popover-foreground:var(--popover-foreground);
   --color-primary:var(--primary); --color-primary-foreground:var(--primary-foreground); --color-secondary:var(--secondary);

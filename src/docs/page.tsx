@@ -20,7 +20,8 @@ export function PageHead({ title, lede, meta, install }: { title: string; lede: 
     <header className="mb-10">
       <div className="flex items-start justify-between gap-4">
         <h1 className="m-0 text-[clamp(32px,4vw,44px)] leading-[1.05] font-semibold tracking-[-.03em]">{title}</h1>
-        <div className="pt-1.5"><PageActions /></div>
+        {/* as tall as the title's first line, at the title's size, so the button centres on its capitals at any width */}
+        <div className="flex h-[1.05em] shrink-0 items-center text-[clamp(32px,4vw,44px)]"><PageActions /></div>
       </div>
       <p className="mt-3 mb-0 max-w-[60ch] text-[19px] leading-relaxed text-[var(--body)]">{lede}</p>
       {install && (
