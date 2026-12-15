@@ -7,6 +7,7 @@ import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, Cod
 import { useHighlightedCode } from "@site/hooks/use-highlighted-code"
 import { ITEMS } from "@docs/registry"
 import { Modal, ICON_BTN, barBtn } from "@docs/modal"
+import { PageActions } from "@docs/page-actions"
 
 /* Building blocks for doc pages. Quiet chrome so the parts carry the page. */
 
@@ -17,7 +18,10 @@ export const MAT_KEYS = Object.keys(MATERIALS) as Material[]
 export function PageHead({ title, lede, meta, install }: { title: string; lede: React.ReactNode; meta?: [string, string][]; install?: string }) {
   return (
     <header className="mb-10">
-      <h1 className="m-0 text-[clamp(32px,4vw,44px)] leading-[1.05] font-semibold tracking-[-.03em]">{title}</h1>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="m-0 text-[clamp(32px,4vw,44px)] leading-[1.05] font-semibold tracking-[-.03em]">{title}</h1>
+        <div className="pt-1.5"><PageActions /></div>
+      </div>
       <p className="mt-3 mb-0 max-w-[60ch] text-[19px] leading-relaxed text-[var(--body)]">{lede}</p>
       {install && (
         <div className="mt-5 max-w-[36rem]"><Install name={install} size="sm" /></div>
