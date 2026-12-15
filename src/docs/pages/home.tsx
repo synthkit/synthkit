@@ -94,16 +94,44 @@ const PARTS: Part[] = [
 const SETUP = `Read https://synthkit.dev/llms-full.txt and follow its install steps. Then build this with SynthKit parts, make it play, and fix any SynthKit warnings in the console:
 
 `
-/* scales what it holds to fit its cell, so every part sits in its cell with the same margin */
+/* Draws what it holds a little later: when the page next has nothing to do, one at a time, or at once if it comes
+   near the window first. The parts further down the page are each a small job; done together as the page opens they
+   hold up the first scroll or tap on a slow phone. Until then its place is kept and empty, which is also how it is in
+   the page's HTML. */
+const waiting: (() => void)[] = []
+let pumping = false
+const idle = (f: () => void) => { if (typeof requestIdleCallback === "function") requestIdleCallback(f, { timeout: 400 }); else setTimeout(f, 60) }
+const pump = () => { const next = waiting.shift(); if (!next) { pumping = false; return } next(); idle(pump) }
+/** Whether it is time yet, for the thing whose place `mark` is. */
+function useLater(mark: React.RefObject<HTMLElement | null>) {
+  const [on, setOn] = React.useState(false)
+  React.useEffect(() => {
+    if (on) return
+    const show = () => setOn(true)
+    waiting.push(show)
+    if (!pumping) { pumping = true; idle(pump) }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) show() }, { rootMargin: "300px" })
+    io.observe(mark.current!)
+    return () => { io.disconnect(); const i = waiting.indexOf(show); if (i >= 0) waiting.splice(i, 1) }
+  }, [on])
+  return on
+}
+function Later({ children }: { children: React.ReactNode }) {
+  const mark = React.useRef<HTMLSpanElement>(null)
+  return useLater(mark) ? <>{children}</> : <span ref={mark} style={{ position: "absolute", inset: 0 }} />
+}
+/* scales what it holds to fit its cell, so every part sits in its cell with the same margin. The scale is measured, so
+   until it has been (in the page's HTML, before any code has run) what it holds is kept out of sight, at its place:
+   a part is never shown at the wrong size. */
 function Fit({ pad = 40, max = 1.25, children }: { pad?: number; max?: number; children: React.ReactNode }) {
   const box = React.useRef<HTMLDivElement>(null), inner = React.useRef<HTMLDivElement>(null)
-  const [s, setS] = React.useState(1)
+  const [s, setS] = React.useState<number>()
   React.useLayoutEffect(() => {
     const b = box.current!, n = inner.current!
     const ro = new ResizeObserver(() => { if (n.offsetWidth) setS(Math.min(max, (b.clientWidth - pad * 2) / n.offsetWidth, (b.clientHeight - pad * 2) / n.offsetHeight)) })
     ro.observe(b); ro.observe(n); return () => ro.disconnect()
   }, [pad, max])
-  return <div className="g-fit" ref={box}><div ref={inner} style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%,-50%) scale(${s})`, width: "max-content" }}>{children}</div></div>
+  return <div className="g-fit" ref={box}><div ref={inner} style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%,-50%) scale(${s ?? 1})`, width: "max-content", visibility: s === undefined ? "hidden" : undefined }}>{children}</div></div>
 }
 /* a chevron for the outlined buttons: down for a jump within the page, right for a link that leaves it */
 const Chev = ({ down }: { down?: boolean }) => <svg className="ch-chev" data-down={down || undefined} width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
@@ -215,7 +243,7 @@ function Demo() {
     <>
         <div className="dm-stage">
           <StageLight tint={COLORS[color].hex} neutral={COLORS[color].neutral} sun={sun} />
-          <Fit pad={40} max={big ? 1.7 : 1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit>
+          <Later><Fit pad={40} max={big ? 1.7 : 1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit></Later>
         </div>
         <div className="dm-panel">
           {/* the three settings, and on the far right the docs' own expand; in the modal the close button takes its place */}
@@ -319,6 +347,9 @@ export const specimen = (id: string) => MORE[id] ?? PARTS.find((p) => p.id === i
 function Band() {
   const box = React.useRef<HTMLDivElement>(null), track = React.useRef<HTMLDivElement>(null)
   const [on, setOn] = React.useState(false)
+  /* the band's pictures are half of everything on the page, so each of its two runs is drawn later, as its own job;
+     the names hold the band's place (and its height, in home.css) until then */
+  const drawn = [useLater(box), useLater(box)]
   /* the band drifts on its own. Drag it and it follows the pointer, keeps the speed it was let go at, then eases back
      to its drift. It rests under the pointer, a sideways swipe on a trackpad moves it, and a drag never fires a link. */
   const st = React.useRef({ x: 0, v: 0, down: false, dragging: false, hover: false, px: 0, pt: 0, moved: 0, swallow: false })
@@ -356,7 +387,7 @@ function Band() {
         /* the name is the link, and it reaches over the image, so either one is the same target with one hover */
         <span className="bd-item" key={id}>
           <a href={`/components/${id}`} tabIndex={hidden ? -1 : undefined} draggable={false}>{name}</a>
-          <span className="bd-part" inert aria-hidden><SynthKit sun={315}><div style={SHAPE}>{specimen(id)}</div></SynthKit></span>
+          {drawn[hidden ? 1 : 0] && <span className="bd-part" inert aria-hidden><SynthKit sun={315}><div style={SHAPE}>{specimen(id)}</div></SynthKit></span>}
         </span>
       ))}
     </div>
@@ -377,8 +408,8 @@ function HomeFooter() {
         <div className="ch-go"><Go at="footer" /><Btn href="/components">Browse the parts</Btn></div>
       </div>
       <div className="fa-foot"><FooterLinks /></div>
-      <div className="fa-name" role="group" aria-label="SynthKit. Each letter plays a note." style={{ ["--name" as string]: COLORS.signal.hex }}>
-        {NAME.map(([ch, midi, top], i) => <button key={i} type="button" style={{ ["--top" as string]: `${top}em` }} aria-label={`${ch}, plays a note`} onPointerEnter={(e) => { if (e.pointerType === "mouse") organ(midi) }} onClick={() => organ(midi, 0.07)}>{ch}</button>)}
+      <div className="fa-name" aria-hidden style={{ ["--name" as string]: COLORS.signal.hex }}>
+        {NAME.map(([ch, midi, top], i) => <button key={i} type="button" style={{ ["--top" as string]: `${top}em` }} tabIndex={-1} onPointerEnter={(e) => { if (e.pointerType === "mouse") organ(midi) }} onClick={() => organ(midi, 0.07)}>{ch}</button>)}
       </div>
     </footer>
   )
@@ -422,7 +453,7 @@ export function HomePage() {
         <Seen className="ch-grid" style={shape}>
           {PARTS.map((p) => (
             <div key={p.id} className="ch-cell" data-wide={p.wide || undefined} style={{ ["--tone" as string]: p.tone }}>
-              <Fit pad={p.id === "keybed" ? 30 : 22} max={1.3}><SynthKit sun={sun}>{p.live}</SynthKit></Fit>
+              <Later><Fit pad={p.id === "keybed" ? 30 : 22} max={1.3}><SynthKit sun={sun}>{p.live}</SynthKit></Fit></Later>
               <a href={`/components/${p.id}`}>{p.name}<Chev /></a>
             </div>
           ))}

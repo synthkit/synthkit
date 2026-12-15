@@ -20,9 +20,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,100..900&family=Azeret+Mono:wght@300..800&family=IBM+Plex+Mono:wght@400;500;600&family=Major+Mono+Display&family=Doto:wght@500..900&display=swap" rel="stylesheet">
+<!-- The typefaces are our own files (src/fonts.css). The one every page's text is set in is fetched at once. -->
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The site's theme: the reader's choice if they made one, otherwise their system setting. Set here, before anything
+     is drawn, because the home page's content is in this file and shows before any script has loaded. -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sk-docs-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
 <div id="root"></div>

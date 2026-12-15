@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import path from "node:path"
 import fs from "node:fs"
+import * as React from "react"
+import { renderToString } from "react-dom/server"
 import { extract, propsTables } from "./scripts/props.mjs"
 import { buildLlms, ledeFor } from "./scripts/llms.mjs"
 
@@ -115,21 +117,54 @@ function preview() {
    writes the robots.txt that keeps crawlers out instead (preview(), above).
    Netlify reads _redirects before netlify.toml and takes the first rule that matches, so a rule that must win over
    the 200s (a move from another host) comes first. Such rules are the deploy's own: SK_FIRST_REDIRECTS, one per line. */
+/* The build starts a server of its own to read the site's modules (the routes, the home page, the llms files). It runs
+   as a production build, so it keeps its prepared dependencies apart from the dev server's: sharing them leaves the
+   dev server with production React, and nothing draws. */
+const BUILD_CACHE = path.resolve(__dirname, "node_modules/.vite-build")
 const FIRST = (process.env.SK_FIRST_REDIRECTS ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 const SITE = "https://synthkit.dev"
+type Chunk = { type: string; fileName: string; isEntry?: boolean; facadeModuleId?: string | null; imports?: string[]; viteMetadata?: { importedCss: Set<string> } }
 type Head = { file: string; url: string; title: string; lede: string; image?: { src: string; alt: string } }
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+/* The home page as HTML, for index.html: what the page draws with nothing loaded, so a reader on a slow line sees it
+   as soon as the stylesheet is in, not once the scripts have run. The app is rendered here as it would be at "/",
+   with stand-ins for the few things of the browser's it reads while rendering (the address, the saved theme). The
+   page's own code then draws over it (src/main.tsx). */
+async function homeHtml(server: { ssrLoadModule(id: string): Promise<Record<string, unknown>> }) {
+  const g = globalThis as Record<string, unknown>
+  const stand = { location: { pathname: "/", hash: "", search: "", href: SITE + "/", origin: SITE }, history: { replaceState() {} }, localStorage: { getItem: () => null, setItem() {} }, document: { documentElement: { dataset: {} } } }
+  const was = Object.fromEntries(Object.keys(stand).map((k) => [k, Object.getOwnPropertyDescriptor(g, k)]))
+  for (const [k, value] of Object.entries(stand)) Object.defineProperty(g, k, { value, configurable: true, writable: true })
+  try {
+    const { App, ensure } = (await server.ssrLoadModule("/src/App.tsx")) as { App: React.ComponentType; ensure(id: string): Promise<void> }
+    await ensure("home")
+    return renderToString(React.createElement(App))
+  } finally { for (const k of Object.keys(stand)) { if (was[k]) Object.defineProperty(g, k, was[k]!); else delete g[k] } }
+}
 function routes() {
+  let home = "", homeLinks = ""
   let heads: Head[] = []
   let outDir = "dist"
   return {
     name: "routes",
     configResolved(c: { build: { outDir: string }; root: string }) { outDir = path.resolve(c.root, c.build.outDir) },
-    async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }) {
-      const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
+    async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }, _: unknown, bundle: Record<string, Chunk>) {
+      /* The home page's code is a file of its own, fetched by the app once it runs, and its styles come with it. Its
+         HTML is in index.html from the start, so index.html asks for those styles itself, and for the code early. */
+      const first = Object.values(bundle).find((c) => c.type === "chunk" && c.facadeModuleId?.endsWith("/src/docs/pages/home.tsx"))
+      if (!first) throw new Error("routes: the home page's code was not found in the build")
+      const css = new Set<string>(), js = new Set<string>()
+      const walk = (c: Chunk) => { if (js.has(c.fileName)) return; js.add(c.fileName); c.viteMetadata?.importedCss.forEach((f) => css.add(f)); c.imports?.forEach((f) => bundle[f] && walk(bundle[f])) }
+      walk(first)
+      const entry = Object.values(bundle).find((c) => c.type === "chunk" && c.isEntry)
+      const have = new Set<string>(); const seen = (c: Chunk) => { if (have.has(c.fileName)) return; have.add(c.fileName); c.viteMetadata?.importedCss.forEach((f) => have.add(f)); c.imports?.forEach((f) => bundle[f] && seen(bundle[f])) }
+      if (entry) seen(entry)
+      homeLinks = [...[...css].filter((f) => !have.has(f)).map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...[...js].filter((f) => !have.has(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)].join("\n")
+      const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), cacheDir: BUILD_CACHE, server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
       try {
         const { ROUTES, PATHS, ALL, pageAt } = (await server.ssrLoadModule("/src/docs/nav.tsx")) as { ROUTES: string[]; PATHS: Record<string, string>; ALL: { id: string; title: string; image?: { src: string; alt: string } }[]; pageAt(p: string): string | undefined }
         heads = ALL.map((p) => ({ file: `pages${PATHS[p.id]}.html`, url: SITE + PATHS[p.id], title: `${p.title} · SynthKit`, lede: ledeFor(p.id), image: p.image }))
+        home = await homeHtml(server)
         const fileOf = (r: string) => (r === "/" ? "/index.html" : `/pages${PATHS[pageAt(r)!]}.html`)
         this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  ${fileOf(r)}  200`)].join("\n") + "\n" })
         if (!PREVIEW) {
@@ -141,12 +176,18 @@ function routes() {
         }
       } finally { await server.close() }
     },
-    /* the copies are made from the built index.html, so they load the same scripts and styles */
+    /* the copies are made from the built index.html, so they load the same scripts and styles. They, and the empty
+       page a made-up path is served (pages/_shell.html, netlify.toml), are made before the home page's content goes
+       into index.html, so only "/" carries it. */
     writeBundle() {
-      const home = fs.readFileSync(path.join(outDir, "index.html"), "utf8")
+      const index = path.join(outDir, "index.html"), shell = fs.readFileSync(index, "utf8")
+      if (!shell.includes('<div id="root"></div>')) throw new Error("routes: index.html has no empty #root to fill")
+      fs.mkdirSync(path.join(outDir, "pages"), { recursive: true })
+      fs.writeFileSync(path.join(outDir, "pages/_shell.html"), shell)
+      fs.writeFileSync(index, shell.replace("</head>", () => `${homeLinks}\n</head>`).replace('<div id="root"></div>', () => `<div id="root">${home}</div>`))
       const meta = (html: string, attr: string, value: string) => html.replace(new RegExp(`(<meta ${attr} content=")[^"]*(")`), `$1${esc(value)}$2`)
       for (const h of heads) {
-        let html = home.replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)}</title>`).replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${h.url}$2`)
+        let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(h.title)}</title>`).replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${h.url}$2`)
         html = meta(meta(html, 'property="og:title"', h.title), 'property="og:url"', h.url)
         if (h.lede) html = meta(meta(html, 'name="description"', h.lede), 'property="og:description"', h.lede)
         if (h.image) html = meta(meta(html, 'property="og:image"', SITE + h.image.src), 'property="og:image:alt"', h.image.alt)
@@ -175,7 +216,7 @@ function llms() {
       })
     },
     async generateBundle(this: { emitFile(f: { type: "asset"; fileName: string; source: string }): void }) {
-      const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
+      const server = await createServer({ configFile: path.resolve(__dirname, "vite.config.ts"), cacheDir: BUILD_CACHE, server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" })
       try {
         const out = await load(server)
         this.emitFile({ type: "asset", fileName: "llms.txt", source: out.index })

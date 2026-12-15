@@ -205,7 +205,7 @@ const COLUMNS: [string, [string, string][]][] = [
   ["Blocks", [["Keyboard", href("keyboard")], ["Keypad", href("keypad")], ["Pad bank", href("pad-bank")], ["Step grid", href("step-grid")]]],
   ["Kits", [["IN-1 Recorder", href("in-1")], ["IN-2 Groovebox", href("in-2")], ["IN-4 Synth", href("in-4")], ["IN-5 Rubber synth", href("in-5")]]],
   ["Audio", [["Basics", href("basics")], ["Engines", href("engines")], ["MIDI", href("midi")], ["Plugins and hardware", href("plugins-and-hardware")]]],
-  ["Docs", [["Get started", href("introduction")], ["Guides", href("building")], ["Reference", href("tokens")], ["GitHub", GITHUB]]],
+  ["Docs", [["Get started", href("installation")], ["Guides", href("building")], ["Reference", href("tokens")], ["GitHub", GITHUB]]],
   ["More", [["Showcase", href("showcase")], ["Editor", href("editor")], ["llms.txt", "/llms.txt"], ["llms-full.txt", "/llms-full.txt"]]],
 ]
 const LABEL = "font-['Azeret_Mono',monospace] text-[12px] font-medium uppercase leading-[1.3] tracking-[.1em] text-[var(--ink2)]"

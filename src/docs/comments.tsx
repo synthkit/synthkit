@@ -35,18 +35,26 @@ const AFTER = 0.5
 let mounts = 0
 
 function Card({ c, onAway }: { c: Comment; onAway: () => void }) {
+  /* Sonner makes each toast a Tab stop of its own, before the cross and the link in it. That is one stop too many
+     for a card this small, so the toast itself is skipped. */
+  const skip = (el: HTMLDivElement | null) => { const li = el?.closest("li"); if (li) li.tabIndex = -1 }
   return (
-    <div className="cm">
+    <div className="cm" ref={skip}>
       <p>{c.text}</p>
       <button type="button" className="cm-x" onClick={onAway} aria-label="Put away"><X size={14} strokeWidth={2} aria-hidden /></button>
-      <a href={link(c)} target="_blank" rel="noreferrer" data-umami-event="Comment">@{c.by}<ArrowUpRight size={13} strokeWidth={2} aria-hidden /></a>
+      <a href={link(c)} target="_blank" rel="noreferrer" data-umami-event="Comment">@{c.by}<ArrowUpRight size={13} strokeWidth={2} aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
     </div>
   )
 }
 
 export default function Comments() {
+  /* what a screen reader is told when the stack arrives: the comment on top and how many are behind it, once */
+  const [said, say] = React.useState("")
   React.useEffect(() => {
     const run = ++mounts
+    /* Sonner's own region reads every toast out as it is added, which is all of them at once. It is turned off, and
+       the line above is read in its place. */
+    document.querySelector('section[aria-label^="Comments about SynthKit"]')?.setAttribute("aria-live", "off")
     let leaving = false, done = false
     const arrive = () => {
       if (done || scrollY < innerHeight * AFTER) return
@@ -54,6 +62,7 @@ export default function Comments() {
       removeEventListener("scroll", arrive)
       const first = Math.floor(Math.random() * COMMENTS.length), seen = shown()
       const left = [...COMMENTS.slice(first), ...COMMENTS.slice(0, first)].filter((c) => !seen.includes(c.by))
+      if (left.length) say(`A comment about SynthKit, from @${left[0].by}: ${left[0].text}${left.length > 1 ? ` ${left.length - 1} more in the Comments region.` : ""}`)
       /* the last one added sits on top, so add them back to front; the top one leaves first, then each in turn */
       left.map((c, i) => [c, i + 1] as const).reverse().forEach(([c, turn]) => {
         const id = `${c.by}-${run}`
@@ -61,11 +70,21 @@ export default function Comments() {
           onAutoClose: () => mark(c.by), onDismiss: () => { if (!leaving) mark(c.by) } })
       })
     }
+    /* Sonner remembers where focus came from and sends it back there when it leaves the toasts, which suits its own
+       shortcut (alt+T jumps in, and out again). Reached with Tab it makes a loop: out of the last toast, back to the
+       link before the first, and in again. So when Tab brings focus in, Sonner is told it came from nowhere and has
+       nothing to send it back to. This runs before React hears of the focus. */
+    const tabbedIn = (e: FocusEvent) => {
+      const to = e.target as Element | null, from = e.relatedTarget as Element | null
+      const box = to?.closest?.("[data-sonner-toaster]")
+      if (box && to !== box && from && !box.contains(from)) Object.defineProperty(e, "relatedTarget", { value: null })
+    }
+    document.addEventListener("focusin", tabbedIn, true)
     addEventListener("scroll", arrive, { passive: true })
     arrive()
-    return () => { leaving = true; removeEventListener("scroll", arrive); toast.dismiss() }
+    return () => { leaving = true; removeEventListener("scroll", arrive); document.removeEventListener("focusin", tabbedIn, true); toast.dismiss() }
   }, [])
 
-  return <Toaster position="bottom-right" visibleToasts={COMMENTS.length} gap={8} offset={24} containerAriaLabel="Comments about SynthKit"
-    style={{ zIndex: 40, ["--width" as string]: "320px" }} />
+  return <><div role="status" className="sr-only">{said}</div><Toaster position="bottom-right" visibleToasts={COMMENTS.length} gap={8} offset={24} containerAriaLabel="Comments about SynthKit"
+    style={{ zIndex: 40, ["--width" as string]: "320px" }} /></>
 }

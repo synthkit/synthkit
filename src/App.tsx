@@ -23,7 +23,7 @@ function upgrade() {
    link starts the fetch early. */
 const VIEWS = new Map<string, React.ComponentType>()
 const loaderOf = (id: string) => (id === HOME ? () => import("./docs/pages/home").then((m) => m.HomePage as React.ComponentType) : ALL.find((p) => p.id === id)?.load)
-function ensure(id: string | undefined): Promise<void> {
+export function ensure(id: string | undefined): Promise<void> {
   const load = id && !VIEWS.has(id) ? loaderOf(id) : undefined
   return load ? load().then((C) => { VIEWS.set(id!, C) }) : Promise.resolve()
 }
@@ -35,6 +35,7 @@ function useRoute() {
     return { id, section: decodeURIComponent(location.hash.slice(1)) || undefined, at: Date.now(), ready: !id || VIEWS.has(id) || !loaderOf(id) }
   }
   const [route, setRoute] = React.useState(read)
+  const first = React.useRef(true)
   React.useEffect(() => {
     let turn = 0
     /* show the page at the address now, once its code is here. A newer move wins over one still loading. If the code
@@ -67,7 +68,10 @@ function useRoute() {
   }, [])
   React.useEffect(() => {
     if (!route.ready) return
-    if (!route.section) { window.scrollTo({ top: 0 }); return }
+    /* a new page starts at the top. The first page is left where it is: its content may have been on screen, and
+       scrolled, before this code arrived. */
+    if (!route.section) { if (!first.current) window.scrollTo({ top: 0 }); first.current = false; return }
+    first.current = false
     const t = setTimeout(() => document.getElementById(route.section!)?.scrollIntoView({ block: "start" }), 30)
     return () => clearTimeout(t)
   }, [route])
@@ -86,7 +90,8 @@ function ThemeToggle() {
   return (
     <button type="button" onClick={flip} aria-pressed={dark} aria-label="Dark theme"
       className="grid size-[34px] place-items-center rounded-[10px] border border-[var(--line)] text-[var(--ink2)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--sk-active)]">
-      {dark ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
+      {/* both are drawn and the theme picks one, so the home page's HTML, which can't know the theme, shows the right one */}
+      <Sun size={16} aria-hidden className="hidden [[data-theme=dark]_&]:block" /><Moon size={16} aria-hidden className="[[data-theme=dark]_&]:hidden" />
     </button>
   )
 }
@@ -119,6 +124,8 @@ export function App() {
   const [menu, setMenu] = React.useState(false)
   /* a new page closes the Menu, however it was reached (a link, or a search result picked in it) */
   React.useEffect(() => setMenu(false), [id])
+  /* while the Menu is open the page behind it stays put */
+  React.useEffect(() => { if (!menu) return; const r = document.documentElement, was = r.style.overflow; r.style.overflow = "hidden"; return () => { r.style.overflow = was } }, [menu])
   /* The tab title: the page's own title, then the product. The home page is the product alone. Set before paint, so
      the tab never shows the title of the page before. */
   React.useLayoutEffect(() => { document.title = titleAt(location.pathname) }, [page, id])
@@ -132,6 +139,9 @@ export function App() {
        top and bottom of the scroll, where the browser lets the page bounce, neither moves: only the page under them
        does. */
     <div className="flex min-h-screen flex-col pt-14" data-page={home ? "home" : undefined}>
+      {/* the first stop for a keyboard: past the header to the page. It shows only while it has focus. */}
+      <a href="#main" onClick={(e) => { e.preventDefault(); const m = document.querySelector("main"); if (m) { m.tabIndex = -1; m.style.outline = "none"; m.focus() } }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-2 focus:z-50 focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-[var(--bg)] focus:no-underline focus:outline-2 focus:outline-offset-2 focus:outline-[var(--sk-active)]">Skip to content</a>
       <header className="fixed inset-x-0 top-0 z-30 h-14 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg),transparent_40%)] backdrop-blur-[22px] backdrop-saturate-150">
         <div className="h-full pr-4 sm:pr-6 flex items-center">
           {/* The same header on every page. The logo's box is as wide as the sidebar and pinned to the left edge, so

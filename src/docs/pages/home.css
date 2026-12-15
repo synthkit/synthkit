@@ -440,6 +440,9 @@
 :where(.ch-page) .bd-item:hover a,:where(.ch-page) .bd-item a:focus-visible{color:var(--hp-ink)}
 :where(.ch-page) .bd-item a:focus-visible::after{outline:2px solid var(--hp-ink);outline-offset:0}
 :where(.ch-page) .bd-track{animation-duration:200s}
+/* the height of the tallest picture, kept while the pictures are still to come (home.tsx, Band) */
+:where(.ch-page) .bd-run{min-height:101px}
+@media (max-width:760px){:where(.ch-page) .bd-run{min-height:76px}}
 @media (max-width:760px){:where(.ch-page) .bd-item{gap:14px}:where(.ch-page) .bd-run{gap:36px;padding-right:36px}:where(.ch-page) .bd-part{zoom:.3}}
 
 /* the band is moved by script: it drifts, and it can be dragged */
