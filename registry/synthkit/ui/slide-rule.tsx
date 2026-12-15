@@ -9,7 +9,8 @@ import { caps, cn, usePart, useSpringVar, DEFAULT_SPANS, type PartProps, type Co
 export type SlideRuleBand = { label: string; marks: (string | number)[] }
 
 export type SlideRuleProps = Omit<PartProps, "silent"> & {
-  /** Lists the bands printed on the scale, top to bottom, such as FM, MW and LW. Each band's name prints at its left, in a column as wide as the longest name and at least .36 of a cell; the scales start after it. */
+  /** Lists the bands printed on the scale, top to bottom, such as FM, MW and LW. Each band's name prints in a
+   *  column at the left, as wide as the longest name and at least .36 of a cell. */
   bands: SlideRuleBand[]
   /** Sets where the pointer stands, from min to max. */
   value: number
@@ -21,7 +22,7 @@ export type SlideRuleProps = Omit<PartProps, "silent"> & {
   glass?: "dark" | "light"
   /** Colours the pointer, in any palette colour. Default: signal. */
   pointerColor?: Color
-  /** Names it for screen readers, such as "Tuning". Default: Tuning. */
+  /** Names it for screen readers. Default: Tuning. */
   "aria-label"?: string
   /** Sets what a screen reader hears as the value, such as "440 Hz". Default: the value. */
   valueText?: string

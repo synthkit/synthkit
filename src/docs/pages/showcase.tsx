@@ -77,7 +77,7 @@ export function ShowcasePage() {
       <section className="mt-16 border-t border-[var(--line)] pt-16">
         <h2 className="m-0 text-[22px] font-semibold tracking-[-.02em] text-[var(--ink)]">Built something?</h2>
         <p className="mt-3 mb-0 max-w-[620px] text-[16px] leading-relaxed text-[var(--body)]">
-          Send a link to <Contact className="text-[var(--ink)]" />. We're after playable instruments of your own design. Want a head start? Install one of the <a href={href("in-4")} className="text-[var(--ink)]">kits</a> and rework it.
+          Send a link to <Contact className="text-[var(--ink)]" /> if it plays and the design is your own. To start faster, rework one of the <a href={href("in-4")} className="text-[var(--ink)]">kits</a>.
         </p>
       </section>
     </div>

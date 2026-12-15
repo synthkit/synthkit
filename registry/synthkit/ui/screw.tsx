@@ -11,7 +11,7 @@ export type ScrewProps = Omit<PartProps, "silent"> & {
   /** Sets the head's size. small is 0.16 of a cell across, for a panel screw. large is 0.24, for a rack screw or
    *  chassis bolt. Both fit a quarter cell. Default: small. */
   size?: "small" | "large"
-  /** Sets the head's material. A <SynthKit> or Case around the screw doesn't change it. Default: lathe (steel). */
+  /** Sets the head's material. A <SynthKit> or Case around the screw doesn't change it. Default: lathe. */
   material?: Material
   className?: string
   style?: React.CSSProperties

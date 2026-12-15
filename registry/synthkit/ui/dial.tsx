@@ -9,7 +9,7 @@ export type DialProps = PartProps & {
   value?: number
   /** Sets the value it starts at, when it controls itself. Default: the step nearest halfway. */
   defaultValue?: number
-  /** Runs at each detent, with the new value. */
+  /** Runs when the value changes, with the new value. */
   onValueChange?: (v: number) => void
   /** Runs with the value when you let go, after each key press, and when the scroll wheel stops. */
   onValueCommit?: (v: number) => void
@@ -17,38 +17,35 @@ export type DialProps = PartProps & {
   min?: number
   /** Sets the high end of the range. */
   max?: number
-  /** Sets the size of one detent. Small steps share a click, so it clicks about once per 15° of turn (see
-   *  Behaviour). */
+  /** Sets the size of one step. Small steps share a click, so it clicks about once every 15° of turn. */
   step?: number
-  /** Prints a label in the corner, which is also its name for screen readers. A label shrinks the knob to 84% at 1x1
-   *  and 92% at 2x2, so the scale clears it. On a flush dial, a label wider than the cell runs past it onto the case
-   *  and warns only if it meets another part or the case's edge; on a body, it is cut at the body's edge. */
+  /** Prints a label, which is also its name for screen readers. labelAt says where. A label shrinks the knob to 84%
+   *  at 1x1 and 92% at 2x2, to clear the scale. On a flush dial, a long label runs onto the case; on a body, it is
+   *  cut at the body's edge. */
   label?: string
-  /** Prints a unit after the value. */
+  /** Sets the unit shown after the value while you turn it, such as "Hz". */
   unit?: string
   /** Sets the knob style. Dial, Encoder and Selector share the same styles. */
   knob?: Knob
-  /** Sets the mark that shows where it points, as line, dot, bar or none. A bar is a slot across the whole top.
-   *  Default: the knob style's own, a line on knurl and cylinder, a dot on fluted, skirt and disc. The fin is its
-   *  own pointer. */
+  /** Sets the mark that shows where it points, as line, dot, bar (a slot across the top) or none. The fin knob is its
+   *  own pointer and takes none of these. Default: a line on knurl and cylinder, a dot on fluted, skirt and disc. */
   pointer?: Pointer
   /** Colours the pointer, like an insert in the knob, in any palette colour. Default: the knob's own ink. */
   pointerColor?: Color
-  /** Sets how much of the body the knob fills, as small (a third of its width across), medium (half) or large
-   *  (four-fifths), so on a 1x1 body about 0.35, 0.5 or 0.8 of a cell. A label shrinks it with the rest, and the
-   *  fin is a little narrower at each size. A large knob covers the scale, so ticks don't show. Default: medium. */
+  /** Sets how much of the body's width the knob fills, as small (a third), medium (half) or large (four-fifths). A
+   *  large knob covers the scale, so ticks don't show. Default: medium. */
   knobSize?: KnobSize
   /** Sets where the label prints, as corner (bottom left), bottom (centred under the knob) or top (centred over it).
    *  Default: corner. */
   labelAt?: "corner" | "bottom" | "top"
-  /** Drops the body and the ring the knob turns in. The knob and its printing sit straight on the surface under it
-   *  and take that surface. Default: false. */
+  /** Drops the body and the ring the knob turns in, so the knob and its printing sit straight on the surface under
+   *  it and take that surface. Default: false. */
   flush?: boolean
   /** Colours the knob, in any palette colour. See Accents on Materials and colour. Default: carbon, or metal on a
    *  dark body. */
   cap?: Color
-  /** Prints the scale, a ring of fine marks that light up to the value as you turn. It has one mark per position up
-   *  to 11 positions, otherwise one per tenth of the range. Default: false. */
+  /** Prints the scale, a ring of marks that light up to the value. It has a mark at each position up to 11
+   *  positions, otherwise one at each tenth of the range. Default: false. */
   ticks?: boolean
   /** Locks it in place. Default: false. */
   disabled?: boolean

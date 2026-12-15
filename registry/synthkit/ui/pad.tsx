@@ -6,25 +6,31 @@
    the light shows round it as a ring (indicator="ring"). Either way a little leaks into the gap and stops at the well's edge.
    The rubber is drawn in synthkit.css, shared with a rubber Key. */
 import * as React from "react"
-import { caps, cn, usePart, usePress, useShortcut, useSpringVar, type PartProps, type Tone, warnPlain } from "@/lib/synthkit"
+import { caps, cn, usePart, usePress, useShortcut, useSpringVar, type Color, type Finish, type Material, type PartProps, type Tone, warnPlain } from "@/lib/synthkit"
 
-export type PadProps = PartProps & {
+export type PadProps = Omit<PartProps, "material" | "finish" | "color"> & {
+  /** Sets the rubber's material, a named finish and colour. Default: matte graphite. */
+  material?: Material
+  /** Sets the rubber's finish alone. Default: matte, or the material's. */
+  finish?: Finish
+  /** Sets the rubber's colour alone. Default: graphite, or the material's. */
+  color?: Color
   /** Prints small text in the top-left corner of the rubber, such as a pad number or a sound. It is also its name
    *  for screen readers. */
   legend?: string
   /** Sets the colour it lights in. Default: active. */
   tone?: Tone
-  /** Sets the indicator's form: cap, the rubber lit through from one light under its middle, or ring, the rubber left
-   *  unlit and the light round its edge. Default: cap. */
+  /** Sets the indicator's form. cap lights the rubber from one light under its middle. ring leaves the rubber unlit
+   *  and lights round its edge. Default: cap. */
   indicator?: "cap" | "ring"
-  /** Keeps it lit, for state held elsewhere, such as a step that plays or a sound that is loaded. It still lights while
-   *  pressed. Default: false. */
+  /** Keeps the light on, for state held elsewhere, such as a step that plays or a sound that is loaded. Default:
+   *  false. */
   lit?: boolean
   /** Runs with true and a velocity from 0 to 1 when struck, and with false when let go. Velocity comes from pen or
    *  touch pressure where the device reports it. A mouse or a key strikes at full velocity, 1. */
   onPressedChange?: (pressed: boolean, velocity: number) => void
-  /** Runs while it is held, with how hard it is pressed, from 0 to 1. This is aftertouch. Only pens and some touch
-   *  screens report it, so a mouse or a key never runs it. */
+  /** Runs while it is held, with how hard it is pressed (aftertouch), from 0 to 1. Only pens and some touch screens
+   *  report it, so a mouse or a key never runs it. */
   onPressureChange?: (pressure: number) => void
   /** Sets a computer key that strikes it from anywhere on the page, at full velocity. It prints small in the
    *  top-right corner, opposite the legend. */

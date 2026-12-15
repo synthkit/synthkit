@@ -14,11 +14,11 @@ type Base = PartProps & {
   defaultValue?: number
   /** Runs as it moves, with the new value. */
   onValueChange?: (v: number) => void
-  /** Runs with the value when you let go. */
+  /** Runs with the value when you let go and after each key press. */
   onValueCommit?: (v: number) => void
-  /** Sets the low end of the range. */
+  /** Sets the low end of the range. Default: 0. */
   min?: number
-  /** Sets the high end of the range. */
+  /** Sets the high end of the range. Default: 100. */
   max?: number
   /** Sets the size of one step. The cap stops at each one. Default: a tenth of the range. */
   step?: number
@@ -46,14 +46,14 @@ export type FaderProps = Base & {
   orientation?: "vertical" | "horizontal"
   /** Prints a label on the body, which is also its name for screen readers. */
   label?: string
-  /** Shows a unit with the value while you hold it. */
+  /** Sets the unit shown after the value while you move it, such as "dB". */
   unit?: string
   /** Sets the printed scale, as full (a mark at each stop) or center (one line across the middle). Past 20 stops,
    *  full marks each tenth of the range. Default: full. */
   scale?: "full" | "center"
   /** Colours the cap you grab, in any palette colour. Default: the fader's colour. */
   cap?: Color
-  /** Drops the body. The slot is cut and the scale printed straight on the surface under it, and it takes that
+  /** Drops the body, so the slot is cut and the scale printed straight on the surface under it and takes that
    *  surface. Default: false. */
   flush?: boolean
   /** Springs back to the centre of its range when let go, like a centre-return lever. Pair it with scale="center".

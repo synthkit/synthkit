@@ -14,19 +14,18 @@ export type SelectorProps = PartProps & {
   value?: string
   /** Sets the position it starts on, when it controls itself. Default: the first. */
   defaultValue?: string
-  /** Runs at each new position, with that position. */
+  /** Runs when it turns to a new position, with that position. */
   onValueChange?: (v: string) => void
-  /** Prints a label, which is also the group's name for screen readers. labelAt says where. On a flush selector, a
-   *  label wider than the part runs past it onto the case and warns only if it meets another part or the case's edge;
-   *  on a body, it is cut at the body's edge. */
+  /** Prints a label, which is also its name for screen readers. labelAt says where. On a flush selector, a long
+   *  label runs onto the case; on a body, it is cut at the body's edge. */
   label?: string
   /** Sets where the label prints, as corner (bottom left), bottom (centred under the knob) or top (centred over it).
    *  With top, the knob and its positions move down by the label's height to clear it. Default: corner. */
   labelAt?: "corner" | "bottom" | "top"
   /** Sets the knob style. Dial, Encoder and Selector share the same styles. */
   knob?: Knob
-  /** Drops the body. The knob and its printing sit straight on the surface under it and take that surface. Default:
-   *  false. */
+  /** Drops the body, so the knob and its printing sit straight on the surface under it and take that surface.
+   *  Default: false. */
   flush?: boolean
   /** Colours the knob, in any palette colour. See Accents on Materials and colour. Default: carbon, or metal on a
    *  dark body. */
@@ -35,7 +34,7 @@ export type SelectorProps = PartProps & {
   disabled?: boolean
   className?: string
   style?: React.CSSProperties
-  /** Names the group for screen readers, when it has no label. */
+  /** Names it for screen readers, when it has no label. */
   "aria-label"?: string
 }
 

@@ -12,9 +12,9 @@ export type JackProps = Omit<PartProps, "silent"> & {
   nut?: "hex" | "round"
   /** Sets the nut's material. A <SynthKit> or Case around the jack doesn't change it. Default: lathe. */
   material?: Material
-  /** Prints the jack's name, such as "Out" or "MIDI", in the ink of the surface. It prints in the jack's cells, so a
-   *  large jack with a label needs 1x1. A mini jack's label fits in 0.5x0.5. At a cell's height or more the name
-   *  sits on a Dial's label line and the nut centres in the space left; under that, nut and name stack centred. */
+  /** Prints the jack's name, such as "Out" or "MIDI", in the surface's ink, inside the jack's cells. A large jack
+   *  with a label needs 1x1; a mini one fits in 0.5x0.5. At a cell's height or more the name sits on a Dial's label
+   *  line and the nut centres in the space left; under that, nut and name stack centred. */
   label?: string
   /** Sets where the name prints, under the nut or over it. Default: bottom. */
   labelAt?: "bottom" | "top"

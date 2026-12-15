@@ -15,43 +15,40 @@ export type EncoderProps = PartProps & {
   onValueChange?: (v: number) => void
   /** Runs with the value when you let go, after each key press, and when the scroll wheel stops. */
   onValueCommit?: (v: number) => void
-  /** Sets the bottom of the range. Set min and max together to make the value wrap, or leave both out to count
-   *  without limit. */
+  /** Sets the low end of the range. Set min and max together to make the value wrap, or leave both out to count
+   *  with no limit. */
   min?: number
-  /** Sets the top of the range, where the value wraps back to min. It never equals max, so 0 to 360 in steps of 15
-   *  runs from 0 to 345. */
+  /** Sets the high end of the range, where the value wraps back to min. The value never reaches max, so 0 to 360 in
+   *  steps of 15 runs from 0 to 345. */
   max?: number
-  /** Sets how much one click changes the value. A full turn has 24 clicks. */
+  /** Sets the size of one step, the change one click makes. A full turn has 24 clicks. */
   step?: number
-  /** Prints a label in the corner, which is also its name for screen readers. A label shrinks the knob to 84% at 1x1
-   *  and 92% at 2x2, so the ring of marks clears it. On a flush encoder, a label wider than the cell runs past it onto the case
-   *  and warns only if it meets another part or the case's edge; on a body, it is cut at the body's edge. */
+  /** Prints a label, which is also its name for screen readers. labelAt says where. A label shrinks the knob to 84%
+   *  at 1x1 and 92% at 2x2, to clear the ring of marks. On a flush encoder, a long label runs onto the case; on a body, it
+   *  is cut at the body's edge. */
   label?: string
-  /** Prints a unit after the value. */
+  /** Sets the unit shown after the value while you turn it, such as "Hz". */
   unit?: string
   /** Sets the knob style. Dial, Encoder and Selector share the same styles. */
   knob?: Knob
-  /** Sets the mark that shows where it points, as line, dot, bar or none. A bar is a slot across the whole top.
-   *  Default: the knob style's own, a line on knurl and cylinder, a dot on fluted, skirt and disc. The fin is its
-   *  own pointer. */
+  /** Sets the mark that shows where it points, as line, dot, bar (a slot across the top) or none. The fin knob is its
+   *  own pointer and takes none of these. Default: a line on knurl and cylinder, a dot on fluted, skirt and disc. */
   pointer?: Pointer
   /** Colours the pointer, like an insert in the knob, in any palette colour. Default: the knob's own ink. */
   pointerColor?: Color
-  /** Sets how much of the body the knob fills, as small (a third of its width across), medium (half) or large
-   *  (four-fifths), so on a 1x1 body about 0.35, 0.5 or 0.8 of a cell. A label shrinks it with the rest, and the
-   *  fin is a little narrower at each size. A large knob covers the scale, so ticks don't show. Default: medium. */
+  /** Sets how much of the body's width the knob fills, as small (a third), medium (half) or large (four-fifths). A
+   *  large knob covers the ring of marks, so ticks don't show. Default: medium. */
   knobSize?: KnobSize
   /** Sets where the label prints, as corner (bottom left), bottom (centred under the knob) or top (centred over it).
    *  Default: corner. */
   labelAt?: "corner" | "bottom" | "top"
-  /** Drops the body and the ring the knob turns in. The knob and its printing sit straight on the surface under it
-   *  and take that surface. Without it, on the case outside a Pocket, it stands on a tile of its own material.
-   *  Default: false. */
+  /** Drops the body and the ring the knob turns in, so the knob and its printing sit straight on the surface under
+   *  it and take that surface. Default: false. */
   flush?: boolean
   /** Colours the knob, in any palette colour. See Accents on Materials and colour. Default: carbon, or metal on a
    *  dark body. */
   cap?: Color
-  /** Prints a full ring of marks round the knob. The mark it points at lights as you turn it. Default: false. */
+  /** Prints a ring of 12 marks round the knob. The mark it points at lights as you turn it. Default: false. */
   ticks?: boolean
   /** Locks it in place. Default: false. */
   disabled?: boolean

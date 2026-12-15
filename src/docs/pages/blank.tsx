@@ -30,7 +30,7 @@ export const BlankPage = () => ComponentPage({
   examples: [
     { title: "Screws", text: "Use `screws` for a screw at each corner, a tenth of a cell in.", node: <><Blank span="2x1" />
 <Blank span="2x1" screws /></> },
-    { title: "Size", text: "Use `span` for any size, from a quarter cell either way.", node: <><Blank span="1x1" />
+    { title: "Size", text: "Use `span` to set its size.", node: <><Blank span="1x1" />
 <Blank span="2x1" />
 <Blank span="0.5x1" /></> },
     { title: "Material", text: "Use `material`, `finish` or `color` for the panel. Without them, it takes the material of the parts round it.", node: <><Blank span="2x1" material="alloy" />

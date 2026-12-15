@@ -70,15 +70,15 @@ export type SynthProps = {
   release?: number
   /** Sets how long the pitch slides from one note to the next, from 0 (no slide) to 100 (0.5 s). Default: 0. */
   glide?: number
-  /** Sets how far the filter opens as each note starts, from 0 (not at all) to 100 (four octaves over the cutoff), before
-   *  it closes back to the cutoff over the decay. Every note opens it again. Default: 0. */
+  /** Sets how far the filter opens as each note starts, from 0 (not at all) to 100 (four octaves over the cutoff).
+   *  It closes back to the cutoff over the decay. Default: 0. */
   envelope?: number
   /** Sets how long the filter takes to close back to the cutoff after a note starts, from 0 (20 ms) to 100 (2 s).
    *  Default: 30, about 80 ms. */
   decay?: number
   /** Sets the synth's level, from 0 (silent) to 100. Default: 70. */
   level?: number
-  /** Bends every note's pitch, from 0 (two semitones down) through 50 (in tune) to 100 (two semitones up). Default: 50. */
+  /** Bends the pitch, from 0 (two semitones down) through 50 (in tune) to 100 (two semitones up). Default: 50. */
   bend?: number
   /** Sets the depth of the vibrato, a wobble in pitch, from 0 (none) to 100 (50 cents either way). Default: 0. */
   mod?: number
@@ -350,13 +350,13 @@ export function useDrums(props: DrumsProps = {}): Drums {
 const AHEAD = 0.12, EVERY = 0.025
 
 export type StepsProps = {
-  /** Runs the steps from the first while true. */
+  /** Runs the steps while true, starting from the first. */
   playing: boolean
-  /** Beats a minute, four steps to a beat. It follows changes as it plays. Default: 120. */
+  /** Sets the tempo, in beats a minute, four steps to a beat. It follows changes as it plays. Default: 120. */
   tempo?: number
-  /** How many sixteenth-note steps before it goes round. Default: 16, one bar. */
+  /** Sets how many sixteenth-note steps it runs before it goes round. Default: 16, one bar. */
   steps?: number
-  /** Goes round again at the end. False runs the steps once, then calls onEnd. Default: true. */
+  /** Goes round again at the end. With false, it runs the steps once, then calls onEnd. Default: true. */
   loop?: boolean
   /** Runs a little before each step sounds, with the step, its start time on the audio clock and its length in
       seconds. Play the step's notes here, at that time. */

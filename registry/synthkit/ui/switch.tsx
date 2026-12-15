@@ -7,23 +7,23 @@ import { caps, cn, usePart, useSpringVar, useControlled, sound, type PartProps, 
 
 export type SwitchProps = PartProps &
   Omit<React.ComponentProps<typeof SwitchPrimitive.Root>, "children"> & {
-    /** Prints a label over or under the switch, which is also its name for screen readers. Pressing the label, or
-     *  anywhere on the tile, flips the switch. */
+    /** Prints a label over or under the switch. It is also its name for screen readers. Pressing anywhere on the
+     *  tile, label included, flips the switch. */
     label?: string
-    /** Sets where the label prints: top (over the channel) or bottom (under it). Each is on the same line as a Dial's
-     *  label printed there. There is no corner, because the channel is centred under its name. Default: top. */
+    /** Sets where the label prints, as top (over the channel) or bottom (under it), in line with a Dial's label
+     *  there. Default: top. */
     labelAt?: "top" | "bottom"
-    /** Colours the round cap, in any palette colour. When on, the channel takes a dark shade of it. Default: the
+    /** Colours the cap, in any palette colour. When on, the channel takes a dark shade of it. Default: the
      *  active colour. */
     cap?: Color
-    /** Drops the body, so the channel is cut straight into the case and the switch takes the case's surface.
+    /** Drops the body, so the channel is cut straight into the surface under it and the switch takes that surface.
      *  Default: false. */
     flush?: boolean
     /** Sets whether it is on, when you control it. */
     checked?: boolean
     /** Sets whether it starts on, when it controls itself. */
     defaultChecked?: boolean
-    /** Runs each time it changes, with whether it is now on. */
+    /** Runs when it turns on or off, with whether it is now on. */
     onCheckedChange?: (checked: boolean) => void
   }
 

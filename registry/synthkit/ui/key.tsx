@@ -7,46 +7,44 @@ import { Toggle as TogglePrimitive } from "radix-ui"
 import { caps as printCaps, cn, CAPTIONED, compose, usePart, usePress, useShortcut, useSpringVar, useControlled, useSurfaceUnder, shadeOf, capAttrs, warnPlain, warnOnce, type Reach, type PartProps, type Tone, type Color } from "@/lib/synthkit"
 
 type KeyOwn = PartProps & {
-  /** Prints text or an icon on the cap. One or two characters print large, and three or more at the smaller word
-   *  size (legendSize sets it instead). An icon or other element prints large, and words in capitals are spaced a little wider. Pass two items,
-   *  such as ["!", "1"], to print one over the other. A frame key prints every legend at the word size. A word wider
-   *  than the cap ends in an ellipsis and warns. Screen readers read a text legend as the key's name, and a pair
-   *  with a space between ("! 1"). Give an icon legend an aria-label. */
+  /** Prints text or an icon on the cap. An icon or one or two characters print large, and three or more at the
+   *  smaller word size; legendSize sets it instead. Pass two items, such as ["!", "1"], to print one over the other,
+   *  smaller, with the top line dimmer. A frame key prints every legend at the word size. A word wider than the cap
+   *  ends in an ellipsis and warns. A text legend is the key's name for screen readers. Give an icon an aria-label. */
   legend?: React.ReactNode
-  /** Adds a light. On a Key it flashes as the key acts, and on a Toggle it shows when it is on. Default: none on a
-   *  Key, active on a Toggle. */
+  /** Adds a light in this tone. On a Key it flashes as the key acts, and on a Toggle it shows when it is on.
+   *  Default: none on a Key, active on a Toggle. */
   tone?: Tone
   /** Sets a computer key that presses it from anywhere on the page, such as "R" or "Space". It prints in a corner of
    *  the cap. */
   shortcut?: string
   /** Gives it a low rectangular cap in a black frame. Default: false. */
   frame?: boolean
-  /** Drops the bed, so the key sits straight on the case and takes its surface. A round key shows only its dome, and
-   *  a frame key drops its frame. Default: false. */
+  /** Drops the bed, so the key sits straight on the surface under it and takes that surface. A round key shows only
+   *  its dome, and a frame key drops its frame. Default: false. */
   flush?: boolean
-  /** Colours the cap you press, in any palette colour. On a round key it is a disc printed on the dome, ringed in
-   *  the key's own colour. To colour a round key's whole dome, use color. On a sculpt, dish, flat, rubber or frame key,
-   *  it colours the whole keycap. Default: the key's colour. */
+  /** Colours the cap, in any palette colour. On a round key it is a disc on the dome, ringed in the key's colour;
+   *  to colour the whole dome, use color. On other profiles and on a frame key, it colours the whole keycap. Default:
+   *  the key's colour. */
   cap?: Color
-  /** Sets the cap shape, as round, sculpt, dish, flat or rubber. round is a dome and sculpt a sculpted keyboard cap.
-   *  dish has a finger dish, and flat is a square chiclet key that fills its cells. rubber is a square of matte
-   *  silicone, drawn as a Pad is: it goes down half as far as other keys and lands with a soft knock, and is matte
-   *  unless you give it a material or finish. Default: round. */
+  /** Sets the cap shape. round is a dome and sculpt a sculpted keyboard cap. dish has a finger dish, and flat is a
+   *  square chiclet key that fills its cells. rubber is a square of silicone, drawn as a Pad is. It goes down half as
+   *  far as other keys, lands with a soft knock, and is matte unless you give it a material or finish. Default:
+   *  round. */
   profile?: "round" | "sculpt" | "dish" | "flat" | "rubber"
-  /** Sets the indicator's form, when it has one (tone). pip is a small light on the cap. window is a strip across the
-   *  top of the cap. cap lights the whole cap from under it: evenly on a flat key, brightest over the middle on
-   *  rubber. ring keeps the cap unlit and lights round its edge. legend lights the legend itself, as printed in a
-   *  clear ink with the light behind it: frosted when off, so the key still reads, and in the tone when on; it needs a
-   *  legend, and legendColor does nothing with it. window, cap, ring and legend are drawn on flat and rubber keys; on
-   *  round, sculpt and dish they show as the pip. Default: pip. */
+  /** Sets the indicator's form, when it has a tone. pip is a small light on the cap, and window a strip across its
+   *  top. cap lights the whole cap from under it, evenly on flat and brightest over the middle on rubber. ring lights
+   *  round the cap's edge and leaves the cap unlit. legend lights the legend through clear ink, frosted when off. It
+   *  needs a legend and ignores legendColor. Flat and rubber keys draw each form; round, sculpt and dish keys show the
+   *  pip. Default: pip. */
   indicator?: "pip" | "window" | "cap" | "ring" | "legend"
-  /** Prints a short line on the case below the key, such as a second function. It takes the quarter cell under the
-   *  key, or over it with captionAt, so leave that free. It prints on one line in small capitals, in the surface's
-   *  ink, about four letters to a cell. A longer one ends in an ellipsis at the key's edge and warns. */
+  /** Prints a short line under the key, such as a second function, in small capitals in the surface's ink. It takes
+   *  the quarter cell under the key, or over it with captionAt, so leave that free. It fits about four letters to a
+   *  cell, and a longer one ends in an ellipsis and warns. */
   caption?: string
   /** Extends the key's body past its cells by the cells given on each side, such as { right: 0.5 }. A round cap
-   *  keeps its size and place, and a flat, sculpt, dish, rubber or frame keycap grows with the body. Its cells stay where
-   *  they are, so leave the space it reaches into free. Default: none. */
+   *  keeps its size and place, and other keycaps grow with the body. Its cells stay where they are, so leave the
+   *  space it reaches into free. Default: none. */
   reach?: Reach
   /** Sets where the caption prints, in the quarter cell under the key or over it. Default: bottom. */
   captionAt?: "bottom" | "top"
@@ -55,17 +53,17 @@ type KeyOwn = PartProps & {
   /** Sets where the legend sits, as center, top or corner (top left). Default: top for sculpt, corner for flat and
    *  rubber, center for the others. */
   legendAt?: "center" | "top" | "corner"
-  /** Sets a text legend's size, as large or word, such as word for a short legend in a row of word keys, so "FX"
-   *  matches "SEL". With word, a two-item legend prints both lines at the word size, in full ink. Default: large for
-   *  one or two characters, word for three or more; a two-item legend prints smaller, its top line a little dimmer. */
+  /** Sets a text legend's size, as large or word. Use word to match a short legend to a row of word keys, so "FX"
+   *  matches "SEL". With word, both lines of a two-item legend print at the word size, in full ink. Default: large
+   *  for one or two characters, word for three or more. */
   legendSize?: "large" | "word"
 }
 type KeyHeld = {
   /** Runs with true as the key goes down and false as it comes back up. Use it for anything that lasts while it's
    *  held, such as a note. */
   onPressedChange?: (pressed: boolean) => void
-  /** Keeps the light on in its tone, for state held elsewhere, such as a note still sounding. The key still springs
-   *  back. Default: false. */
+  /** Keeps the light on, for state held elsewhere, such as a note still sounding. The key still springs back.
+   *  Default: false. */
   lit?: boolean
 }
 
@@ -210,8 +208,8 @@ export type ToggleProps = KeyOwn & Omit<React.ComponentProps<typeof TogglePrimit
   defaultPressed?: boolean
   /** Runs when it turns on or off, with whether it is now on. */
   onPressedChange?: (pressed: boolean) => void
-  /** Keeps the light on in its tone even while it is off, for state held elsewhere, such as the step a sequencer is
-   *  playing. It is still on or off as before. Default: false. */
+  /** Keeps the light on, even while it is off, for state held elsewhere, such as the step a sequencer is playing.
+   *  It doesn't turn the toggle on. Default: false. */
   lit?: boolean
 }
 

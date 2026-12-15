@@ -47,50 +47,48 @@ export type DisplayTint = "white" | "amber" | "red" | "cyan" | "blue" | "violet"
 type FaceTints = { mono: "white" | "amber"; lcd: "white" | "amber"; vfd: "amber" | "red" | "cyan"; vector: "white"; glass: "blue" | "red" | "violet" | "green" }
 
 export type DisplayProps = PartProps & {
-  /** Shows one of our moving scenes in place of a readout. The practical ones are transport, browser, levels,
-   *  sequencer, sampler and tuner. The playful ones are solar, scope, radar, terrain, spell and potion. A scene
-   *  moves calmly on its own and takes no content. For your own values, use label, value, unit and status. Each face
-   *  draws all twelve in its own way. The vector, vfd, lcd and glass faces fetch their scenes the first time one is
-   *  shown, and the glass is dark until they arrive. Default: none. */
+  /** Shows a moving scene in place of a readout. The scenes are transport, browser, levels, sequencer, sampler and
+   *  tuner, and the playful solar, scope, radar, terrain, spell and potion. Each face draws them its own way. With
+   *  label, value or status set, the readout shows instead. The vector, VFD, LCD and glass faces load their scenes
+   *  the first time one shows, and the screen is dark until they arrive. Default: none. */
   scene?: DisplayScene
   /** Prints small type at the top left. */
   label?: React.ReactNode
-  /** Shows the one big value. On mono it can be any content. The other faces draw text or a number. vfd and lcd show
-   *  only digits and the few letters segments can make. */
+  /** Shows the main value, in large type. On the mono face it can be any content; the other faces take text or a
+   *  number. The VFD and LCD faces show only digits and the few letters segments can make. */
   value?: React.ReactNode
   /** Prints small type after the value. */
   unit?: React.ReactNode
-  /** Lights named indicators in their tone when on. mono shows lights down the right edge, vfd printed words and lcd
-   *  icons round the counter (give each an icon). vector shows dots and glass shows pills. */
+  /** Lights named indicators, each in its tone when on. The mono face shows lights down the right edge, VFD printed
+   *  words, LCD icons round the counter (give each an icon), vector dots and glass pills. */
   status?: DisplayStatus[]
   /** Colours the value to show state. */
   tone?: Tone
-  /** Sets the screen's technology. mono is a dot-matrix screen. vfd shows segment digits over their faint unlit
+  /** Sets the screen technology. mono is a dot-matrix screen. vfd shows lit segment digits over faint unlit
    *  segments. lcd is a segment counter with a sheet of icons round it. vector is a colour OLED drawn in hairlines.
    *  glass is a TFT LCD with widgets over a slowly moving colour backdrop. Default: mono. */
   face?: DisplayFace
-  /** Sets the screen colour. mono and lcd come in white or amber, and vfd in amber, red or cyan. vector is white,
-   *  with its own accents. glass comes in blue, red, violet or green, the colours of its moving backdrop. Any
-   *  other tint for the face is a type error. Default: white on mono, lcd and vector, amber on vfd, blue on glass. */
+  /** Sets the screen colour. mono and lcd come in white or amber, vfd in amber, red or cyan, and vector in white.
+   *  glass comes in blue, red, violet or green, the colours of its moving backdrop. A tint the face doesn't come in
+   *  is a type error. Default: white on mono, lcd and vector, amber on vfd, blue on glass. */
   tint?: DisplayTint
-  /** Shows several readouts side by side, each with its label above it, such as track, index and time. Use it in
-   *  place of label and value. vfd only. */
+  /** Shows several readouts side by side, such as track, index and time, each with its label above it. Use it in
+   *  place of label and value. VFD face only. */
   fields?: DisplayField[]
-  /** Puts your own screen in the glass: anything you draw (an SVG, a canvas, HTML), filling it in place of the
-   *  readout or a scene. Behind it the glass is plain black on every face, in the same surround; your content brings
-   *  its own light, colour and type. Given with label, value, unit, status, fields, scene or children, it shows
-   *  alone and warns. Default: none. */
+  /** Fills the screen with your own content, such as an SVG, a canvas or HTML, in place of the readout or a scene.
+   *  Behind it the screen is plain black on every face, and your content brings its own light, colour and type.
+   *  Given with label, value, unit, status, fields, scene or children, it shows alone and warns. Default: none. */
   screen?: React.ReactNode
   /** Drops the surround, so the screen is cut straight into the surface under it and fills its cell. Default: false. */
   flush?: boolean
   /** Covers the whole part in one pane of black glass, set into the surface under it. The screen shows through a
-   *  window in the pane's black mask, --sk-bezel in from its edge, so the surround is glass, not body. The pane is
-   *  always black, so material, finish and color don't change it, and flush has nothing more to drop. Default: false. */
+   *  window in the pane's black print. material, finish and color don't change the pane, and flush adds nothing to
+   *  it. Default: false. */
   lens?: boolean
-  /** Draws graphics, such as an SVG, between the label and the value. Drawn in currentColor, they take the screen's
-   *  ink. mono only. */
+  /** Draws graphics, such as an SVG, between the label and the value. Draw them in currentColor to take the
+   *  screen's ink. Mono face only. */
   children?: React.ReactNode
-  /** Sets the body around the screen. A <SynthKit> or Case around the display doesn't change it. */
+  /** Sets the body around the screen. A <SynthKit> or Case around the display doesn't change it. Default: night. */
   material?: Material
   className?: string
   style?: React.CSSProperties

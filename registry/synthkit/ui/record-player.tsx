@@ -19,7 +19,7 @@ export type RecordPlayerProps = PartProps & {
   defaultPlaying?: boolean
   /** Runs when the record is pressed, with whether it should now play. */
   onPlayingChange?: (playing: boolean) => void
-  /** Sets the speed in turns a minute, 33 or 45. 33 plays at a real 33⅓. */
+  /** Sets the speed, in turns a minute: 33 (which plays at a real 33⅓) or 45. */
   speed?: 33 | 45
   /** Sets how far through the side the arm is, from 0 at the record's edge to 1 at its label. Default: the first
    *  groove while playing, and parked on its rest when stopped. */
@@ -29,12 +29,12 @@ export type RecordPlayerProps = PartProps & {
   /** Leaves the record off, so the bare platter shows with its mat. Pressing still starts and stops it, and the
    *  platter turns. Default: false. */
   bare?: boolean
-  /** Colours the platter's mat, which shows when the platter is bare, in any palette colour. Default: carbon. */
+  /** Colours the platter's mat, in any palette colour. It shows when the record is off (bare). Default: carbon. */
   mat?: Color
   /** Colours the tonearm's tube, in any palette colour. Default: steel. */
   arm?: Color
-  /** Drops the plinth. The platter, arm and rest sit straight on the surface under them, and the label takes its
-   *  ink. Default: false. */
+  /** Drops the plinth. The platter, arm and rest sit straight on the surface under them, and the label takes that
+   *  surface's ink. Default: false. */
   flush?: boolean
   /** Makes the record wider than its plinth, so its edge hangs a little over the top, bottom and left. The arm
    *  reaches further to follow it. Default: false. */

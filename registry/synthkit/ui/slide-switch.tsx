@@ -7,28 +7,26 @@ import * as React from "react"
 import { caps, cn, usePart, useSpringVar, useDetentSound, useControlled, type PartProps, type Color, capAttrs } from "@/lib/synthkit"
 
 export type SlideSwitchProps = PartProps & {
-  /** Lists the positions, left to right. Two or three share one cell. With three, names print at 9px, and at compact
-   *  density each should be three letters or fewer (Lo, Mid, Hi). */
+  /** Lists the positions, left to right, two or three in one cell. With three, names print at 9px. At compact
+   *  density, keep each to three letters, such as Lo, Mid, Hi. */
   options?: string[]
   /** Sets the position, when you control it. */
   value?: string
   /** Sets the position it starts on, when it controls itself. Default: the first. */
   defaultValue?: string
-  /** Runs each time the cap lands on a new position, with that position. */
+  /** Runs when the cap lands on a new position, with that position. */
   onValueChange?: (v: string) => void
   /** Prints a label in place of the position names, where labelAt puts them. */
   label?: string
-  /** Sets where the position names, or the label, print: top (over the channel) or bottom (under it, on the same
-   *  baseline as a Dial's bottom label). There is no corner, because the names stand over the positions they name.
-   *  Default: top. */
+  /** Sets where the position names, or the label, print, as top (over the channel) or bottom (under it), in line
+   *  with a Dial's label there. Default: top. */
   labelAt?: "top" | "bottom"
-  /** Colours the cap you slide, in any palette colour. Its channel takes a dark shade of it. Default: the active
-   *  colour. */
+  /** Colours the cap, in any palette colour. Its channel takes a dark shade of it. Default: the active colour. */
   cap?: Color
-  /** Drops the body, so the channel is cut straight into the case and the switch takes the case's surface. Default:
-   *  false. */
+  /** Drops the body, so the channel is cut straight into the surface under it and the switch takes that surface.
+   *  Default: false. */
   flush?: boolean
-  /** Locks it in place. Default: false. */
+  /** Locks it. Default: false. */
   disabled?: boolean
   className?: string
   style?: React.CSSProperties

@@ -9,20 +9,19 @@ import { caps, cn, usePart, useSpringReturn, capAttrs, type PartProps, type Colo
 export type StickValue = { x: number; y: number }
 
 export type StickProps = PartProps & {
-  /** Sets where it is pushed, when you control it. It still springs back when let go, so set this to the centre
-   *  then. */
+  /** Sets where it is pushed, when you control it, as x and y from -1 to 1. It springs back when let go, so set it
+   *  back to the centre then. */
   value?: StickValue
   /** Runs as it moves and as it springs back to the centre, with the new position. */
   onValueChange?: (v: StickValue) => void
-  /** Prints a label on the body under the gate, which is also its name for screen readers. With a label, the gate
-   *  and cap scale by 1 − .16 / cols (84% at 1x1), as a Dial's knob does. */
+  /** Prints a label on the body under the gate, which is also its name for screen readers. A label shrinks the gate
+   *  and cap to 84% at 1x1 and 92% at 2x2. */
   label?: string
-  /** Colours the cap, in any palette colour. Default: a dark graphite, like rubber. */
+  /** Colours the cap, in any palette colour. Default: carbon. */
   cap?: Color
-  /** Drops the body, so the gate is cut straight into the surface under it and takes that surface. Without it, on
-   *  the case outside a Pocket, it stands on a tile of its own material. Default: false. */
+  /** Drops the body, so the gate is cut straight into the surface under it and takes that surface. Default: false. */
   flush?: boolean
-  /** Locks it. Default: false. */
+  /** Locks it in place. Default: false. */
   disabled?: boolean
   className?: string
   style?: React.CSSProperties

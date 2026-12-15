@@ -10,8 +10,8 @@ export type ButtonProps = Omit<PartProps, "span" | "at"> &
     tone?: Tone
     /** Turns the light on. Default: false. */
     active?: boolean
-    /** Drops the rim, so the body fills its well like a key set in a hole its own shape. When pressed, it sinks and
-     *  opens a dark slit along its top edge. Default: false. */
+    /** Drops the rim, so the body fills its well. Pressed, it opens a dark slit along its top edge. Default:
+     *  false. */
     flush?: boolean
     /** Sets a computer key that presses it from anywhere on the page. */
     shortcut?: string

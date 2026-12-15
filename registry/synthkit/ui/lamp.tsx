@@ -11,8 +11,8 @@ export type LampProps = Omit<PartProps, "silent"> & {
   tone?: Tone
   /** Lights a single lamp. A ladder uses level instead. Default: false. */
   on?: boolean
-  /** Names the lamp. A single lamp prints it beside itself, in the ink of the surface under it, and screen readers
-   *  read it. A ladder uses it only as its name for screen readers. */
+  /** Names the lamp for screen readers. A single lamp also prints it beside itself, in the ink of the surface under
+   *  it; a ladder doesn't print it. */
   label?: string
   /** Sets how many lenses it has, 1 for a single lamp or more for a ladder. Default: 1. */
   count?: number

@@ -123,17 +123,17 @@ const SynthKitContext = React.createContext<Ctx>({})
 
 export type SynthKitProps = Omit<React.ComponentProps<"div">, "color"> & {
   /** Sets the material for the parts inside it, a named finish and colour. A Case, Display, Screw, Jack or piano
-   *  Keybed keeps its own. Inside a Case it draws no box of its own, so its parts stay on the Case's grid. Default:
-   *  studio. */
+   *  Keybed keeps its own. Inside a Case it draws no box, so its parts stay on the Case's grid. Default: the
+   *  enclosing <SynthKit>'s, else studio. */
   material?: Material
-  /** Sets the finish alone, over the material's. Default: from material. */
+  /** Sets the finish alone, over the material's. Default: the material's. */
   finish?: Finish
-  /** Sets the colour alone, over the material's. Default: from material. */
+  /** Sets the colour alone, over the material's. Default: the material's. */
   color?: Color
   /** Sets the cell size for everything inside it, as compact (56px), default (72px) or large (88px). Default:
    *  default. */
   density?: Density
-  /** Turns sound off for every part inside it. Default: false. */
+  /** Turns sound off for the parts inside it. Default: false. */
   silent?: boolean
   /** Sets where the sun is for everything inside it, as a direction such as "top-right" or in degrees. 0 is the top
    *  and 90 the right. Default: top-left. */
@@ -236,22 +236,22 @@ export function place(at: string | undefined, cols: number, rows: number): React
 
 /** Shared props every part accepts. */
 export type PartProps = {
-  /** Sets the material, a named finish and colour. Without it, a part takes the nearest <SynthKit>'s, then its
-   *  Case's if the Case sets one, then studio. Default: studio. */
+  /** Sets the material, a named finish and colour. Default: the nearest <SynthKit>'s, then its Case's if the Case
+   *  sets one, else studio. */
   material?: Material
-  /** Sets the finish alone, over the material's. Default: from material. */
+  /** Sets the finish alone, over the material's. Default: the material's. */
   finish?: Finish
-  /** Sets the colour alone, over the material's. Keep landmark colours to one or two parts. Default: from material. */
+  /** Sets the colour alone, over the material's. Keep landmark colours to one or two parts. Default: the
+   *  material's. */
   color?: Color
-  /** Sets the cells it takes, as columns by rows, such as "2x1". Sizes go in quarter cells, such as "1.25x1", never
-   *  eighths: only at takes eighths. A finer size is drawn at the nearest quarter, and warns. See Sizes. Default: per
-   *  part. */
+  /** Sets the cells it takes, as columns by rows, such as "2x1". Sizes go in quarter cells, such as "1.25x1". A
+   *  finer size is drawn at the nearest quarter, and warns. See Sizes. Default: per part. */
   span?: Span
-  /** Sets where it sits in a Case or Pocket, as column,row counted from 1, such as "3,1". Eighth cells work, such
-   *  as "1.125,3.25", so a part an odd number of quarters across can centre on one an even number across. A finer
-   *  place is drawn at the nearest eighth, and warns. Without it, the part flows into the next free cells. */
+  /** Sets where it sits in a Case or Pocket, as column,row counted from 1, such as "3,1". Positions go in eighth
+   *  cells, such as "1.125,3.25", so any part can centre on another. A finer position is drawn at the nearest
+   *  eighth, and warns. Default: the next free cells, in the order written. */
   at?: At
-  /** Turns its sound off. Without it, the part follows the nearest <SynthKit>. Default: false. */
+  /** Turns its sound off. Default: the nearest <SynthKit>'s setting, else false. */
   silent?: boolean
 }
 

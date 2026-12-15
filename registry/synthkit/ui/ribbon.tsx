@@ -29,7 +29,7 @@ export type RibbonProps = PartProps & {
   tone?: Tone
   /** Drops the body, so the strip is set straight into the surface under it and takes that surface. Default: false. */
   flush?: boolean
-  /** Locks it. Default: false. */
+  /** Locks it in place. Default: false. */
   disabled?: boolean
   className?: string
   style?: React.CSSProperties

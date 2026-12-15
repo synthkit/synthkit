@@ -10,8 +10,8 @@ import { caps, cn, RULES, OVERLAYS, warnOnce, usePart, type PartProps, type Colo
 import { Glyph, type GlyphName } from "@/lib/glyphs"
 
 export type PrintProps = Omit<PartProps, "silent" | "material" | "finish" | "color"> & {
-  /** Sets the surface it prints on, when that isn't the case. Give it the material of a Blank it lies on, and write
-   *  it after the Blank. It then prints over the Blank, in that surface's ink. Default: none, printed on the case. */
+  /** Sets the surface it prints on, when that isn't the case. To print on a Blank, give it the Blank's material and
+   *  write it after the Blank, so it prints over it in that surface's ink. Default: none, printed on the case. */
   material?: Material
   /** Sets the surface by its finish alone, as material does. */
   finish?: Finish

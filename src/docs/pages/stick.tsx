@@ -32,7 +32,7 @@ export const StickPage = () => ComponentPage({
     ["Body", "The base the well is cut into."],
     ["Well", "The round, dark opening the cap's pole stands in. A ring of it shows round the cap at rest."],
     ["Cap", "A wide cap on a pole, with a knurled lip round a smooth dish. Pushed, it rides out over the edge of the well."],
-    ["Label", "Printed on the body, under the well. With a label, the well and cap scale to 84% at 1x1 and 92% at 2x2, as a Dial's knob does."],
+    ["Label", "Printed on the body, under the well. The well and cap shrink a little to make room for it."],
   ],
   spans: ["1x1", "1x1 or larger, always square."],
   title: "Stick", lede: "A Stick is a thumbstick. Push its cap any way and it tilts that way, and let go and it springs back to the centre.",
@@ -57,7 +57,7 @@ const hold = (on) => [45, 57, 64].forEach((midi) => (on ? synth.noteOn(midi) : s
     { title: "Value", text: "Read where it is with `onValueChange`. x runs from -1 (left) to 1 (right), and y from -1 (down) to 1 (up). Set `value` to show it pushed.", node: <><Stick label="Centre" value={{ x: 0, y: 0 }} />
 <Stick label="Up" value={{ x: 0, y: 1 }} />
 <Stick label="Right" value={{ x: 0.7, y: 0 }} /></> },
-    { title: "Cap", text: "Use `cap` for the cap's colour, from the palette. It is Graphite by default.", node: <><Stick label="XY" />
+    { title: "Cap", text: "Use `cap` for the cap's colour, from the palette. It is Carbon by default.", node: <><Stick label="XY" />
 <Stick label="XY" cap="chalk" />
 <Stick label="XY" cap="signal" /></> },
     { title: "Flush", text: "Use `flush` to drop the body, so the well is cut straight into the case.", node: <><Case cols={2} rows={1} bed="none" aria-label="Flush sticks">

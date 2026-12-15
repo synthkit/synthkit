@@ -49,57 +49,56 @@ const WIDTHS = [1, 0.75, 0.5]
 export const noteName = (midi: number) => `${NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`
 
 export type KeybedProps = Omit<PartProps, "span" | "material"> & {
-  /** Colours its bed, as a dark tone of any palette colour, as on Case. In a Case given a bedColor, it takes the
-   *  Case's. Default: carbon, or the Case's bedColor. */
+  /** Colours its bed, as a dark tone of any palette colour, as on Case. Default: the Case's bedColor, else
+   *  carbon. */
   bedColor?: Color
-  /** Sets its bed as a rubber mat edged with a seam, in place of a recess, as on Case: for a plate round the keys,
-   *  raised or level. In a Case given mat, it takes the Case's. Default: false. */
+  /** Makes its bed a rubber mat edged with a seam in place of a recess, as on Case, for a plate round the keys.
+   *  Default: the Case's mat, else false. */
   mat?: boolean
   /** Sets the naturals' material. A piano keybed keeps its own, so a dark instrument keeps light keys. Round, pill
-   *  and rubber keys are keycaps and take the instrument's material, like other keys. Default: studio on piano; on
-   *  round, pill and rubber, the instrument's. */
+   *  and rubber keys are keycaps and take the instrument's, like other keys. Default: studio on piano, else the
+   *  instrument's. */
   material?: Material
-  /** Sets the shape of the keys. piano has long naturals and short sharps, and round has uniform round keys in two
-   *  rows. pill has sharps as dark caps on light tiles, over tall pill-capped naturals. rubber has silicone keys with
-   *  round ends, sharps and naturals the same size, all one colour, in one plate with a groove round each key. Rubber keys go down half as far as
-   *  the others and land with a soft knock. */
+  /** Sets the shape of the keys. piano has long naturals and short sharps, and round has round keys in two rows.
+   *  pill has sharps as dark caps on light tiles, over tall pill-capped naturals. rubber has one-colour silicone keys
+   *  of one size, with round ends, in a plate with a groove round each. They go down half as far as other keys and
+   *  land with a soft knock. */
   profile?: "round" | "piano" | "pill" | "rubber"
   /** Sets the lowest key, as a natural note with its octave, such as "C3". */
   from?: string
-  /** Sets how many naturals it has. Each is width cells wide. */
+  /** Sets how many naturals it has. The keybed is keys × width cells wide. */
   keys?: number
-  /** Sets how many cells tall it is, up to 6, in quarter cells, such as 3.5. piano needs at least 1, round 2, and pill
-   *  and rubber 3. On rubber the sharps and naturals each take half, so its rows go in halves, keeping each row of keys
-   *  on quarters. A value off its step is drawn at the nearest step, and one out of range is clamped; both warn.
-   *  Default: 2; 3 for pill and rubber. */
+  /** Sets how many cells tall it is, up to 6, in quarter cells, such as 3.5. piano needs at least 1, round 2, and
+   *  pill and rubber 3. Rubber goes in half cells, so each row of keys stays on quarters. A value off its step or out
+   *  of range is drawn at the nearest value it allows, and warns. Default: 2; 3 for pill and rubber. */
   rows?: number
-  /** Sets each natural's width, as 1, 0.75 or 0.5 cells, to match a real keyboard's pitch. The keybed is keys ×
-   *  width cells wide. Pill and rubber keys are always 1 wide, and any other width on them warns. Default: 1. */
+  /** Sets each natural's width, as 1, 0.75 or 0.5 cells, to match a real keyboard's key spacing. Pill and rubber keys
+   *  are always 1 wide, and another width on them warns. Default: 1. */
   width?: 1 | 0.75 | 0.5
   /** Prints each C's name, such as C3 or C4, on its key. Default: true. */
   octaves?: boolean
-  /** Puts a legend on any key, by note name ("C4", "F♯4" or "F#4") or MIDI number. Use it for numbers on the sharps
-   *  or icons on the naturals. A legend replaces the octave print on its key. Default: none. */
+  /** Puts a legend on any key, by note name ("C4", "F♯4" or "F#4") or MIDI number, such as numbers on the sharps.
+   *  A legend replaces the octave print on its key. Default: none. */
   legends?: Record<string | number, React.ReactNode>
-  /** Extends a key's body into the space beside it, by note name or MIDI number. For example, { "D#4": { right: 0.5
-   *  } }. The key's cap stays over its note. Round, pill and rubber keybeds only. Default: none. */
+  /** Extends a key's body into the space beside it, by note name or MIDI number, such as { "D#4": { right: 0.5 } }.
+   *  The key's cap stays over its note. Round, pill and rubber keybeds only. Default: none. */
   reach?: Record<string | number, Reach>
-  /** Puts a blank tile in each empty sharp position, between E and F and between B and C. The sharps then run
+  /** Puts a blank tile in each empty sharp position, between E and F and between B and C, so the sharps run
    *  unbroken. Pill only. Default: false. */
   blanks?: boolean
-  /** Runs as a key goes down or up, with the note's name ("F♯4"), true or false, and its MIDI number. C4 is middle
-   *  C, MIDI 60. */
+  /** Runs as a key goes down or up, with the note's name ("F♯4"), true or false, and its MIDI number. C4 is
+   *  middle C, MIDI 60. */
   onNoteChange?: (note: string, pressed: boolean, midi: number) => void
   /** Lights notes held elsewhere, by name ("C3", "F♯4") or MIDI number. The keys still spring back. Default: none. */
   held?: (string | number)[]
-  /** Sets the indicator's form. pip is a small light on each held key. bar is a light pipe set in every key:
-   *  centred, or over a legend at the key's foot; an unlit socket when off, and lit in its tone while the key is down
-   *  or held. bar is drawn on rubber keybeds; on the others it shows as the pip. Default: pip. */
+  /** Sets the indicator's form. pip is a small light on each held key. bar is a light pipe set in each key, centred
+   *  or over a legend at its foot, lit while the key is down or held. Rubber keybeds draw the bar; others show the
+   *  pip. Default: pip. */
   indicator?: "pip" | "bar"
-  /** Sets the colour the keys light in, as on Key: pick it for what the light means, such as plain for a white light
-   *  that only shows a key is down. Pick one that stands apart from the keys' colour: active hardly shows on Signal. Default: active. */
+  /** Sets the colour the keys light in, such as plain for a white light that only shows a key is down. Pick one
+   *  that stands apart from the keys' colour, since active hardly shows on Signal. Default: active. */
   tone?: Tone
-  /** Lets the computer keyboard play it, on the keys from A to ; starting at the first C. */
+  /** Lets the computer keyboard play it, on the keys from A to ; starting at the first C. Default: false. */
   shortcuts?: boolean
   /** Locks every key. Default: false. */
   disabled?: boolean

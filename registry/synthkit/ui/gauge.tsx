@@ -27,12 +27,12 @@ export type GaugeProps = Omit<PartProps, "silent"> & {
   min?: number
   /** Sets the value at the right end of a scale of your own. Default: 100. */
   max?: number
-  /** Prints a red band along the arc from this value to the right end, and the figures from it onward in red. Default: 0 on the vu scale, none on your own. */
+  /** Prints a red band along the arc from this value to the right end, with the figures past it in red. Default: 0 on the vu scale, none on your own. */
   zone?: number
   /** Prints a name on the card under the scale, such as VU, L or R. */
   label?: string
-  /** Lights the peak lamp in the card's top right corner, in the alert tone. Without it the lamp is unlit; set it
-   *  yourself, such as while the level is over 0 VU. Default: false. */
+  /** Lights the peak indicator in the card's top-right corner, in the alert tone. Set it yourself, such as while the level
+   *  is over 0 VU. Default: false. */
   peak?: boolean
   /** Sets the card, as light (printed in black, the red band in Brick) or dark (printed in white, the band in
    *  Signal). Default: light. */

@@ -56,10 +56,10 @@ export type RollerProps = PartProps & {
   value?: string
   /** Sets the option it starts on, when it controls itself. Default: the first. */
   defaultValue?: string
-  /** Runs each time the wheel clicks onto an option, while you turn it too, with that option. */
+  /** Runs each time the wheel clicks onto an option as you turn it, with that option. */
   onValueChange?: (value: string) => void
-  /** Sets it straight on the surface under it, with no panel: the window and the wheel's slot are cut into the case,
-      and the label is printed on it. Default: false. */
+  /** Drops the body, so the window and the wheel's slot are cut straight into the surface under it and the label
+      prints on it. Default: false. */
   flush?: boolean
   /** Colours the printed drum behind the window, in any palette colour, with ink to match. Default: the part's own colour. */
   drum?: Color

@@ -186,9 +186,9 @@ function useSprungSun(start = 315) {
 const angleFrom = (e: { clientX: number; clientY: number }, el: Element) => { const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); return Math.hypot(dx, dy) < 16 ? null : (Math.atan2(dx, -dy) * 180) / Math.PI }
 type Setting = "colour" | "finish" | "light"
 const SETTINGS: Record<Setting, { name: string; text: string; doc: string; to: string }> = {
-  colour: { name: "Colour", text: "Pick one. It is a prop on the case, and every part on it takes it.", doc: "Palette", to: "/docs/reference/palette" },
-  finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. One prop, and the surface of every part changes.", doc: "Materials, colour and light", to: "/docs/guides/materials" },
-  light: { name: "Light", text: "One sun lights the instrument. Move it round the pad, and every highlight and shadow follows.", doc: "Materials, colour and light", to: "/docs/guides/materials#light" },
+  colour: { name: "Colour", text: "Set it on the case, and the parts on it take it too.", doc: "Palette", to: "/docs/reference/palette" },
+  finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. A finish changes the surface and leaves the colour as it is.", doc: "Materials, colour and light", to: "/docs/guides/materials" },
+  light: { name: "Light", text: "One sun lights the instrument. Its highlights and shadows follow the angle you set.", doc: "Materials, colour and light", to: "/docs/guides/materials#light" },
 }
 /* The stage's ground: a pool of light on the side the sun is on, with shade opposite, drawn as two gradients over the
    site's own stage tone. A coloured case throws its own colour, lifted so its brightest channel is nearly full; a
@@ -272,7 +272,7 @@ function Demo() {
   )
   return (
     <section className="dm-sec" id="demo">
-      <div className="dt-head"><h2><b>Colour, finish and light.</b> Three settings change every part at once. Pick one and try it.</h2></div>
+      <div className="dt-head"><h2><b>Colour, finish and light.</b> Each is one prop, set once for the instrument.</h2></div>
       {/* the container. Expanded, the same stage and settings open in the modal the docs' demos use */}
       <div className="dm" ref={frame} data-away={open || undefined}>
         {!open && body(false)}
@@ -391,7 +391,7 @@ function Band() {
     </div>
   )
   return (
-    <div className="bd" role="group" aria-label="Every part" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+    <div className="bd" role="group" aria-label="Parts" ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") st.current.hover = true }} onPointerLeave={() => { st.current.hover = false }}
       onClickCapture={(e) => { if (st.current.swallow) { e.preventDefault(); e.stopPropagation() } }}>
       <div className="bd-track" ref={track}><InView.Provider value={on}>{run(false)}{run(true)}</InView.Provider></div>
@@ -402,7 +402,7 @@ function HomeFooter() {
   return (
     <footer className="fa">
       <div className="fa-top">
-        <div className="dt-head"><h2><b>Build your own instrument.</b> Installs with shadcn. The code is yours.</h2></div>
+        <div className="dt-head"><h2><b>Build your own instrument.</b></h2></div>
         <div className="ch-go"><Go at="footer" /><Btn href="/components">Browse the parts</Btn></div>
       </div>
       <div className="fa-foot"><FooterLinks /></div>
@@ -439,7 +439,7 @@ export function HomePage() {
     <>
     <div className="ch-page">
       <header className="ch-hero">
-        <h1>Synth controls for<br />your next project.</h1>
+        <h1>Synth controls<br />for the web.</h1>
         <p>Keys, knobs, faders, pads and displays that look, move and sound like real hardware. Built for React.</p>
         <div className="ch-go"><Go at="hero" /><a className="bt bt-line" href="#agent" data-umami-event="Build with an agent">Build with an agent<Chev down /></a></div>
         <div className="ch-hero-kit"><Fit pad={0} max={1.12}><div style={{ ["--sk-canvas" as string]: "var(--hp-bg)" }}><SynthKit sun={sun}><Hero scene={null} shortcuts={false} sun={sun} /></SynthKit></div></Fit></div>
@@ -447,7 +447,7 @@ export function HomePage() {
 
       {/* the parts, from the grid: six squares to a row, hairlines between, each named and linked */}
       <section className="ch-parts" id="parts">
-        <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b> Each one below is the real part, running. Press, turn and slide them.</h2><Btn href="/components" small>See all the parts</Btn></div>
+        <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b></h2><Btn href="/components" small>See all the parts</Btn></div>
         <Seen className="ch-grid" style={shape}>
           {PARTS.map((p) => (
             <div key={p.id} className="ch-cell" data-wide={p.wide || undefined} style={{ ["--tone" as string]: p.tone }}>
@@ -462,11 +462,11 @@ export function HomePage() {
 
       {/* with an agent: three plain facts, then the real prompt to copy */}
       <section className="ag" id="agent">
-        <div className="dt-head"><h2><b>Your agent can build with it.</b> Point it at one file, and it installs parts by name.</h2></div>
+        <div className="dt-head"><h2><b>Your agent can build with it.</b></h2></div>
         <div className="ag-cards">
           <p><b>One file to read.</b> <a href="/llms-full.txt">llms-full.txt</a> has every part, prop, block and kit.</p>
           <p><b>Installs by name.</b> Parts come from the @synthkit registry through the shadcn CLI.</p>
-          <p><b>The code is yours.</b> The source lands in your project, so the next prompt can change anything.</p>
+          <p><b>The code is yours.</b> The source lands in your project, so your agent edits it like the rest of your code.</p>
         </div>
         <div className="ag-prompt">
           <div><small>Setup prompt</small><AgCopy text={SETUP + "<what you want to build>"} /></div>

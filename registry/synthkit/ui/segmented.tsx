@@ -10,7 +10,7 @@ import { KeyFace, isWord } from "@/components/synthkit/key"
 export type SegmentedOption = string | { value: string; label?: React.ReactNode; tone?: Tone; disabled?: boolean; "aria-label"?: string }
 
 export type SegmentedProps = PartProps & {
-  /** Lists the options, one key each. Their legends share one size, large when every label has one or two
+  /** Lists the options, one key each. Their legends share one size: large when each label has one or two
    *  characters, otherwise the word size. */
   options: SegmentedOption[]
   /** Sets the chosen option, when you control it. */
@@ -19,11 +19,11 @@ export type SegmentedProps = PartProps & {
   defaultValue?: string
   /** Runs when the choice changes, with the new option. */
   onValueChange?: (v: string) => void
-  /** Sets the light colour for each key that has none of its own. */
+  /** Sets the colour the keys light in. An option's own tone overrides it. Default: active. */
   tone?: Tone
-  /** Gives the keys frame caps, as on a Key. Default: false. */
+  /** Gives the keys low rectangular caps in a black frame, as on a Key. Default: false. */
   frame?: boolean
-  /** Locks every key. To lock one key, set disabled on its option. Default: false. */
+  /** Locks every key. To lock one, set disabled on its option. Default: false. */
   disabled?: boolean
   className?: string
   style?: React.CSSProperties

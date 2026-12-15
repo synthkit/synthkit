@@ -10,15 +10,15 @@ import * as React from "react"
 import { cn, SpreadContext, TRACKS, OVERLAYS, STICKERS, warnOnce, CAPTIONED, RULES, PLATES, DEFAULT_SPANS, SurfaceProvider, CaseMaterialProvider, useSurfaceUnder, BED_SURFACE, resolveSurface, cells, place, type Span, type At, type Material, type Finish, type Color, type Density } from "@/lib/synthkit"
 
 export type CaseProps = Omit<React.ComponentProps<"div">, "color"> & {
-  /** Sets how many cells wide the grid is. A part at column c that spans w columns needs at least c − 1 + w: one at
-   *  "1.5,1" spanning 16 ends 16.5 cells in, so 17 columns hold it. Default: 4. */
+  /** Sets how many cells wide the grid is. A part at column c that spans w columns needs at least c − 1 + w, so one
+   *  at "1.5,1" spanning 16 needs 17. Default: 4. */
   cols?: number
   /** Sets how many cells tall the grid is. A part at row r that spans h rows needs at least r − 1 + h. Default: as
    *  tall as its parts, or its pockets. */
   rows?: number
-  /** Sets the material of the case and its frame. When set, parts inside that set none of their own take it too. A
-   *  <SynthKit> around the case sets its parts first and leaves the case as it is. A Display, Screw, Jack or piano
-   *  Keybed keeps its own. Default: alloy, with studio parts. */
+  /** Sets the material of the case and its frame. Parts inside that set none of their own take it too, unless a
+   *  <SynthKit> around the case sets theirs. A Display, Screw, Jack or piano Keybed keeps its own. Default: alloy,
+   *  with studio parts. */
   material?: Material
   /** Sets the finish alone, over the material's. Default: from material. */
   finish?: Finish
@@ -32,18 +32,16 @@ export type CaseProps = Omit<React.ComponentProps<"div">, "color"> & {
   /** Names the instrument for screen readers. It isn't printed. */
   "aria-label"?: string
   /** Sets the dark bed when the case has no Pocket. full fills the grid, and none shows the case's surface across
-   *  it. Once a Pocket is placed, the bed is only where pockets sit. Default: full. */
+   *  it. With a Pocket, the bed is only where pockets sit. Default: full. */
   bed?: "full" | "none"
-  /** Colours the bed, as a dark tone of any palette colour, such as brick under brick rubber keys. It reaches every
-   *  bed in the case: the full bed, its pockets and a Keybed's own. The bed is that colour mixed a third of the way
-   *  to black, as Carbon is by default, so a light colour makes a lighter bed. Default: carbon. */
+  /** Colours the beds in the case, as a dark tone of any palette colour, such as brick under brick rubber keys. It
+   *  reaches the full bed, its pockets and a Keybed's own. The bed is the colour mixed a third of the way to black,
+   *  so a light colour makes a lighter bed. Default: carbon. */
   bedColor?: Color
-  /** Sets every bed in the case as a rubber mat in place of a recess: a plate the keys stand in, edged with a fine
-   *  seam, like the edge round a trackpad: lit on the side away from the sun and shaded on the side toward it. Use it for a plate round rubber keys
-   *  or pads, whether the hardware's plate sits proud of the case or level with it: from above they read the same. Its
-   *  colour is the bed's, only a little darker, so a mat under keys of the same colour reads as their own rubber. Rubber
-   *  keys and pads on it stand up out of it, with no dark ring. It reaches the full bed, its pockets and a Keybed's own.
-   *  Default: false. */
+  /** Makes the beds in the case a rubber mat in place of a recess. The keys stand in a plate edged with a fine seam,
+   *  lit on the side away from the sun and shaded on the side toward it. Use it for a plate round rubber keys or pads,
+   *  raised or level with the case. The mat is the bed's colour, a little darker, and rubber keys and pads on it have
+   *  no dark ring. It reaches the full bed, its pockets and a Keybed's own. Default: false. */
   mat?: boolean
 }
 
@@ -52,13 +50,12 @@ export type PocketProps = {
   at: At
   /** Sets the cells it covers, as columns by rows, such as "4x1". */
   span: Span
-  /** Holds the parts that sit in it. They flow in the order written, and at on a part counts from the pocket's own
-   *  corner. */
+  /** Holds the parts that sit in it, in the order written. A part's at counts from the pocket's top-left corner. */
   children?: React.ReactNode
-  /** Spaces the parts out, in rows of this many, in the order written. Whatever room the span leaves over is shared
-   *  evenly between the parts and round them, across and down, so the rim is even on each axis: six 1x1 keys in a
-   *  7-cell row stand a seventh of a cell apart and a seventh from each end. Parts then take no at. Default: none,
-   *  so parts sit with only the seam between them. */
+  /** Spaces the parts out in rows of this many, in the order written, and the parts take no at. The room the span
+   *  leaves over is shared evenly between and round them, across and down. Six 1x1 keys in a 7-cell row sit a
+   *  seventh of a cell apart and a seventh from each end. Default: none, so parts sit with only the seam between
+   *  them. */
   perRow?: number
 }
 
