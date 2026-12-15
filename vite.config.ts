@@ -131,6 +131,10 @@ function preview() {
    dev server with production React, and nothing draws. */
 const BUILD_CACHE = path.resolve(__dirname, "node_modules/.vite-build")
 const FIRST = (process.env.SK_FIRST_REDIRECTS ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
+/* Pages that had an address of their own and were merged into another: each old address, and its .md, moves for good
+   to where its content went (decision 233). */
+const GONE: [string, string][] = [["/docs/quick-start", "/docs/guides/wiring"], ["/docs/guides/sun", "/docs/guides/materials"]]
+const GONE_RULES = GONE.flatMap(([from, to]) => [`${from}  ${to}  301`, `${from}.md  ${to}.md  301`])
 const SITE = "https://synthkit.dev"
 type Chunk = { type: string; fileName: string; isEntry?: boolean; facadeModuleId?: string | null; imports?: string[]; viteMetadata?: { importedCss: Set<string> } }
 type Head = { file: string; url: string; title: string; lede: string; image?: { src: string; alt: string }; body: string; links: string; md: string }
@@ -200,7 +204,7 @@ function routes() {
         const fileOf = (r: string) => (r === "/" ? "/index.html" : `/pages${PATHS[pageAt(r)!]}.html`)
         /* each page's text version at its address plus .md (scripts/page-md.mjs) */
         const mdRoutes = ALL.map((p) => `${PATHS[p.id]}.md  /pages${PATHS[p.id]}.md  200`)
-        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...ROUTES.map((r) => `${r}  ${fileOf(r)}  200`), ...mdRoutes].join("\n") + "\n" })
+        this.emitFile({ type: "asset", fileName: "_redirects", source: [...FIRST, ...GONE_RULES, ...ROUTES.map((r) => `${r}  ${fileOf(r)}  200`), ...mdRoutes].join("\n") + "\n" })
         if (!PREVIEW) {
           this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\nDisallow: /pages/\n\nSitemap: ${SITE}/sitemap.xml\n` })
           /* plus the Showcase builds we host, which live on synthkit.dev though another project serves them */

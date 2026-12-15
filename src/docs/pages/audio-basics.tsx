@@ -66,7 +66,7 @@ export function AudioBasics() {
       <Preview minH={240} code={KEYS_CODE}><KeysDemo /></Preview>
 
       <H2 id="install">Install</H2>
-      <P>Sounds are one file, <code>lib/sounds.ts</code>. It loads no samples and needs no other library. Each setting runs from 0 to 100, the same range as a Dial or Fader. So a part's value goes straight in.</P>
+      <P>Sounds are one file, <code>lib/sounds.ts</code>. It loads no samples and needs no library beyond SynthKit's own. Most settings run from 0 to 100, the same range as a Dial or Fader, so a part's value goes straight in.</P>
       <Install name="sounds" />
 
       <H2 id="synth">A synth for keys</H2>
@@ -81,7 +81,7 @@ export function AudioBasics() {
       <Props rows={TABLES.Synth.props} head={["Setting", "Type", "Default", ""]} />
 
       <H2 id="drum-settings">Drum settings</H2>
-      <P>Pass any of these to <code>useDrums</code>. All nine share them.</P>
+      <P>Pass any of these to <code>useDrums</code>, or later to <code>drums.set</code>. All nine share them.</P>
       <Props rows={TABLES.Drums.props} head={["Setting", "Type", "Default", ""]} />
 
       <H2 id="in-time">Notes in time</H2>

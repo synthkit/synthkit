@@ -187,8 +187,8 @@ const angleFrom = (e: { clientX: number; clientY: number }, el: Element) => { co
 type Setting = "colour" | "finish" | "light"
 const SETTINGS: Record<Setting, { name: string; text: string; doc: string; to: string }> = {
   colour: { name: "Colour", text: "Pick one. It is a prop on the case, and every part on it takes it.", doc: "Palette", to: "/docs/reference/palette" },
-  finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. One prop, and the surface of every part changes.", doc: "Materials and colour", to: "/docs/guides/materials" },
-  light: { name: "Light", text: "One sun lights the instrument. Move it round the pad, and every highlight and shadow follows.", doc: "Sunlight", to: "/docs/guides/sun" },
+  finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. One prop, and the surface of every part changes.", doc: "Materials, colour and light", to: "/docs/guides/materials" },
+  light: { name: "Light", text: "One sun lights the instrument. Move it round the pad, and every highlight and shadow follows.", doc: "Materials, colour and light", to: "/docs/guides/materials#light" },
 }
 /* The stage's ground: a pool of light on the side the sun is on, with shade opposite, drawn as two gradients over the
    site's own stage tone. A coloured case throws its own colour, lifted so its brightest channel is nearly full; a

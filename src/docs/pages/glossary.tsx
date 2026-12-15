@@ -42,7 +42,7 @@ const TERMS: [string, string, string?][] = [
   ["Slide-rule dial", "A long window of printed scales, with a pointer that moves along it. The SlideRule is one.", "slide-rule"],
   ["Span", "How many cells a part takes, as columns by rows, such as 2x1. Parts are drawn for 1, 2 and 4 cells.", "building"],
   ["Stage", "The surface an instrument sits on, such as a desk, a mat or a plain colour.", "stage"],
-  ["Sun", "The direction the light comes from. The shading and shadows on each part follow it.", "sun"],
+  ["Sun", "The direction the light comes from. The shading and shadows on each part follow it.", "materials"],
   ["Thumbstick", "A small stick you push any way with your thumb. It springs back to the centre. The Stick is one.", "stick"],
   ["Thumbwheel", "A small wheel you turn by its edge, rolling options past a window. The Roller is one.", "roller"],
   ["Tone", "The colour an indicator lights in. It is active, ok, attention, alert, mode or plain.", "state"],

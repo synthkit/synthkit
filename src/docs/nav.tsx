@@ -5,10 +5,9 @@ const Engines = () => import("@docs/pages/engines").then((m) => m.Engines as Rea
 const Midi = () => import("@docs/pages/midi").then((m) => m.Midi as React.ComponentType)
 const PluginsAndHardware = () => import("@docs/pages/plugins-and-hardware").then((m) => m.PluginsAndHardware as React.ComponentType)
 const Installation = () => import("@docs/pages/installation").then((m) => m.Installation as React.ComponentType)
-const QuickStart = () => import("@docs/pages/quick-start").then((m) => m.QuickStart as React.ComponentType)
+const Wiring = () => import("@docs/pages/wiring").then((m) => m.Wiring as React.ComponentType)
 const Materials = () => import("@docs/pages/materials").then((m) => m.Materials as React.ComponentType)
 const Building = () => import("@docs/pages/building").then((m) => m.Building as React.ComponentType)
-const Sunlight = () => import("@docs/pages/sun").then((m) => m.Sunlight as React.ComponentType)
 const Behaviour = () => import("@docs/pages/behaviour").then((m) => m.Behaviour as React.ComponentType)
 const State = () => import("@docs/pages/state").then((m) => m.State as React.ComponentType)
 const KeyPage = () => import("@docs/pages/key").then((m) => m.KeyPage as React.ComponentType)
@@ -120,12 +119,11 @@ export const NAV: Group[] = [
   { group: "Get started", pages: [
     { id: "introduction", title: "Introduction", load: Introduction },
     { id: "installation", title: "Installation", load: Installation },
-    { id: "quick-start", title: "Quick start", load: QuickStart },
   ] },
   { group: "Guides", pages: [
     { id: "building", title: "Building an instrument", load: Building },
-    { id: "materials", title: "Materials and colour", load: Materials },
-    { id: "sun", title: "Sunlight", load: Sunlight },
+    { id: "wiring", title: "Wiring it up", load: Wiring, isNew: true },
+    { id: "materials", title: "Materials, colour and light", load: Materials },
     { id: "state", title: "State and tone", load: State },
     { id: "behaviour", title: "Behaviour and accessibility", load: Behaviour },
     { id: "with-shadcn", title: "With shadcn", load: WithShadcn, isNew: true },
@@ -172,7 +170,7 @@ export const ALL = [...PAGES, ...FULL]
 /** Page ids that moved, so old links still land. */
 export const MOVED: Record<string, string> = {
   plate: "case", "pocket-blank": "blank", pocket: "case", slide: "slide-switch", lab: "components", "contact-sheet": "components", shape: "tokens", corners: "tokens", app: "introduction", "app-controls": "introduction", "app-ui": "introduction", settings: "introduction", "in-an-app": "introduction",
-  surface: "materials", "record-player-study": "record-player", "record-arm-study": "record-player", sticker: "print", rule: "print", nameplate: "print", colour: "state", lights: "state", motion: "behaviour", layers: "building", grid: "building", "first-instrument": "quick-start", synth: "in-4", recorder: "in-1", groovebox: "in-2", "rubber-synth": "in-5", sound: "basics",
+  surface: "materials", "record-player-study": "record-player", "record-arm-study": "record-player", sticker: "print", rule: "print", nameplate: "print", colour: "state", lights: "state", motion: "behaviour", layers: "building", grid: "building", "first-instrument": "wiring", "quick-start": "wiring", sun: "materials", synth: "in-4", recorder: "in-1", groovebox: "in-2", "rubber-synth": "in-5", sound: "basics",
 }
 
 /** Where each page lives. A group's pages sit in its folder, by id; a page with a place of its own is named in

@@ -138,6 +138,7 @@ code,pre{font-family:var(--docs-mono)}
 .mx-opt{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;font-size:13px;color:var(--body);transition:background .12s,color .12s}
 .mx-opt:focus-visible{outline:2px solid var(--sk-active);outline-offset:2px}
 .mx-opt-fin{padding:6px 11px;border:1px solid var(--line)}
+.mx-opt-sun{min-width:34px;justify-content:center;text-align:center}
 .mx-opt[aria-checked=true]{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
 .mx-opt:not([aria-checked=true]):hover{background:color-mix(in oklab,var(--ink),transparent 94%)}
 .mx-opt-col{padding:3px;border-radius:50%}
@@ -156,8 +157,6 @@ code,pre{font-family:var(--docs-mono)}
 .mx-fin-name span,.mx-mark-name span{font:500 10.5px/1 var(--sk-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 
 .mx-ramp{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
-.mx-ramp-all{grid-template-columns:repeat(10,1fr)}
-.mx-ramp-all .mx-ramp-sw{height:72px}
 .mx-ramp-sw{height:120px;--_r:10px}
 .mx-ramp-l{position:absolute;left:8px;bottom:8px;font:500 11px/1 var(--sk-font-mono);color:var(--sk-ink);opacity:.75}
 .mx-glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 8px;margin-top:12px}
@@ -166,7 +165,6 @@ code,pre{font-family:var(--docs-mono)}
 .mx-glyph code{font:500 11px/1 var(--sk-font-mono);color:var(--ink2)}
 .mx-ramp-name{margin-top:8px;font-size:13.5px;font-weight:600}
 .mx-ramp-hex{font:500 10.5px/1.4 var(--sk-font-mono);color:var(--ink2)}
-.mx-caption{margin:10px 0 0;font-size:13px;color:var(--ink2)}
 .mx-marks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
 .mx-mark-sw{height:110px;--_r:10px;margin-bottom:12px}
 
@@ -190,7 +188,6 @@ code,pre{font-family:var(--docs-mono)}
 @media (max-width:640px){
   .mx-pick{grid-template-columns:1fr}
     .mx-ramp{grid-template-columns:repeat(3,1fr)}
-    .mx-ramp-all{grid-template-columns:repeat(4,1fr)}
   .mx-marks{grid-template-columns:repeat(2,1fr)}
 }
 

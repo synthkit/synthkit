@@ -361,7 +361,7 @@ export type StepsProps = {
   /** Runs a little before each step sounds, with the step, its start time on the audio clock and its length in
       seconds. Play the step's notes here, at that time. */
   onStep: (step: number, time: number, length: number) => void
-  /** Runs when the steps end with `loop` false. */
+  /** Runs when the steps end, with loop set to false. */
   onEnd?: () => void
 }
 

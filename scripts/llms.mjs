@@ -2,8 +2,7 @@
    twice. The pages and their order come from the sidebar (src/docs/nav.tsx), each page's summary from its lede, the
    props from the comments above each prop (scripts/props.mjs), what installs what from registry.json, the values of
    each shared type and what the sound hooks return from the registry's own source, and the worked example from the
-   quick start's last step. The build
-   writes both files to the site's root (vite.config.ts, llms()).
+   player that opens Wiring it up. The build writes both files to the site's root (vite.config.ts, llms()).
    llms.txt is the index: what SynthKit is, how to install it, and one line per page.
    llms-full.txt adds every part's props, every block and kit, and the sounds, so a tool can build without the site. */
 import fs from "node:fs"
@@ -124,11 +123,9 @@ export function buildLlms({ nav, paths }) {
     `- \`Density\`: ${list("Density")}.`,
     `- \`Sun\`: ${suns}, or degrees.`,
     `- \`Knob\`: ${list("Knob")}.`, "")
-  /* one whole instrument: the quick start's last step, as it runs on that page */
-  const step = /function Step6\(\) \{\n[\s\S]*?\n\}\n/.exec(read("src/docs/pages/quick-start.tsx"))?.[0]
-  if (step) full.push("## A worked example", "", `A display, two keys and a knob in a case, playing a note. From the quick start: ${url("quick-start")}`, "", "```tsx",
-    'import * as React from "react"', 'import { Case } from "@/components/synthkit/case"', 'import { Display } from "@/components/synthkit/display"', 'import { Key } from "@/components/synthkit/key"', 'import { Dial } from "@/components/synthkit/dial"', 'import { useSynth } from "@/lib/sounds"', "",
-    step.replace("function Step6()", "export function Player()").trimEnd(), "```", "")
+  /* one whole instrument: the player that opens Wiring it up, as it runs on that page */
+  const player = /export const PLAYER_CODE = `([\s\S]*?)`\n/.exec(read("src/docs/pages/wiring.tsx"))?.[1]
+  if (player) full.push("## A worked example", "", `A display, two keys and a knob in a case, playing a note. From Wiring it up: ${url("wiring")}`, "", "```tsx", player, "```", "")
   full.push("## <SynthKit>", "", "Sets defaults for the parts inside it. A prop set on a part still wins.", "", "```tsx", 'import { SynthKit } from "@/lib/synthkit"', "```", "", table(tables.SynthKit.props), "")
 
   const comps = nav.find((g) => g.group === "Components")
