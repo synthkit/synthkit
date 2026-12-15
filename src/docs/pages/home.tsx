@@ -1,8 +1,7 @@
 /* The home page: the claim and the IN-5 to play, a grid of the parts running, one instrument to recolour, refinish
    and relight, how to build with an agent, every part by name in a band, and the footer. Every part on it is live. */
 import * as React from "react"
-import { Maximize2 } from "lucide-react"
-import { Modal } from "@docs/modal"
+import { Maximize2, X } from "lucide-react"
 import { FooterLinks } from "@docs/shell"
 import { SynthKit, COLORS, FINISHES, audioContext, shadeOf, type Color, type Finish, type Material } from "@/lib/synthkit"
 import { Glyph } from "@/lib/glyphs"
@@ -135,7 +134,6 @@ function Fit({ pad = 40, max = 1.25, children }: { pad?: number; max?: number; c
 const Chev = ({ down }: { down?: boolean }) => <svg className="ch-chev" data-down={down || undefined} width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
 /* the two buttons: filled for the one main action, which carries no chevron, and outlined for the rest, where a
    right chevron means the link leaves the page and a down chevron means it jumps. Each comes large or small. */
-const Btn = ({ href, down, small, children }: { href: string; down?: boolean; small?: boolean; children: React.ReactNode }) => <a className={`bt bt-line${small ? " bt-s" : ""}`} href={href}>{children}<Chev down={down} /></a>
 /* `at` says which one was pressed, for the page's click counts */
 const Go = ({ small, at }: { small?: boolean; at: string }) => <a className={`bt bt-fill${small ? " bt-s" : ""}`} href="/docs/installation" data-umami-event="Get started" data-umami-event-at={at}>Get started</a>
 export const SHAPE = { ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "15px" }
@@ -161,7 +159,8 @@ function DemoSynth({ color, finish }: { color: Color; finish: Finish }) {
   )
 }
 
-/* a sun that follows where it is aimed on a spring: it lags, eases in and settles, and stays where it was left */
+/* a sun that follows where it is aimed on a spring: it lags, eases in and settles without passing the mark, and stays
+   where it was left */
 function useSprungSun(start = 315) {
   const [sun, setSun] = React.useState(start)
   const st = React.useRef({ a: start, v: 0, target: start, raf: 0, last: 0 })
@@ -173,7 +172,7 @@ function useSprungSun(start = 315) {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - s.last) / 1000); s.last = now
       const gap = ((s.target - s.a + 540) % 360) - 180
-      s.v += (gap * 38 - s.v * 10.5) * dt; s.a += s.v * dt
+      s.v += (gap * 38 - s.v * 12.4) * dt; s.a += s.v * dt
       const shown = Math.round((((s.a % 360) + 360) % 360) * 2) / 2
       setSun((was) => (was === shown ? was : shown))
       s.raf = Math.abs(gap) > 0.2 || Math.abs(s.v) > 0.4 ? requestAnimationFrame(tick) : 0
@@ -185,10 +184,10 @@ function useSprungSun(start = 315) {
 }
 const angleFrom = (e: { clientX: number; clientY: number }, el: Element) => { const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); return Math.hypot(dx, dy) < 16 ? null : (Math.atan2(dx, -dy) * 180) / Math.PI }
 type Setting = "colour" | "finish" | "light"
-const SETTINGS: Record<Setting, { name: string; text: string; doc: string; to: string }> = {
-  colour: { name: "Colour", text: "Set it on the case, and the parts on it take it too.", doc: "Palette", to: "/docs/reference/palette" },
-  finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. A finish changes the surface and leaves the colour as it is.", doc: "Materials, colour and light", to: "/docs/guides/materials" },
-  light: { name: "Light", text: "One sun lights the instrument. Its highlights and shadows follow the angle you set.", doc: "Materials, colour and light", to: "/docs/guides/materials#light" },
+const SETTINGS: Record<Setting, { name: string; text: string }> = {
+  colour: { name: "Colour", text: "Set it on the case, and the parts on it take it too." },
+  finish: { name: "Finish", text: "Matte, powder coat, bead-blast or brushed. A finish changes the surface and leaves the colour as it is." },
+  light: { name: "Light", text: "One sun lights the instrument. Its highlights and shadows follow the angle you set." },
 }
 /* The stage's ground: a pool of light on the side the sun is on, with shade opposite, drawn as two gradients over the
    site's own stage tone. A coloured case throws its own colour, lifted so its brightest channel is nearly full; a
@@ -203,10 +202,20 @@ function StageLight({ tint, neutral, sun }: { tint: string; neutral: boolean; su
    on the pad and the sun goes to that side of the ring. Arrow keys step it 15 degrees. */
 const SUN_NAMES: Record<number, string> = { 315: "top-left", 0: "top", 45: "top-right", 90: "right", 135: "bottom-right", 180: "bottom", 225: "bottom-left", 270: "left" }
 function SunRing({ sun, onChange }: { sun: number; onChange: (sun: number) => void }) {
-  const set = (e: React.PointerEvent<HTMLDivElement>) => { const a = angleFrom(e, e.currentTarget); if (a !== null) onChange(Math.round((a + 360) % 360)) }
+  const pad = React.useRef<HTMLDivElement>(null)
+  const set = (e: { clientX: number; clientY: number }) => { if (!pad.current) return; const a = angleFrom(e, pad.current); if (a !== null) onChange(Math.round((a + 360) % 360)) }
+  /* a drag is followed across the whole page until the button is let go, so leaving the pad never drops it; the sun
+     stays where it was last put */
+  const down = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return
+    set(e)
+    const move = (m: PointerEvent) => { if (m.pointerId === e.pointerId) set(m) }
+    const up = (u: PointerEvent) => { if (u.pointerId !== e.pointerId) return; removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up) }
+    addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up)
+  }
   return (
-    <div className="dm-ring" role="slider" tabIndex={0} aria-label="Sun direction" aria-valuemin={0} aria-valuemax={359} aria-valuenow={sun} aria-valuetext={`${sun} degrees`}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); set(e) }} onPointerMove={(e) => { if (e.buttons) set(e) }}
+    <div ref={pad} className="dm-ring" role="slider" tabIndex={0} aria-label="Sun direction" aria-valuemin={0} aria-valuemax={359} aria-valuenow={sun} aria-valuetext={`${sun} degrees`}
+      onPointerDown={down}
       onKeyDown={(e) => { const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 15 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -15 : 0; if (d) { e.preventDefault(); onChange((sun + d + 360) % 360) } }}>
       <i style={{ transform: `rotate(${sun}deg) translateY(calc(var(--r) * -1))` }} />
     </div>
@@ -233,24 +242,53 @@ function Demo() {
   const [color, setColor] = React.useState<Color>(ALL_COLORS[0])
   const [finish, setFinish] = React.useState<Finish>("matte")
   const [sun, aim] = useSprungSun(315)
-  const [aimed, setAimed] = React.useState(315)   // where the pad's sun sits; the light follows it on the spring
+  const [aimed, setAimed] = React.useState(315)   // where the pad's sun sits: the stage follows it at once, the instrument on the spring
   const [open, setOpen] = React.useState(false)
-  const frame = React.useRef<HTMLDivElement>(null), expand = React.useRef<HTMLButtonElement>(null)
-  /* the stage and the settings, drawn in the page or, expanded, in the modal: one state, so a choice carries across */
+  const frame = React.useRef<HTMLDivElement>(null), slot = React.useRef<HTMLDivElement>(null), expand = React.useRef<HTMLButtonElement>(null)
+  /* Expanding takes this same container out of its place in the page to fill the window, over the page dimmed; the
+     settings keep their width and the stage takes the rest. Its place in the page keeps its height meanwhile, so
+     nothing under it moves. */
+  const grow = () => {
+    if (!frame.current || !slot.current) return
+    slot.current.style.height = `${frame.current.getBoundingClientRect().height}px`
+    setOpen(true)
+  }
+  const shrink = React.useCallback(() => {
+    setOpen(false)
+    if (slot.current) slot.current.style.height = ""
+    requestAnimationFrame(() => expand.current?.focus())
+  }, [])
+  /* while it is open: the page under it holds still, Escape closes it, and Tab stays inside it */
+  React.useEffect(() => {
+    if (!open) return
+    const was = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); shrink(); return }
+      if (e.key !== "Tab" || !frame.current) return
+      const all = [...frame.current.querySelectorAll<HTMLElement>('button, [href], [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent)
+      if (!all.length) return
+      const first = all[0], last = all[all.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener("keydown", key)
+    return () => { document.body.style.overflow = was; document.removeEventListener("keydown", key) }
+  }, [open, shrink])
+  /* the stage and the settings, in the page or expanded: the same container either way */
   const body = (big: boolean) => (
     <>
         <div className="dm-stage">
-          <StageLight tint={COLORS[color].hex} neutral={COLORS[color].neutral} sun={sun} />
+          <StageLight tint={COLORS[color].hex} neutral={COLORS[color].neutral} sun={aimed} />
           <Later><Fit pad={40} max={big ? 1.7 : 1.15}><div style={{ ["--sk-radius" as string]: "10px", ["--sk-frame" as string]: "38px" }}><SynthKit sun={sun}><DemoSynth color={color} finish={finish} /></SynthKit></div></Fit></Later>
         </div>
         <div className="dm-panel">
-          {/* the three settings, and on the far right the docs' own expand; in the modal the close button takes its place */}
+          {/* the three settings, and on the far right the button that expands the container, or closes it again */}
           <div className="dm-bar">
             <SettingTabs value={setting} onChange={setSetting} />
-            {!big && <button ref={expand} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Expand" title="Expand" className="dm-x"><Maximize2 size={16} strokeWidth={1.75} aria-hidden /></button>}
+            <button ref={expand} type="button" onClick={big ? shrink : grow} aria-label={big ? "Close" : "Expand"} title={big ? "Close" : "Expand"} className="dm-x">{big ? <X size={16} strokeWidth={1.75} aria-hidden /> : <Maximize2 size={16} strokeWidth={1.75} aria-hidden />}</button>
           </div>
           <p className="dm-text"><b>{SETTINGS[setting].name}.</b> {SETTINGS[setting].text}</p>
-          <a className="dm-doc" href={SETTINGS[setting].to}>{SETTINGS[setting].doc}<Chev /></a>
           <div className="dm-opts">
             {setting === "colour" && <>
               <small>{COLORS[color].name}</small>
@@ -272,16 +310,14 @@ function Demo() {
   )
   return (
     <section className="dm-sec" id="demo">
-      <div className="dt-head"><h2><b>Colour, finish and light.</b></h2></div>
-      {/* the container. Expanded, the same stage and settings open in the modal the docs' demos use */}
-      <div className="dm" ref={frame} data-away={open || undefined}>
-        {!open && body(false)}
+      <div className="dt-head"><h2><b>Colour, finish and light.</b></h2><a className="dt-link" href="/docs/guides/materials" data-umami-event="Materials, colour and light">Materials, colour and light<Chev /></a></div>
+      {/* the container, in its place in the page. Expanded, it fills the window */}
+      <div className="dm-slot" ref={slot}>
+        {open && <div className="dm-dim" aria-hidden onClick={shrink} />}
+        <div className="dm" ref={frame} data-open={open || undefined} role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={open ? "Colour, finish and light" : undefined}>
+          {body(open)}
+        </div>
       </div>
-      {open && (
-        <Modal name="Colour, finish and light" from={frame} onClosed={() => { setOpen(false); requestAnimationFrame(() => expand.current?.focus()) }} head={<span className="flex items-center px-2 text-[13.5px] font-medium text-[var(--ink2)]">Colour, finish and light</span>} actions={null}>
-          <div className="ch-page dm-full" data-page="home"><div className="dm">{body(true)}</div></div>
-        </Modal>
-      )}
     </section>
   )
 }
@@ -443,7 +479,7 @@ export function HomePage() {
 
       {/* the parts, from the grid: six squares to a row, hairlines between, each named and linked */}
       <section className="ch-parts" id="parts">
-        <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b></h2><Btn href="/components" small>See all the parts</Btn></div>
+        <div className="dt-head sy-pad"><h2><b>Controls you don’t have to build.</b></h2><a className="dt-link" href="/components" data-umami-event="All parts">All parts<Chev /></a></div>
         <Seen className="ch-grid" style={shape}>
           {PARTS.map((p) => (
             <div key={p.id} className="ch-cell" data-wide={p.wide || undefined} style={{ ["--tone" as string]: p.tone }}>
@@ -458,7 +494,7 @@ export function HomePage() {
 
       {/* with an agent: three plain facts, then the real prompt to copy */}
       <section className="ag" id="agent">
-        <div className="dt-head"><h2><b>Build an instrument with your agent.</b></h2><a className="bt bt-line bt-s" href="/docs/installation#agent" data-umami-event="Set up with your agent">Set up with your agent<Chev /></a></div>
+        <div className="dt-head"><h2><b>Build an instrument with your agent.</b></h2><a className="dt-link" href="/docs/installation#agent" data-umami-event="Set up with your agent">Set up with your agent<Chev /></a></div>
         <div className="ag-cards">
           <p><b>One file to read.</b> <a href="/llms-full.txt">llms-full.txt</a> has every part, prop, block and kit.</p>
           <p><b>Installs by name.</b> Parts come from the @synthkit registry through the shadcn CLI.</p>

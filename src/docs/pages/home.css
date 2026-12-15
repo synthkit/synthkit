@@ -346,9 +346,6 @@
 }
 
 /* each setting links to its page in the docs */
-:where(.ch-page) .dm-doc{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:500;font-size:15px;line-height:1.4;color:var(--hp-ink);text-decoration:none}
-:where(.ch-page) .dm-doc .ch-chev{color:var(--hp-ink3);transition:transform .15s,color .15s}
-:where(.ch-page) .dm-doc:hover .ch-chev{color:var(--hp-ink)}
 /* light: the sun pad in a card, with its angle read out above it */
 :where(.ch-page) .dm-sun{align-self:flex-start;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:24px;background:var(--hp-tile);border:1px solid var(--hp-line)}
 :where(.ch-page) .dm-sun>div:first-child{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
@@ -390,7 +387,7 @@
 .ch-page .dm-finishes button[aria-pressed=true] .dt-chip{outline-width:3.4px;outline-offset:4.7px}
 
 /* the sun on a ring: a dotted pad, the ring most of its width, the sun always on the ring */
-:where(.ch-page) .dm-ring{--r:98px;position:relative;width:236px;height:236px;border-radius:16px;cursor:grab;touch-action:none;background-color:var(--hp-bg);
+:where(.ch-page) .dm-ring{--r:98px;position:relative;width:236px;height:236px;border-radius:16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background-color:var(--hp-bg);
   background-image:radial-gradient(color-mix(in srgb,var(--hp-ink) 16%,transparent) 1px,transparent 1.4px);background-size:24px 24px;background-position:center}
 :where(.ch-page) .dm-ring:active{cursor:grabbing}
 :where(.ch-page) .dm-ring::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);translate:-50% -50%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--hp-ink) 26%,transparent)}
@@ -454,11 +451,8 @@
 .ch-page .dm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
 .ch-page .dm-toggles{margin-top:0}
 .ch-page .dm-opts{margin-top:32px}
-.ch-page .dm[data-away]{min-height:460px}
 /* expanded: the same container fills the docs' modal */
-.ch-page.dm-full{margin:0;height:100%;overflow:auto}
-.ch-page.dm-full .dm{margin:0;height:100%;border:0;border-radius:0}
-@media (max-width:1160px){.ch-page .dm{height:auto}.ch-page.dm-full .dm{height:auto;min-height:100%}}
+@media (max-width:1160px){.ch-page .dm{height:auto}}
 @media (max-width:760px){.ch-page .dm-panel{padding:22px 22px 28px;min-height:0}.ch-page .dm-bar{margin-bottom:24px}.ch-page .dm-opts{margin-top:24px}}
 /* small labels are never under 12px */
 .ch-page .dm-opts>small,.ch-page .ag-prompt small,.ch-page .ag-copy{font-size:12px}
@@ -507,3 +501,26 @@
   .ch-page .ch-hero .ch-go{flex-direction:column;align-items:center}
   .ch-page .ch-hero .ch-go .bt{width:min(100%,260px);justify-content:center}
 }
+/* A section's link sits under its heading as small text, set like the labels in the parts grid. */
+.ch-page .dt-head{gap:20px}
+.ch-page .dt-link{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px;line-height:1.4;color:var(--hp-ink);text-decoration:none}
+.ch-page .dt-link .ch-chev{color:var(--hp-ink3);transition:transform .15s,color .15s}
+.ch-page .dt-link:hover .ch-chev{color:var(--hp-ink);transform:translateX(3px)}
+.ch-page .dt-link:focus-visible{outline:2px solid var(--hp-ink);outline-offset:4px;border-radius:4px}
+.ch-page .dt-link{position:relative}
+.ch-page .dt-link::before{content:"";position:absolute;inset:-12px -14px}
+/* The demo. Its settings column is as wide as the row of seven swatches with 40px either side, so its margins match;
+   the stage takes the rest. Expanded, the same container fills the window, 24px in from its edges, over the page
+   dimmed: the settings keep their width and the stage grows. The slot holds its place in the page. */
+.ch-page .dm-slot{margin-top:var(--sy-gap)}
+.ch-page .dm-slot>.dm{margin:0}
+@media (min-width:1161px){.ch-page .dm{grid-template-columns:minmax(0,1fr) calc(7 * 42px + 6 * 18px + 81px)}}
+.ch-page .dm-dim{position:fixed;inset:0;z-index:59;background:rgb(0 0 0/.45);backdrop-filter:blur(3px)}
+.ch-page .dm[data-open]{position:fixed;z-index:60;inset:24px;
+  height:auto;background:var(--hp-bg);box-shadow:0 40px 100px -30px rgb(0 0 0/.6)}
+@media (max-width:1160px){
+  .ch-page .dm[data-open]{top:12px;bottom:12px;left:12px;right:12px;overflow:auto;overscroll-behavior:contain}
+  .ch-page .dm[data-open] .dm-stage{height:min(62vh,640px)}
+}
+/* on a phone the instrument is as wide as the screen either way, so the stage stays short and the settings come up */
+@media (max-width:760px){.ch-page .dm[data-open] .dm-stage{height:min(42vh,380px)}}
