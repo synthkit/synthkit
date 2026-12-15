@@ -48,7 +48,7 @@ const SYNTHKIT: Term[] = [
   ["Pocket", "One island of bed in a case. It holds the parts written inside it.", "case"],
   ["Print", "Ink on a surface, with no height, such as a rule or a part's label.", "print"],
   ["Profile", "The shape of a keycap: round, sculpt, dish, flat or rubber.", "key"],
-  ["Scene", "One of the views a Display draws for you, such as a waveform or a level, in place of your own values.", "display"],
+  ["Scene", "One of the views a Display draws for you, such as Levels, Tuner or Scope, in place of your own values.", "display"],
   ["Seam", "The gap between two parts that touch, 2px by default.", "building"],
   ["Shortcut", "A computer key that presses a part, shown on its cap. It is ignored while you type in a field.", "wiring"],
   ["Span", "How many cells a part takes, as columns by rows, such as 2x1.", "building"],
