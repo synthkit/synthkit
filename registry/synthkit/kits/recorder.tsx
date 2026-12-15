@@ -62,7 +62,7 @@ export function Recorder({ scene = "walnut", sun, material, finish, color, grid 
     ["loop", "Loop", "attention", loop, setLoop],
   ]
 
-  const surface = material ? { material } : finish || color ? { finish, color } : { finish: "brushed" as const, color: "fog" as const }
+  const surface = material ? { material } : finish || color ? { finish, color } : { color: "fog" as const, finish: "brushed" as const }
   const recorder = (
     <Case aria-label="IN-1 · Recorder" {...surface} cols={8.25} rows={4.5} grid={grid}>
       <Display at="1,1" span="5x1" face="lcd" flush tone={rec && !peek ? "alert" : undefined}

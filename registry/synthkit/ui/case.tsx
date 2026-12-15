@@ -16,14 +16,14 @@ export type CaseProps = Omit<React.ComponentProps<"div">, "color"> & {
   /** Sets how many cells tall the grid is. A part at row r that spans h rows needs at least r − 1 + h. Default: as
    *  tall as its parts, or its pockets. */
   rows?: number
+  /** Sets the colour alone, over the material's. Default: from material. */
+  color?: Color
+  /** Sets the finish alone, over the material's. Default: from material. */
+  finish?: Finish
   /** Sets the material of the case and its frame. Parts inside that set none of their own take it too, unless a
    *  <SynthKit> around the case sets theirs. A Display, Screw, Jack or piano Keybed keeps its own. Default: alloy,
    *  with studio parts. */
   material?: Material
-  /** Sets the finish alone, over the material's. Default: from material. */
-  finish?: Finish
-  /** Sets the colour alone, over the material's. Default: from material. */
-  color?: Color
   /** Sets the cell size of this case's grid, as compact (56px), default (72px) or large (88px). Default: from
    *  <SynthKit>, or default. */
   density?: Density

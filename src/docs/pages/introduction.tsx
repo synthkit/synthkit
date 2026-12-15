@@ -9,7 +9,7 @@ import { NAV, href } from "@docs/nav"
 const GUIDES: [string, string][] = [
   ["building", "How a case holds parts on a grid, and the layers in front of it and behind it."],
   ["wiring", "How parts connect to your app's state, shortcuts and sound."],
-  ["materials", "The finish and colour of each surface, and the one sun that lights them."],
+  ["materials", "The colour and finish of each surface, and the one sun that lights them."],
   ["state", "How a lit indicator shows that a part is on, in one of six tones."],
   ["behaviour", "How parts move, act and sound, and what keyboard and screen reader users get."],
   ["with-shadcn", "How SynthKit and shadcn's components share a project, and a theme that makes them match."],

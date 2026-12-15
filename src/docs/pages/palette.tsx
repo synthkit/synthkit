@@ -28,7 +28,7 @@ function Ramp({ keys }: { keys: Color[] }) {
 export function Palette() {
   return (
     <>
-      <PageHead title="Palette" lede="The palette is each colour with its hex value and lightness, and each finish in each colour. Materials, colour and light shows how to use them." />
+      <PageHead title="Palette" lede="The palette is each colour with its hex value and lightness, and each finish in each colour. Colour, finish and light shows how to use them." />
       <H2 id="neutrals">Neutrals</H2>
       <P>The number on each swatch is its lightness. A colour at {Math.round(LIGHT_FROM * 100)} or above prints in dark ink, and one below {Math.round(LIGHT_FROM * 100)} prints in light ink.</P>
       <Ramp keys={NEUTRALS} />

@@ -365,16 +365,6 @@ function Panel({ className, open, setOpen, cur, own, tokens0, choose, d, setD, s
         {/* a surface is a finish in a colour: two choices, each changing only its own half. A material is only the name
             of a pair, so it shows as a name, never as a third choice */}
         <section>
-          <h3 className={head}>Finish</h3>
-          {/* two by two, so each finish's name stays on one line */}
-          <div role="radiogroup" aria-label="Finish" className="grid grid-cols-2 gap-1">
-            {(Object.keys(FINISHES) as Finish[]).map((k) => (
-              <button key={k} type="button" role="radio" aria-checked={cur.finish === k} onClick={() => choose({ ...cur, finish: k })}
-                className={`${SEG} whitespace-nowrap ${cur.finish === k ? SEG_ON : "text-[var(--ink2)]"}`}>{FINISHES[k].name}</button>
-            ))}
-          </div>
-        </section>
-        <section>
           <h3 className={head}>Colour</h3>
           <div role="radiogroup" aria-label="Colour" className="flex flex-wrap gap-1">
             {(Object.keys(COLORS) as Color[]).map((c) => (
@@ -385,8 +375,14 @@ function Panel({ className, open, setOpen, cur, own, tokens0, choose, d, setD, s
           <p className="m-0 mt-2 font-mono text-[12px] text-[var(--ink)]">{shownName}</p>
         </section>
         <section>
-          <h3 className={head}>Density</h3>
-          <BarChoice label="Density" options={["compact", "default", "large"] as const} value={d ?? "default"} onChange={setD} />
+          <h3 className={head}>Finish</h3>
+          {/* two by two, so each finish's name stays on one line */}
+          <div role="radiogroup" aria-label="Finish" className="grid grid-cols-2 gap-1">
+            {(Object.keys(FINISHES) as Finish[]).map((k) => (
+              <button key={k} type="button" role="radio" aria-checked={cur.finish === k} onClick={() => choose({ ...cur, finish: k })}
+                className={`${SEG} whitespace-nowrap ${cur.finish === k ? SEG_ON : "text-[var(--ink2)]"}`}>{FINISHES[k].name}</button>
+            ))}
+          </div>
         </section>
         <section>
           <h3 className={head}>Sunlight</h3>
@@ -395,6 +391,10 @@ function Panel({ className, open, setOpen, cur, own, tokens0, choose, d, setD, s
             <input type="range" min={0} max={359} value={sun ?? SUN0} onChange={(e) => setSun(+e.target.value)} className="min-w-0 flex-1 accent-[var(--sk-active)]" />
             <span className="w-10 text-right font-mono text-[var(--ink)]">{sun ?? SUN0}°</span>
           </label>
+        </section>
+        <section>
+          <h3 className={head}>Density</h3>
+          <BarChoice label="Density" options={["compact", "default", "large"] as const} value={d ?? "default"} onChange={setD} />
         </section>
         <section>
           <h3 className={head}>Stage</h3>
@@ -576,15 +576,15 @@ export function BarToggle({ label, on, onChange }: { label: string; on: boolean;
 export function benchCode(code: string, set: { material?: Material; finish?: Finish; color?: Color; density?: Density; sun?: number; onCase?: boolean }) {
   const attrs: [string, string][] = []
   if (set.material) attrs.push(["material", `"${set.material}"`])
-  /* each is put first in the tag, so they print in the reverse of this order: finish before colour */
-  if (set.color) attrs.push(["color", `"${set.color}"`])
+  /* each is put first in the tag, so they print in the reverse of this order: colour before finish */
   if (set.finish) attrs.push(["finish", `"${set.finish}"`])
+  if (set.color) attrs.push(["color", `"${set.color}"`])
   if (set.density) attrs.push(["density", `"${set.density}"`])
   if (set.sun != null) attrs.push(["sun", `{${set.sun}}`])
   if (!attrs.length) return code
   let out = code
-  /* the surface printed is the one picked: a material, or a finish and colour, never both */
-  const surface = set.material ? `material="${set.material}"` : set.finish ? `finish="${set.finish}" color="${set.color}"` : ""
+  /* the surface printed is the one picked: a material, or a colour and finish, never both */
+  const surface = set.material ? `material="${set.material}"` : set.finish ? `color="${set.color}" finish="${set.finish}"` : ""
   if (set.onCase && surface) {
     out = out.replace(/<Case\b[^>]*>/, (tag) => tag.replace(/\s(material|finish|color)="[^"]*"/g, "").replace(/^<Case\b/, `<Case ${surface}`))
   }

@@ -119,7 +119,7 @@ export function RubberSynth({ scene = "paper", sun, material, finish, color, bed
     },
   })
 
-  const surface = material ? { material } : finish || color ? { finish, color } : { finish: "matte" as const, color: "signal" as const }
+  const surface = material ? { material } : finish || color ? { finish, color } : { color: "signal" as const, finish: "matte" as const }
   /* each corner grows from the radius, so they stay concentric */
   const face = (
     <SynthKit {...surface} style={{ "--sk-radius": `${radius}px` } as React.CSSProperties}>

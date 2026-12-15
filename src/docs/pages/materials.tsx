@@ -1,4 +1,4 @@
-/* Materials, colour and light. Every surface is a finish made in a colour, lit by one sun; a material is a named pair.
+/* Colour, finish and light. Every surface is a colour in a finish, lit by one sun; a material is a named pair.
    Order: try it (one instrument, with a finish, a colour and a sun picker), each half of a surface on its own
    (finishes, colours), the six named pairs (materials), accents, the light, and how to set them. Hex values, the full
    finish × colour board and the surface order are reference: Palette and Shared props. */
@@ -97,7 +97,7 @@ function Pick({ label, value, children, onKeyDown }: { label: string; value: Rea
   )
 }
 
-/** Try it: the IN-4 Synth in any finish and colour, lit from any side, with the code for it. A pair that makes a
+/** Try it: the IN-4 Synth in any colour and finish, lit from any side, with the code for it. A pair that makes a
     material is named by it. */
 function Explorer() {
   const [f, setF] = React.useState<Finish>("bead-blast")
@@ -106,34 +106,28 @@ function Explorer() {
   const m = materialFor(f, c)
   const pickFinish = (k: Finish) => setF(k)
   const pickColor = (k: Color) => setC(k)
-  /* a pair with no material name is named by its finish and colour */
+  /* a pair with no material name is named by its finish and colour, as "Matte Signal" */
   const name = m ? MATERIALS[m].name : `${FINISHES[f].name} ${COLORS[c].name}`
-  const code = (m ? `material="${m}"` : `finish="${f}" color="${c}"`) + (sun === "top-left" ? "" : ` sun="${sun}"`)
+  const code = (m ? `material="${m}"` : `color="${c}" finish="${f}"`) + (sun === "top-left" ? "" : ` sun="${sun}"`)
   return (
     <div className="mx">
       <div className="mx-stage">
         <SynthKit finish={f} color={c} sun={sun} density="compact"><Synth scene={null} finish={f} color={c} shortcuts={false} /></SynthKit>
       </div>
       <div className="mx-panel">
-        <div className="mx-title">
-          <div>
-            <div className="mx-name">{name}</div>
-            <div className="mx-sub">{m ? `${FINISHES[f].name} · ${COLORS[c].name} · ${MAT_NOTE[m]}` : "A finish and colour of your own"}</div>
-          </div>
-          <code className="mx-code">{code}</code>
-        </div>
-        <Pick label="Finish" value={FINISHES[f].name} onKeyDown={useRing(FIN_KEYS, f, pickFinish)}>
-          {FIN_KEYS.map((k) => (
-            <button key={k} type="button" role="radio" aria-checked={k === f} tabIndex={k === f ? 0 : -1} className="mx-opt mx-opt-fin" onClick={() => pickFinish(k)}>
-              {FINISHES[k].name}
-            </button>
-          ))}
-        </Pick>
+        <div className="mx-name">{name}</div>
         <Pick label="Colour" value={COLORS[c].name} onKeyDown={useRing(COL_KEYS, c, pickColor)}>
           {COL_KEYS.map((k) => (
             <button key={k} type="button" role="radio" aria-checked={k === c} tabIndex={k === c ? 0 : -1} aria-label={COLORS[k].name} title={COLORS[k].name}
               className="mx-opt mx-opt-col" onClick={() => pickColor(k)}>
               <Swatch finish={f} color={k} />
+            </button>
+          ))}
+        </Pick>
+        <Pick label="Finish" value={FINISHES[f].name} onKeyDown={useRing(FIN_KEYS, f, pickFinish)}>
+          {FIN_KEYS.map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={k === f} tabIndex={k === f ? 0 : -1} className="mx-opt mx-opt-fin" onClick={() => pickFinish(k)}>
+              {FINISHES[k].name}
             </button>
           ))}
         </Pick>
@@ -145,6 +139,7 @@ function Explorer() {
             </button>
           ))}
         </Pick>
+        <code className="mx-code">{code}</code>
       </div>
     </div>
   )
@@ -153,56 +148,16 @@ function Explorer() {
 export function Materials() {
   return (
     <>
-      <PageHead title="Materials, colour and light"
-        lede="Each surface is a finish in a colour, lit by one sun. The finish is its texture and sheen. A material is a named pair of the two, such as Alloy, which is bead-blast in Silver." />
+      <PageHead title="Colour, finish and light"
+        lede="Each surface is a colour in a finish, lit by one sun. The finish is its texture and sheen. A material is a named pair of the two, such as Alloy, which is Silver in bead-blast." />
 
       <Explorer />
-
-      <H2 id="finishes">Finishes</H2>
-      <P>There are four finishes, a plastic and three metals. A finish sets how much the <a href={href("glossary", "sun")}>sun</a> brightens one side and darkens the other. It also sets the grain you see up close. Each finish comes in each colour.</P>
-      <div className="mx-fins">
-        {FIN_KEYS.map((k) => {
-          const lo: Color = "chalk", hi: Color = "carbon"
-          return (
-            <div key={k} className="mx-fin">
-              <div className="mx-fin-sw">
-                <SynthKit finish={k} style={{ ["--sk-u" as any]: "92px", ["--sk-radius" as any]: "12px" }}>
-                  <Key color={lo} legend="" tabIndex={-1} aria-label={`${FINISHES[k].name}, ${COLORS[lo].name}`} />
-                  <Key color={hi} legend="" tabIndex={-1} aria-label={`${FINISHES[k].name}, ${COLORS[hi].name}`} />
-                </SynthKit>
-                <div className="mx-fin-cols"><span>{COLORS[lo].name}</span><span>{COLORS[hi].name}</span></div>
-              </div>
-              <div className="mx-fin-name">{FINISHES[k].name}<span>{FINISHES[k].family}</span></div>
-              <p>{FIN_NOTE[k]}</p>
-              <code>finish="{k}"</code>
-            </div>
-          )
-        })}
-      </div>
 
       <H2 id="colours">Colours</H2>
       <P>Most of an instrument is a neutral colour, from Chalk to Carbon. Umber and Navy are deep colours. Use them like the neutrals, for a body or a run of keys.</P>
       <P>Ochre, Tangerine, Signal, Brick, Fern, Sky and Cobalt are <a href={href("glossary", "landmark-colour")}>landmark colours</a>. A landmark colour marks one or two parts you need to find quickly. Ochre suits a play key or a space bar, and Fern suits power. Brick suits the one knob you find first, and Cobalt suits Enter. A coloured body doesn't show state (<a href={href("state", "body")}>State and tone</a>).</P>
       <P>Tangerine and Signal are close to the active <a href={href("glossary", "tone")}>tone</a>, the orange of a lit indicator. Keep an orange cap away from an active indicator, or give that indicator another tone.</P>
       <P>Chalk to Pewter, Ochre, Tangerine, Signal and Sky are light colours. They print in dark ink, and their knobs have Carbon caps. The rest print in light ink, and their knobs are bare metal. Set <code>cap</code> on a knob to keep it the same on any colour. <a href={href("palette")}>Palette</a> shows each colour in each finish, with its hex value.</P>
-
-      <H2 id="materials">Materials</H2>
-      <P>Six pairs of a finish and a colour have names. Set one with <code>material</code>. A material is only a name: <code>material="alloy"</code> and <code>finish="bead-blast" color="silver"</code> are the same surface.</P>
-      <div className="mx-mats">
-        {MAT_KEYS.map((k) => (
-          <div key={k} className="mx-mat">
-            <div className="mx-mat-parts">
-              <SynthKit material={k} density="compact">
-                <div className="flex"><Key legend="A" tabIndex={-1} /><Toggle legend="on" tone="active" defaultPressed tabIndex={-1} /><Dial label="" defaultValue={60} aria-label={`${MATERIALS[k].name} dial`} /></div>
-              </SynthKit>
-            </div>
-            <div className="mx-mat-name">{MATERIALS[k].name}</div>
-            <div className="mx-mat-spec">{FINISHES[MATERIALS[k].finish].name} · {COLORS[MATERIALS[k].color].name}</div>
-            <p>{MAT_NOTE[k]}</p>
-            <code>material="{k}"</code>
-          </div>
-        ))}
-      </div>
 
       <H2 id="accents">Accents</H2>
       <P>Colour a part's body with <code>color</code>. Colour only the part you hold with <code>cap</code>, such as a knob or the <a href={href("glossary", "cap")}>cap</a> of a fader. A cap takes any palette colour. It takes light and print the way a body in that colour would. Like a landmark colour, a cap marks a control you need to find. It doesn't change with the part's state.</P>
@@ -227,6 +182,46 @@ export function Materials() {
         [<code>scene</code>, "The surface under the cases", "paper, concrete, walnut, felt, or a palette colour", "Stage"],
       ]} />
 
+      <H2 id="finishes">Finishes</H2>
+      <P>There are four finishes, a plastic and three metals. A finish sets how much the <a href={href("glossary", "sun")}>sun</a> brightens one side and darkens the other. It also sets the grain you see up close. Each finish comes in each colour.</P>
+      <div className="mx-fins">
+        {FIN_KEYS.map((k) => {
+          const lo: Color = "chalk", hi: Color = "carbon"
+          return (
+            <div key={k} className="mx-fin">
+              <div className="mx-fin-sw">
+                <SynthKit finish={k} style={{ ["--sk-u" as any]: "92px", ["--sk-radius" as any]: "12px" }}>
+                  <Key color={lo} legend="" tabIndex={-1} aria-label={`${FINISHES[k].name}, ${COLORS[lo].name}`} />
+                  <Key color={hi} legend="" tabIndex={-1} aria-label={`${FINISHES[k].name}, ${COLORS[hi].name}`} />
+                </SynthKit>
+                <div className="mx-fin-cols"><span>{COLORS[lo].name}</span><span>{COLORS[hi].name}</span></div>
+              </div>
+              <div className="mx-fin-name">{FINISHES[k].name}<span>{FINISHES[k].family}</span></div>
+              <p>{FIN_NOTE[k]}</p>
+              <code>finish="{k}"</code>
+            </div>
+          )
+        })}
+      </div>
+
+      <H2 id="materials">Materials</H2>
+      <P>Six pairs of a colour and a finish have names. Set one with <code>material</code>. A material is only a name: <code>material="alloy"</code> and <code>color="silver" finish="bead-blast"</code> are the same surface.</P>
+      <div className="mx-mats">
+        {MAT_KEYS.map((k) => (
+          <div key={k} className="mx-mat">
+            <div className="mx-mat-parts">
+              <SynthKit material={k} density="compact">
+                <div className="flex"><Key legend="A" tabIndex={-1} /><Toggle legend="on" tone="active" defaultPressed tabIndex={-1} /><Dial label="" defaultValue={60} aria-label={`${MATERIALS[k].name} dial`} /></div>
+              </SynthKit>
+            </div>
+            <div className="mx-mat-name">{MATERIALS[k].name}</div>
+            <div className="mx-mat-spec">{COLORS[MATERIALS[k].color].name} · {FINISHES[MATERIALS[k].finish].name}</div>
+            <p>{MAT_NOTE[k]}</p>
+            <code>material="{k}"</code>
+          </div>
+        ))}
+      </div>
+
       <H2 id="light">Light</H2>
       <P>One <a href={href("glossary", "sun")}>sun</a> lights every part in view. It sets the shading on each body, the depth of each well, the shine on knobs and the shadow a case casts. Textures keep their direction, and <a href={href("glossary", "print")}>print</a> has no height, so it takes only the shading of the surface under it.</P>
       <P>Keep the sun above the parts, at top left, top or top right. Lit from above, a key looks raised and its <a href={href("glossary", "well")}>well</a> looks sunk. Lit from below, the same shading reads the other way round.</P>
@@ -242,8 +237,8 @@ export function Materials() {
       </Preview>
 
       <H2 id="setting">Setting it</H2>
-      <P>Set <code>material</code> to change the finish and the colour together. Set <code>finish</code> or <code>color</code> to change only one of them. Both change how a part looks, and never how it presses or sounds: <code>material="alloy" color="cobalt"</code> is bead-blast in Cobalt.</P>
-      <P>A part's own <code>material</code>, <code>finish</code> or <code>color</code> wins over any set round it. <a href={href("shared-props", "order")}>Shared props</a> gives the full order.</P>
+      <P>Set <code>material</code> to change the colour and the finish together. Set <code>color</code> or <code>finish</code> to change only one of them. Both change how a part looks, and never how it presses or sounds: <code>material="alloy" color="cobalt"</code> is bead-blast in Cobalt.</P>
+      <P>A part's own <code>color</code>, <code>finish</code> or <code>material</code> wins over any set round it. <a href={href("shared-props", "order")}>Shared props</a> gives the full order.</P>
       <P>Set the sun once, on a <code>&lt;Stage&gt;</code> or a <code>&lt;SynthKit&gt;</code>, so everything in view is lit from one side. A part takes no sun of its own.</P>
       <Table head={["sun", "Degrees", "Note"]} rows={SUN_KEYS.map((n) => [<code>"{n}"</code>, `${SUNS[n]}`, n === "top-left" ? "The default." : below(n) ? "From below." : ""])} />
       <P>For an angle between two names, give degrees, such as <code>{"sun={340}"}</code>: 0 is the top, 90 the right. Either way, it sets <code>--sk-sun</code>, which your own CSS can read.</P>

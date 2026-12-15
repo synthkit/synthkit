@@ -49,7 +49,7 @@ export function State() {
       </Demo>
 
       <H2 id="body">Body colour</H2>
-      <P>A coloured body helps you find a part, the way a keyboard's Return key is often coloured. It doesn't mean the part is on. Only an indicator uses colour for state. Some <a href={href("glossary", "landmark-colour")}>landmark colours</a> are close to a tone in hue. A coloured body is a solid surface, and a lit indicator is a small bright light, so the two don't read alike. <a href={href("materials", "colours")}>Materials, colour and light</a> lists the landmark colours.</P>
+      <P>A coloured body helps you find a part, the way a keyboard's Return key is often coloured. It doesn't mean the part is on. Only an indicator uses colour for state. Some <a href={href("glossary", "landmark-colour")}>landmark colours</a> are close to a tone in hue. A coloured body is a solid surface, and a lit indicator is a small bright light, so the two don't read alike. <a href={href("materials", "colours")}>Colour, finish and light</a> lists the landmark colours.</P>
       <Preview minH={180} code={LANDMARKS.map(([c, t]) => `<Key color="${c}" legend="${c}" />\n<Toggle tone="${t}" defaultPressed legend="${t}" />`).join("\n")}>
         <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
           {LANDMARKS.map(([c, t]) => (

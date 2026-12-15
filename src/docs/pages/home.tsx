@@ -310,7 +310,7 @@ function Demo() {
   )
   return (
     <section className="dm-sec" id="demo">
-      <div className="dt-head"><h2><b>Colour, finish and light.</b></h2><a className="dt-link" href="/docs/guides/materials" data-umami-event="Materials, colour and light">Materials, colour and light<Chev /></a></div>
+      <div className="dt-head"><h2><b>Colour, finish and light.</b></h2><a className="dt-link" href="/docs/guides/materials" data-umami-event="Colour, finish and light guide">Read the guide<Chev /></a></div>
       {/* the container, in its place in the page. Expanded, it fills the window */}
       <div className="dm-slot" ref={slot}>
         {open && <div className="dm-dim" aria-hidden onClick={shrink} />}

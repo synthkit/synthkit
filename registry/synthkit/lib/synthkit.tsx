@@ -122,22 +122,22 @@ type Ctx = Surface & { silent?: boolean }
 const SynthKitContext = React.createContext<Ctx>({})
 
 export type SynthKitProps = Omit<React.ComponentProps<"div">, "color"> & {
+  /** Sets the colour alone, over the material's. Default: the material's. */
+  color?: Color
+  /** Sets the finish alone, over the material's. Default: the material's. */
+  finish?: Finish
   /** Sets the material for the parts inside it, a named finish and colour. A Case, Display, Screw, Jack or piano
    *  Keybed keeps its own. Inside a Case it draws no box, so its parts stay on the Case's grid. Default: the
    *  enclosing <SynthKit>'s, else studio. */
   material?: Material
-  /** Sets the finish alone, over the material's. Default: the material's. */
-  finish?: Finish
-  /** Sets the colour alone, over the material's. Default: the material's. */
-  color?: Color
+  /** Sets where the sun is for everything inside it, as a direction such as "top-right" or in degrees. 0 is the top
+   *  and 90 the right. Default: top-left. */
+  sun?: Sun
   /** Sets the cell size for everything inside it, as compact (56px), default (72px) or large (88px). Default:
    *  default. */
   density?: Density
   /** Turns sound off for the parts inside it. Default: false. */
   silent?: boolean
-  /** Sets where the sun is for everything inside it, as a direction such as "top-right" or in degrees. 0 is the top
-   *  and 90 the right. Default: top-left. */
-  sun?: Sun
 }
 
 export function SynthKit({ material, finish, color, density, silent, sun, className, style, children, ...props }: SynthKitProps) {
@@ -236,14 +236,14 @@ export function place(at: string | undefined, cols: number, rows: number): React
 
 /** Shared props every part accepts. */
 export type PartProps = {
-  /** Sets the material, a named finish and colour. Default: the nearest <SynthKit>'s, then its Case's if the Case
-   *  sets one, else studio. */
-  material?: Material
-  /** Sets the finish alone, over the material's. Default: the material's. */
-  finish?: Finish
   /** Sets the colour alone, over the material's. Keep landmark colours to one or two parts. Default: the
    *  material's. */
   color?: Color
+  /** Sets the finish alone, over the material's. Default: the material's. */
+  finish?: Finish
+  /** Sets the material, a named finish and colour. Default: the nearest <SynthKit>'s, then its Case's if the Case
+   *  sets one, else studio. */
+  material?: Material
   /** Sets the cells it takes, as columns by rows, such as "2x1". Sizes go in quarter cells, such as "1.25x1". A
    *  finer size is drawn at the nearest quarter, and warns. See Sizes. Default: per part. */
   span?: Span

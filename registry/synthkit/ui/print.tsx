@@ -10,13 +10,13 @@ import { caps, cn, RULES, OVERLAYS, warnOnce, usePart, type PartProps, type Colo
 import { Glyph, type GlyphName } from "@/lib/glyphs"
 
 export type PrintProps = Omit<PartProps, "silent" | "material" | "finish" | "color"> & {
+  /** Sets the surface by its colour alone, as material does. */
+  color?: Color
+  /** Sets the surface by its finish alone, as material does. */
+  finish?: Finish
   /** Sets the surface it prints on, when that isn't the case. To print on a Blank, give it the Blank's material and
    *  write it after the Blank, so it prints over it in that surface's ink. Default: none, printed on the case. */
   material?: Material
-  /** Sets the surface by its finish alone, as material does. */
-  finish?: Finish
-  /** Sets the surface by its colour alone, as material does. */
-  color?: Color
   /** Sets the text to print. It is also its name for screen readers. */
   text?: string
   /** Sets the type size. label is small capitals, for a group or a control. name is large, for the instrument's

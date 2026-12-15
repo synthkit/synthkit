@@ -9,12 +9,12 @@ import * as React from "react"
 import { caps, cn, usePart, usePress, useShortcut, useSpringVar, type Color, type Finish, type Material, type PartProps, type Tone, warnPlain } from "@/lib/synthkit"
 
 export type PadProps = Omit<PartProps, "material" | "finish" | "color"> & {
-  /** Sets the rubber's material, a named finish and colour. Default: matte graphite. */
-  material?: Material
-  /** Sets the rubber's finish alone. Default: matte, or the material's. */
-  finish?: Finish
   /** Sets the rubber's colour alone. Default: graphite, or the material's. */
   color?: Color
+  /** Sets the rubber's finish alone. Default: matte, or the material's. */
+  finish?: Finish
+  /** Sets the rubber's material, a named finish and colour. Default: matte graphite. */
+  material?: Material
   /** Prints small text in the top-left corner of the rubber, such as a pad number or a sound. It is also its name
    *  for screen readers. */
   legend?: string

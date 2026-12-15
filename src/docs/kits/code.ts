@@ -32,7 +32,7 @@ export const SYNTH_CODE = `const synth = useSynth({ cutoff, resonance: res, leve
 const RECORDER_LOOP_CODE = `const mix = levels.map((level, i) => (mon && on[i] ? Math.min(100, (level * vol) / 80) : 0))
 const { bar, beat } = useGroove({ playing: play, tempo, levels: mix, loop, onEnd: stop })`
 const RECORDER_FACE_CODE = `<SynthKit material="studio">
-  <Case aria-label="IN-1 · Recorder" finish="brushed" color="fog" cols={8.25} rows={4.5}>
+  <Case aria-label="IN-1 · Recorder" color="fog" finish="brushed" cols={8.25} rows={4.5}>
     <Display at="1,1" span="5x1" face="lcd" flush label={\`Bar \${bar}.\${beat} · \${tempo} BPM\`} value={time}
       status={[{ label: "Rec", icon: "record", tone: "alert", on: rec }, { label: "Play", icon: "play", tone: "ok", on: play }, { label: "Loop", icon: "loop", tone: "attention", on: loop }]} />
     <Print at="6.25,1" span="3x1" size="name" text="IN-1" subtitle="Recorder" />
@@ -105,8 +105,8 @@ const drums = useDrums({ level: 60 })
 useSteps({ playing: power && (beat || arpRunning), tempo: bpm, onStep: (i, time, len) => { playBeat(i, time); playArp(time, len) } })
 
 <Stage scene="paper">
-  <SynthKit finish="matte" color="signal" style={{ "--sk-radius": "12px" }}>
-    <Case aria-label="IN-5 · Rubber synth" finish="matte" color="signal" mat cols={17.5} rows={4.25}>
+  <SynthKit color="signal" finish="matte" style={{ "--sk-radius": "12px" }}>
+    <Case aria-label="IN-5 · Rubber synth" color="signal" finish="matte" mat cols={17.5} rows={4.25}>
       <Grille at="1,1" span="2x2" shape="round" pattern="rings" flush />
       <Stick at="1,3.25" span="2x2" flush label="Pitch" value={stick} onValueChange={setStick} disabled={!power} />
       <Grille at="16.5,1" span="2x2" shape="round" pattern="rings" flush />

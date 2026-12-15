@@ -123,7 +123,7 @@ export const NAV: Group[] = [
   { group: "Guides", pages: [
     { id: "building", title: "Building an instrument", load: Building },
     { id: "wiring", title: "Wiring it up", load: Wiring, isNew: true },
-    { id: "materials", title: "Materials, colour and light", load: Materials },
+    { id: "materials", title: "Colour, finish and light", load: Materials },
     { id: "state", title: "State and tone", load: State },
     { id: "behaviour", title: "Behaviour and accessibility", load: Behaviour },
     { id: "with-shadcn", title: "With shadcn", load: WithShadcn, isNew: true },

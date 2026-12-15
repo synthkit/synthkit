@@ -127,10 +127,8 @@ code,pre{font-family:var(--docs-mono)}
 .mx-stage{display:grid;place-items:center;padding:40px 20px;min-height:380px;overflow-x:auto;
   background:linear-gradient(var(--sk-sun),var(--stage-lo),var(--stage-hi));border-bottom:1px solid var(--line)}
 .mx-panel{padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px}
-.mx-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
 .mx-name{font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-.025em}
-.mx-sub{margin-top:4px;font-size:14.5px;color:var(--body)}
-.mx-code{font-size:12.5px;padding:6px 10px;border-radius:8px;background:var(--code-bg);color:var(--code-ink);white-space:nowrap}
+.mx-code{align-self:flex-start;max-width:100%;font-size:12.5px;padding:6px 10px;border-radius:8px;background:var(--code-bg);color:var(--code-ink);white-space:normal;overflow-wrap:anywhere}
 .mx-pick{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:6px 16px}
 .mx-pick-head{display:flex;flex-direction:column;gap:3px;font:500 10.5px/1 var(--sk-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .mx-pick-val{font:500 13px/1.2 var(--sk-font);letter-spacing:0;text-transform:none;color:var(--ink)}

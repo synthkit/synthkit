@@ -161,10 +161,10 @@ export function Building() {
       <H2 id="setting">Setting it</H2>
       <P>Wrap the parts, a Case or a whole page in <code>&lt;SynthKit&gt;</code> to set defaults once for everything inside it. A prop set on a part still wins.</P>
       <Table head={["Prop", "Sets", "Explained on"]} rows={[
-        [<code>material</code>, "The finish and colour together", <a href={href("materials", "setting")}>Materials, colour and light</a>],
-        [<><code>finish</code>, <code>color</code></>, "One half of the surface", <a href={href("materials", "setting")}>Materials, colour and light</a>],
+        [<><code>color</code>, <code>finish</code></>, "One half of the surface", <a href={href("materials", "setting")}>Colour, finish and light</a>],
+        [<code>material</code>, "The colour and finish together", <a href={href("materials", "setting")}>Colour, finish and light</a>],
+        [<code>sun</code>, "Where the light comes from", <a href={href("materials", "light")}>Colour, finish and light</a>],
         [<code>density</code>, "The size of a cell", <a href={href("building", "density")}>Density</a>, ],
-        [<code>sun</code>, "Where the light comes from", <a href={href("materials", "light")}>Materials, colour and light</a>],
         [<code>silent</code>, "No clicks from the parts", <a href={href("behaviour", "sound")}>Behaviour and accessibility</a>],
       ]} />
       <P>A Case has its own material, Alloy by default. Give a Case a material, and parts inside it take it unless a <code>&lt;SynthKit&gt;</code> sets one.</P>
