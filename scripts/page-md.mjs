@@ -15,6 +15,19 @@ export function pageMarkdown(html, { title, url }) {
   article.querySelectorAll("[data-md-code]").forEach((el) => {
     const pre = el.querySelector("pre"); pre.setAttribute("data-lang", el.getAttribute("data-md-code") || "tsx"); el.replaceWith(pre)
   })
+  /* a code block's file name goes on its fence, as title="tempo.tsx" */
+  article.querySelectorAll("[data-slot=code-block-title]").forEach((t) => {
+    const pre = t.closest("[data-slot=code-block]")?.querySelector("pre")
+    if (pre && t.textContent.trim()) pre.setAttribute("data-title", t.textContent.trim())
+    t.remove()
+  })
+  /* keys read as code, and keys side by side (Page Up, Page Down) as alternatives */
+  article.querySelectorAll("kbd").forEach((k) => {
+    const c = document.createElement("code"); c.textContent = k.textContent; k.replaceWith(c)
+    if (c.previousSibling?.nodeName === "CODE") c.before(document.createTextNode(" / "))
+  })
+  /* the props table's last column is unheaded on screen, where its place says what it is; here it needs its name */
+  article.querySelectorAll("th").forEach((th) => { if (!th.textContent.trim() && th.previousElementSibling?.textContent.trim() === "Default") th.textContent = "Description" })
   /* what only works on screen: the parts themselves, buttons, icons and anything hidden */
   article.querySelectorAll(".sk, button, svg, [aria-hidden=true], [hidden], script, style").forEach((el) => el.remove())
   const td = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced", bulletListMarker: "-" })
@@ -30,7 +43,8 @@ export function pageMarkdown(html, { title, url }) {
       /* a highlighted block has one element per line */
       const lines = n.querySelectorAll("[data-slot=code-block-line]")
       const text = lines.length ? [...lines].map((l) => l.textContent).join("\n") : n.textContent
-      return `\n\n\`\`\`${lang}\n${text.replace(/\n$/, "")}\n\`\`\`\n\n`
+      const title = n.getAttribute("data-title")
+      return `\n\n\`\`\`${lang}${title ? ` title="${title}"` : ""}\n${text.replace(/\n$/, "")}\n\`\`\`\n\n`
     },
   })
   /* a card (a link round a name and a line) reads as the name, linked, then its line */
